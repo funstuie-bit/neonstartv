@@ -1,17 +1,20 @@
-/* NEONSTAR TV — client stylesheet
+/* NeonStarTV — client stylesheet
  *
  * Two skins:
  *   :root        -> "modern" (flat, square corners, cool navy)   [base]
  *   .theme-neon  -> "neon" (deep violet-black, neon amber/cyan, glow)  [default]
- * Fonts are VT323 and Silkscreen, both SIL Open Font License 1.1
- * (see assets/fonts/OFL-*.txt). No third-party CSS, no external hosts.
+ *
+ * Type: Orbitron (geometric, for headings, numbers and labels) and Rajdhani
+ * (condensed and calm, for programme text). Both SIL Open Font License 1.1 —
+ * see assets/fonts/OFL-*.txt. No third-party CSS, no external hosts.
  */
 
 /* ---------------------------------------------------------------- fonts */
 
-@font-face{font-family:VT323;src:url(assets/fonts/vt323.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AE,U+00B0,U+2018-2019,U+201C-201D,U+2026,U+2122}
-@font-face{font-family:Silkscreen;src:url(assets/fonts/silkscreen-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;unicode-range:U+0020-007A,U+007C,U+00A0,U+00A9,U+00AE,U+00B0,U+2018-2019,U+201C-201D,U+2026,U+2122}
-@font-face{font-family:Silkscreen;src:url(assets/fonts/silkscreen-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block;unicode-range:U+0020-007A,U+007C,U+00A0,U+00A9,U+00AE,U+00B0,U+2018-2019,U+201C-201D,U+2026,U+2122}
+@font-face{font-family:Orbitron;src:url(assets/fonts/orbitron.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AE,U+00B0,U+2018-2019,U+201C-201D,U+2026,U+2122}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/rajdhani-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AE,U+00B0,U+2018-2019,U+201C-201D,U+2026,U+2122}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/rajdhani-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AE,U+00B0,U+2018-2019,U+201C-201D,U+2026,U+2122}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/rajdhani-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AE,U+00B0,U+2018-2019,U+201C-201D,U+2026,U+2122}
 
 /* --------------------------------------------------- modern (base) tokens */
 
@@ -22,8 +25,8 @@
   --gold:#ffe94a; --gold-bg:rgba(255,233,74,.12);
   --cyan:#00e5ff; --cyan-bg:rgba(0,229,255,.1);
   --green:#b6ff3c; --red:#ff3b6b;
-  --font-mono:"VT323","Courier New",monospace;
-  --font-sans:"VT323","Segoe UI",system-ui,sans-serif;
+  --font-mono:"Orbitron","Segoe UI",system-ui,sans-serif;
+  --font-sans:"Rajdhani","Segoe UI",system-ui,sans-serif;
   --radius:0px;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px;
   --ws-s:none; --ws-m:none; --ws-l:none;
@@ -38,27 +41,27 @@
   --gold:#ffe94a; --gold-bg:rgba(124,92,255,.16);
   --cyan:#00e5ff; --cyan-bg:rgba(0,229,255,.1);
   --green:#b6ff3c; --red:#ff3b6b;
-  --font-mono:"VT323","Courier New",monospace;
-  --font-sans:"VT323","Segoe UI",system-ui,sans-serif;
+  --font-mono:"Orbitron","Segoe UI",system-ui,sans-serif;
+  --font-sans:"Rajdhani","Segoe UI",system-ui,sans-serif;
   --radius:0px;
 
-  --epg-text-f:"VT323","Courier New",monospace;
-  --epg-text-s:22px; --epg-text-ls:0px; --epg-text-lh:26px;
-  --epg-small-f:"VT323","Courier New",monospace;
-  --epg-small-s:13px; --epg-small-ls:0px; --epg-small-lh:18px;
-  --epg-title-f:"Silkscreen","VT323","Courier New",monospace;
-  --epg-title-s:19px; --epg-title-ls:0px; --epg-title-lh:28px;
-  --epg-big-f:"Silkscreen","VT323","Courier New",monospace;
-  --epg-big-s:30px; --epg-big-ls:0px; --epg-big-lh:44px;
-  --epg-label-f:"Silkscreen","VT323","Courier New",monospace;
-  --epg-label-s:9px; --epg-label-ls:.6px; --epg-label-lh:12px; --epg-label-tt:uppercase;
-  --epg-nav-f:"Silkscreen","VT323","Courier New",monospace;
-  --epg-nav-s:12px; --epg-nav-ls:.4px; --epg-nav-tt:uppercase;
-  --epg-num-f:"Silkscreen","VT323","Courier New",monospace;
-  --epg-num-s:22px; --epg-num-ls:0px;
-  --epg-rownum-s:30px; --epg-rownum-ls:0px;
-  --epg-name-f:"VT323","Courier New",monospace;
-  --epg-name-s:22px; --epg-name-ls:0px;
+  --epg-text-f:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --epg-text-s:20px; --epg-text-ls:0px; --epg-text-lh:26px;
+  --epg-small-f:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --epg-small-s:14px; --epg-small-ls:0px; --epg-small-lh:19px;
+  --epg-title-f:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --epg-title-s:20px; --epg-title-ls:0px; --epg-title-lh:26px;
+  --epg-big-f:"Orbitron","Segoe UI",system-ui,sans-serif;
+  --epg-big-s:26px; --epg-big-ls:.5px; --epg-big-lh:40px;
+  --epg-label-f:"Orbitron","Segoe UI",system-ui,sans-serif;
+  --epg-label-s:10px; --epg-label-ls:1px; --epg-label-lh:13px; --epg-label-tt:uppercase;
+  --epg-nav-f:"Orbitron","Segoe UI",system-ui,sans-serif;
+  --epg-nav-s:11px; --epg-nav-ls:.8px; --epg-nav-tt:uppercase;
+  --epg-num-f:"Orbitron","Segoe UI",system-ui,sans-serif;
+  --epg-num-s:20px; --epg-num-ls:.5px;
+  --epg-rownum-s:26px; --epg-rownum-ls:.5px;
+  --epg-name-f:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --epg-name-s:20px; --epg-name-ls:0px;
 
   --epg-strip:#100525; --epg-box:#1a0b33; --epg-head:#241040; --epg-line:#33125a; --epg-deep:#08030f;
   --epg-yellow:#ffe94a; --epg-soft:#efe9ff; --epg-blue-1:#c3aaff; --epg-blue-2:#7c5cff; --epg-accent:#00e5ff;
@@ -71,9 +74,10 @@
   --epg-ring:inset 0 0 0 1px #7c5cff,inset 0 0 0 2px #6f52e6,inset 0 0 0 3px #6348cd,inset 0 0 0 4px #573eb4,inset 0 0 0 5px #4b349b,inset 0 0 0 6px #3f2a82,inset 0 0 0 7px #332069,inset 0 0 0 8px #271650;
   --epg-ring-thin:inset 0 0 0 1px #7c5cff,inset 0 0 0 2px #6348cd,inset 0 0 0 3px #4b349b,inset 0 0 0 4px #332069;
   --epg-ring-btn:inset 0 0 0 1px #b9a6ff,inset 0 0 0 2px #141414;
-  --epg-ws-l:3px 3px 0 #000,-1.5px -1.5px 0 #000,0 -1.5px 0 #000,1.5px -1.5px 0 #000,1.5px 0 0 #000,1.5px 1.5px 0 #000,0 1.5px 0 #000,-1.5px 1.5px 0 #000,-1.5px 0 0 #000;
-  --epg-ws-m:2px 2px 0 #000,-1px -1px 0 #000,0 -1px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,0 1px 0 #000,-1px 1px 0 #000,-1px 0 0 #000;
-  --epg-ws-s:1px 1px 0 #000,-1px 0 0 rgba(0,0,0,.6),0 -1px 0 rgba(0,0,0,.6);
+  /* soft shadows rather than a hard eight-way outline — calmer under the gradients */
+  --epg-ws-l:0 2px 7px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);
+  --epg-ws-m:0 1px 4px rgba(0,0,0,.8),0 0 1px rgba(0,0,0,.9);
+  --epg-ws-s:0 1px 2px rgba(0,0,0,.7);
   --ws-m:var(--epg-ws-m); --ws-s:var(--epg-ws-s); --ws-l:var(--epg-ws-l);
   background:var(--epg-strip);
   font-synthesis:none;
@@ -103,7 +107,7 @@ button{font:inherit;color:inherit}
   text-decoration:none;white-space:nowrap}
 .theme-neon .epg-header-logo{display:block;flex-shrink:0;padding-left:40px;line-height:20px;
   background:url(assets/brand/mark.svg) left center/32px 32px no-repeat;
-  font-family:var(--epg-title-f);font-size:22px;letter-spacing:0;color:var(--epg-yellow);text-shadow:var(--epg-ws-m)}
+  font-family:var(--epg-big-f);font-size:20px;letter-spacing:.5px;color:var(--epg-yellow);text-shadow:var(--epg-ws-m)}
 .theme-neon .epg-header-logo::after{content:"PROGRAM GUIDE";display:block;font-family:var(--epg-nav-f);font-size:var(--epg-nav-s);
   letter-spacing:.5px;text-transform:uppercase}
 
@@ -153,7 +157,7 @@ button{font:inherit;color:inherit}
 .skin-switch-opt:hover{color:var(--text);border-color:var(--border-bold)}
 .skin-switch-opt.on{color:var(--bg-deep);background:var(--gold);border-color:var(--gold);cursor:default}
 .theme-neon .skin-switch{font-family:var(--epg-nav-f);font-size:var(--epg-nav-s);line-height:16px;text-shadow:var(--epg-ws-s)}
-.theme-neon .skin-switch-label{color:var(--epg-blue-1)}
+.theme-neon .skin-switch-label{color:var(--epg-soft);font-weight:600}
 .theme-neon .skin-switch-opt{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 9px;
   color:#fff;background:var(--epg-line);border:1px solid #141414;box-shadow:inset 0 0 0 1px #2652b2;text-shadow:var(--epg-ws-s)}
 .theme-neon .skin-switch-opt.on,.theme-neon .skin-switch-opt.on:hover{color:var(--epg-yellow);background:var(--epg-orange-btn);
@@ -203,7 +207,7 @@ button{font:inherit;color:inherit}
 
 .guide-info-description{font-size:13px;color:var(--text-mid);line-height:1.5;min-height:39px;margin-bottom:var(--space-3);
   font-style:italic;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.theme-neon .guide-info-description{min-height:calc(var(--epg-small-lh) * 2);margin-bottom:8px;color:var(--epg-blue-1);
+.theme-neon .guide-info-description{min-height:calc(var(--epg-small-lh) * 2);margin-bottom:8px;color:var(--epg-soft);
   font-style:normal;font-family:var(--epg-small-f);font-size:var(--epg-small-s);letter-spacing:var(--epg-small-ls);
   line-height:var(--epg-small-lh);text-shadow:var(--epg-ws-s)}
 
@@ -293,8 +297,10 @@ button{font:inherit;color:inherit}
 .theme-neon .grid-row:hover{background:#ffffff14}
 .grid-row.active{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 3px #ffffff26}
 .grid-row.active .grid-channel-num,.grid-row.active .grid-channel-name,.grid-row.active .grid-program-title{color:var(--bg-deep)}
-.theme-neon .grid-row.active .grid-channel-num,.theme-neon .grid-row.active .grid-channel-name{color:#000;text-shadow:none}
-.theme-neon .grid-row.active .grid-program-title{color:var(--text-mid)}
+.theme-neon .grid-row.active{background:linear-gradient(90deg,rgba(255,233,74,.20),rgba(124,92,255,.16));
+  border-bottom-color:rgba(255,233,74,.55);box-shadow:none}
+.theme-neon .grid-row.active .grid-channel-num,.theme-neon .grid-row.active .grid-channel-name{color:var(--epg-yellow);text-shadow:var(--epg-ws-m)}
+.theme-neon .grid-row.active .grid-program-title{color:#fff;text-shadow:var(--epg-ws-s)}
 
 .grid-channel-info{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);
   border-right:var(--border-width) solid var(--border-bold)}
@@ -325,7 +331,7 @@ button{font:inherit;color:inherit}
 .theme-neon .grid-program.current .grid-program-title{color:#fff}
 .grid-program-time{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);letter-spacing:.5px}
 .theme-neon .grid-program-time{font-family:var(--epg-small-f);font-size:var(--epg-small-s);letter-spacing:var(--epg-small-ls);
-  line-height:14px;color:var(--epg-blue-1);text-shadow:var(--epg-ws-s)}
+  line-height:14px;color:var(--epg-soft);text-shadow:var(--epg-ws-s)}
 
 /* -------------------------------------------------------- tuning slate */
 
@@ -475,7 +481,7 @@ button{font:inherit;color:inherit}
 .theme-neon .standby{background:var(--epg-sunset)}
 .theme-neon .standby-inner{position:relative;z-index:1}
 .standby-inner{max-width:860px;padding:40px 32px;text-align:center}
-.standby-logo{font-family:var(--font-mono);font-size:34px;font-weight:700;letter-spacing:6px;color:var(--gold)}
+.standby-logo{font-family:var(--font-mono);font-size:30px;font-weight:700;letter-spacing:3px;color:var(--gold)}
 .standby-logo small{display:block;font-size:15px;letter-spacing:2px;color:var(--text-mid);margin-top:6px}
 .theme-neon .standby-logo{font-family:var(--epg-big-f);font-size:64px;letter-spacing:var(--epg-big-ls);line-height:1.1;
   color:var(--epg-yellow);text-shadow:var(--epg-ws-l)}
@@ -492,8 +498,8 @@ button{font:inherit;color:inherit}
 .theme-neon .sb-stat{gap:14px}
 .theme-neon .sb-stat-val{font-family:var(--epg-big-f);font-size:48px;letter-spacing:var(--epg-big-ls);line-height:1;
   color:var(--epg-yellow);text-shadow:var(--epg-ws-l)}
-.theme-neon .sb-stat-sub{font-family:var(--epg-label-f);font-size:var(--epg-label-s);letter-spacing:var(--epg-label-ls);
-  line-height:var(--epg-label-lh);text-transform:var(--epg-label-tt);color:var(--epg-blue-1);text-shadow:var(--epg-ws-s)}
+.theme-neon .sb-stat-sub{font-family:var(--epg-label-f);font-size:11px;letter-spacing:.8px;font-weight:600;
+  line-height:var(--epg-label-lh);text-transform:var(--epg-label-tt);color:var(--epg-soft);text-shadow:var(--epg-ws-s)}
 .tunein{font-size:18px;letter-spacing:2px}
 .theme-neon .tunein{min-height:52px;padding:0 40px;font-size:var(--epg-big-s);letter-spacing:var(--epg-big-ls);
   box-shadow:inset 0 2px #e2853a,0 0 0 2px #141414}
@@ -564,8 +570,8 @@ button{font:inherit;color:inherit}
 .header-viewers{display:inline-flex;align-items:center;gap:5px;padding:2px var(--space-2);font-family:var(--font-mono);
   font-size:12px;font-weight:700;letter-spacing:1px;color:var(--green);border:2px solid rgba(68,221,136,.45);white-space:nowrap}
 .header-viewers-num{color:var(--text)}
-.theme-neon .header-viewers{color:var(--epg-accent);border:0;font-family:var(--epg-label-f);font-size:var(--epg-label-s);
-  letter-spacing:var(--epg-label-ls);text-transform:var(--epg-label-tt);text-shadow:var(--epg-ws-s)}
+.theme-neon .header-viewers{color:var(--epg-accent);border:0;font-family:var(--epg-label-f);font-size:11px;font-weight:600;
+  letter-spacing:.8px;text-transform:var(--epg-label-tt);text-shadow:var(--epg-ws-s)}
 .theme-neon .header-viewers-num{color:var(--epg-yellow)}
 
 /* =============================================================== markers */

@@ -14,12 +14,12 @@ notice and permission notice are kept.
 Two bundled typefaces are licensed under the SIL Open Font License, Version
 1.1 (OFL):
 
-* **VT323** — `assets/fonts/vt323.woff2`
-* **Silkscreen** — `assets/fonts/silkscreen-400.woff2` and
-  `assets/fonts/silkscreen-700.woff2`
+* **Orbitron** — `assets/fonts/orbitron.woff2` (variable, 400–900)
+* **Rajdhani** — `assets/fonts/rajdhani-400.woff2`,
+  `assets/fonts/rajdhani-600.woff2` and `assets/fonts/rajdhani-700.woff2`
 
 The full licence texts are vendored alongside the fonts as
-`assets/fonts/OFL-VT323.txt` and `assets/fonts/OFL-Silkscreen.txt`. The OFL
+`assets/fonts/OFL-Orbitron.txt` and `assets/fonts/OFL-Rajdhani.txt`. The OFL
 allows the fonts to be used, embedded and redistributed with software, but
 they may not be sold on their own, and their licence notices must be retained.
 The fonts are not covered by the project's MIT licence.

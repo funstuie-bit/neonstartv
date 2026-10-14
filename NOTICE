@@ -6,16 +6,17 @@ Fonts
 This project bundles two typefaces under the SIL Open Font License, Version
 1.1 (OFL). The full licence texts are vendored alongside the font files:
 
-  * VT323        — assets/fonts/vt323.woff2
-                   licence: assets/fonts/OFL-VT323.txt
-                   Copyright 2011, The VT323 Project Authors
-                   (peter.hull@oikoi.com)
+  * Orbitron    — assets/fonts/orbitron.woff2  (variable, 400–900)
+                   licence: assets/fonts/OFL-Orbitron.txt
+                   Copyright 2018 The Orbitron Project Authors
+                   (https://github.com/theleagueof/orbitron)
 
-  * Silkscreen   — assets/fonts/silkscreen-400.woff2
-                   assets/fonts/silkscreen-700.woff2
-                   licence: assets/fonts/OFL-Silkscreen.txt
-                   Copyright 2001 The Silkscreen Project Authors
-                   (https://github.com/googlefonts/silkscreen)
+  * Rajdhani    — assets/fonts/rajdhani-400.woff2
+                   assets/fonts/rajdhani-600.woff2
+                   assets/fonts/rajdhani-700.woff2
+                   licence: assets/fonts/OFL-Rajdhani.txt
+                   Copyright (c) 2014, Indian Type Foundry
+                   (info@indiantypefoundry.com)
 
 The OFL permits use, modification and redistribution of the font software,
 including bundling and embedding, provided the fonts are not sold by

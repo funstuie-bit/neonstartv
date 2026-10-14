@@ -24,7 +24,7 @@
       if (meta) meta.setAttribute('content', '#0A0E1A');
       return;
     }
-    var faces = ['vt323', 'silkscreen-400', 'silkscreen-700'];
+    var faces = ['orbitron', 'rajdhani-400', 'rajdhani-600', 'rajdhani-700'];
     for (i = 0; i < faces.length; i++) {
       var link = d.createElement('link');
       link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = 'anonymous';
@@ -189,8 +189,11 @@
     <div class="prose">
       <h1>UPDATES</h1>
       <p><strong>2026-10-13 — v0.1</strong>. First standalone release: unbranded engine,
-      own fonts (VT323 / Silkscreen, OFL), NeonStar skin, bundled publisher that builds
+      own fonts (Orbitron / Rajdhani, OFL), NeonStar skin, bundled publisher that builds
       channels from archive.org queries, no third-party dependencies.</p>
+      <p><strong>2026-10-14</strong> — typography softened: Orbitron for headings and
+      numbers, Rajdhani for programme text, and hard outlined text shadows replaced with
+      soft ones.</p>
       <p>To change what is on air, edit <code>channels/*.yaml</code> and re-run
       <code>make publish</code>.</p>
     </div>

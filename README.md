@@ -73,7 +73,7 @@ client syncs to, so make sure it is accurate. See
 
 ## Licence
 
-Source code is MIT licensed (see `LICENSE`). The bundled VT323 and Silkscreen
+Source code is MIT licensed (see `LICENSE`). The bundled Orbitron and Rajdhani
 fonts are under the SIL Open Font License 1.1. Streamed media remains the
 property of its rights-holders; per-item licence URLs are recorded under
 `data/details/`. See [`docs/licensing.md`](docs/licensing.md) and `NOTICE`.
