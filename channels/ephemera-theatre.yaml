@@ -1,0 +1,33 @@
+id: ephemera-theatre
+name: EPHEMERA THEATRE
+color: "#FF3B6B"
+family: documentary
+description: "Industrial films, training reels and sponsored shorts — the public-domain leftovers that explain a century to itself."
+logomark:
+  type: pixel
+  rows:
+    - "..kkkk.."
+    - ".kcccck."
+    - "kck..kck"
+    - "kc.kk.ck"
+    - "kck..kck"
+    - ".kcccck."
+    - "..kkkk.."
+    - "........"
+source:
+  query: 'mediatype:movies AND collection:prelinger AND format:MPEG4'
+  limit: 60
+  sort: 'title asc'
+skim:
+  outS: null
+bumpers:
+  copy:
+    - "a corporation made this to explain itself to you."
+    - "the narrator is confident about things that did not happen."
+    - "made for an audience that has since dispersed."
+    - "this is how the future looked from the past."
+    - "[ephemera theatre]"
+    - "restored from a print that survived in a garage."
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

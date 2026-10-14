@@ -1,0 +1,11 @@
+{
+  "response": {
+    "numFound": 3,
+    "start": 0,
+    "docs": [
+      {"identifier": "demo-item-a", "title": "Demo Item A", "date": "1993-05-01"},
+      {"identifier": "demo-item-b", "title": "Demo Item B", "date": "1994-02-02"},
+      {"identifier": "demo-item-c", "title": "Demo Item C", "date": "1995-03-03"}
+    ]
+  }
+}

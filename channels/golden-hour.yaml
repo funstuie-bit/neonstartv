@@ -1,0 +1,33 @@
+id: golden-hour
+name: GOLDEN HOUR
+color: "#FFE94A"
+family: tv-series
+description: "Off-air network television from the days when the schedule was a promise. Dramas, game shows, pilots that never got a second episode."
+logomark:
+  type: pixel
+  rows:
+    - "...cc..."
+    - "...cc..."
+    - ".ccggcc."
+    - "cccggccc"
+    - ".ccggcc."
+    - "...cc..."
+    - "..c..c.."
+    - "........"
+source:
+  query: 'mediatype:movies AND collection:classic_tv AND format:MPEG4'
+  limit: 80
+  sort: 'title asc'
+skim:
+  outS: null
+bumpers:
+  copy:
+    - "we now return you to the programme already in progress."
+    - "this tape has been rewound more times than you can count."
+    - "someone recorded over the end of this. we left it in."
+    - "stations signed off at midnight. this one did not."
+    - "[golden hour]"
+    - "the tracking is off. that is part of it."
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

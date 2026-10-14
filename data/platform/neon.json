@@ -1,0 +1,78 @@
+{
+  "engine": 2,
+  "bumps": [
+    {
+      "id": "neon-bumper-0",
+      "slides": [
+        {
+          "text": "you are watching NEONSTAR TV."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "neon-bumper-1",
+      "slides": [
+        {
+          "text": "twenty-four hours of tape, forever in progress."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "neon-bumper-2",
+      "slides": [
+        {
+          "text": "the signal has been running since before you tuned in."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "neon-bumper-3",
+      "slides": [
+        {
+          "text": "nothing here is live. everything here is now."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "neon-bumper-4",
+      "slides": [
+        {
+          "text": "no schedule slips. no commercial breaks you did not ask for."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "neon-bumper-5",
+      "slides": [
+        {
+          "text": "coming to you from somewhere with a lot of shelving."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "neon-bumper-6",
+      "slides": [
+        {
+          "text": "keep the tape rolling."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "neon-bumper-7",
+      "slides": [
+        {
+          "text": "NEONSTAR TV — this is the channel for people who never threw anything out."
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": []
+}

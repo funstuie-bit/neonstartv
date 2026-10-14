@@ -1,0 +1,485 @@
+{
+  "engine": 2,
+  "channel": "computer-chronicles",
+  "version": 1,
+  "items": [
+    {
+      "id": "education_2",
+      "mp4": "education_2.mp4",
+      "duration": 1426,
+      "title": "Computers in Education",
+      "year": "1984"
+    },
+    {
+      "id": "Programm1984",
+      "mp4": "Programm1984.mp4",
+      "duration": 1389,
+      "title": "Programming",
+      "year": "1984"
+    },
+    {
+      "id": "Artifici1984",
+      "mp4": "Artifici1984.mp4",
+      "duration": 1720,
+      "title": "Artificial Intelligence",
+      "year": "1984"
+    },
+    {
+      "id": "Simulati1984",
+      "mp4": "Simulati1984.mp4",
+      "duration": 1409,
+      "title": "Simulator Software",
+      "year": "1984"
+    },
+    {
+      "id": "CC122ComputerEntrepreneurs",
+      "mp4": "CC 122 Computer Entrepreneurs.mp4",
+      "duration": 1437,
+      "title": "CC 122 Computer Entrepreneurs",
+      "year": "1984"
+    },
+    {
+      "id": "SpeechSy1984",
+      "mp4": "SpeechSy1984.mp4",
+      "duration": 1762,
+      "title": "Speech Synthesis",
+      "year": "1984"
+    },
+    {
+      "id": "Decision1984",
+      "mp4": "Decision1984.mp4",
+      "duration": 1722,
+      "title": "Decision Support Systems",
+      "year": "1984"
+    },
+    {
+      "id": "Computer1984",
+      "mp4": "Computer1984.mp4",
+      "duration": 1382,
+      "title": "Computer Music",
+      "year": "1984"
+    },
+    {
+      "id": "Database1984",
+      "mp4": "Database1984.mp4",
+      "duration": 1355,
+      "title": "Database Software",
+      "year": "1984"
+    },
+    {
+      "id": "Computer1984_3",
+      "mp4": "Computer1984_3.mp4",
+      "duration": 1740,
+      "title": "Computer Ergonomics",
+      "year": "1984"
+    },
+    {
+      "id": "Robotics1984",
+      "mp4": "Robotics1984.mp4",
+      "duration": 1695,
+      "title": "Robotics",
+      "year": "1984"
+    },
+    {
+      "id": "ccs01e08utilities",
+      "mp4": "M0974_b2_Utilities.mp4",
+      "duration": 1941,
+      "title": "Computer Chronicles: Utilities",
+      "year": "1984"
+    },
+    {
+      "id": "StorageD1984",
+      "mp4": "StorageD1984.mp4",
+      "duration": 1420,
+      "title": "Storage Devices",
+      "year": "1984"
+    },
+    {
+      "id": "Microchi1984",
+      "mp4": "Microchi1984.mp4",
+      "duration": 1391,
+      "title": "Microchip Technology",
+      "year": "1984"
+    },
+    {
+      "id": "Networki1984",
+      "mp4": "Networki1984.mp4",
+      "duration": 1678,
+      "title": "Networking",
+      "year": "1984"
+    },
+    {
+      "id": "MainFram1984",
+      "mp4": "MainFram1984.mp4",
+      "duration": 1406,
+      "title": "Mainframes to Minis to Micros",
+      "year": "1984"
+    },
+    {
+      "id": "Integrat1984",
+      "mp4": "Integrat1984.mp4",
+      "duration": 1409,
+      "title": "Integrated Software",
+      "year": "1984"
+    },
+    {
+      "id": "Operatin1984",
+      "mp4": "Operatin1984.mp4",
+      "duration": 1732,
+      "title": "Operating Systems",
+      "year": "1984"
+    },
+    {
+      "id": "WordProc1984",
+      "mp4": "WordProc1984.mp4",
+      "duration": 1439,
+      "title": "Word Processing Software",
+      "year": "1984"
+    },
+    {
+      "id": "Computer1984_2",
+      "mp4": "Computer1984_2.mp4",
+      "duration": 1737,
+      "title": "Computer Security",
+      "year": "1984"
+    },
+    {
+      "id": "Computer1984_6",
+      "mp4": "Computer1984_6.mp4",
+      "duration": 1333,
+      "title": "Computer Graphics",
+      "year": "1984"
+    },
+    {
+      "id": "Business1984",
+      "mp4": "Business1984.mp4",
+      "duration": 1702,
+      "title": "Business Application Software",
+      "year": "1984"
+    },
+    {
+      "id": "Printers1984",
+      "mp4": "Printers1984.mp4",
+      "duration": 1390,
+      "title": "Printers",
+      "year": "1984"
+    },
+    {
+      "id": "Computer1984_4",
+      "mp4": "Computer1984_4.mp4",
+      "duration": 1733,
+      "title": "Computer Games",
+      "year": "1984"
+    },
+    {
+      "id": "FifthGen1984",
+      "mp4": "FifthGen1984.mp4",
+      "duration": 1696,
+      "title": "Fifth Generation Computers",
+      "year": "1984"
+    },
+    {
+      "id": "Amigaand1985",
+      "mp4": "Amigaand1985.mp4",
+      "duration": 1759,
+      "title": "Amiga and Atari",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_7",
+      "mp4": "Computer1985_7.mp4",
+      "duration": 1727,
+      "title": "Computers and the Disabled",
+      "year": "1985"
+    },
+    {
+      "id": "TheMacin1985",
+      "mp4": "TheMacin1985.mp4",
+      "duration": 1773,
+      "title": "The Macintosh Computer",
+      "year": "1985"
+    },
+    {
+      "id": "Profileo1985",
+      "mp4": "Profileo1985.mp4",
+      "duration": 1752,
+      "title": "Profile of Big Blue - IBM",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_4",
+      "mp4": "Computer1985_4.mp4",
+      "duration": 1757,
+      "title": "Computers & Politics 1985",
+      "year": "1985"
+    },
+    {
+      "id": "Christma1985",
+      "mp4": "Christmas1985.mp4",
+      "duration": 1742,
+      "title": "Christmas Buyers Guide 1985",
+      "year": "1985"
+    },
+    {
+      "id": "WomeninC1985",
+      "mp4": "WomeninC1985.mp4",
+      "duration": 1779,
+      "title": "Women in Computing",
+      "year": "1985"
+    },
+    {
+      "id": "Personal1985",
+      "mp4": "Personal1985.mp4",
+      "duration": 1716,
+      "title": "Personal Finance Software",
+      "year": "1985"
+    },
+    {
+      "id": "OpticalS1985",
+      "mp4": "OpticalS1985.mp4",
+      "duration": 1765,
+      "title": "Optical Storage Devices",
+      "year": "1985"
+    },
+    {
+      "id": "Lasersan1985",
+      "mp4": "Lasersan1985.mp4",
+      "duration": 1725,
+      "title": "Lasers and Computers",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_6",
+      "mp4": "Computer1985_6.mp4",
+      "duration": 1769,
+      "title": "Computer Games",
+      "year": "1985"
+    },
+    {
+      "id": "IBMClone1985",
+      "mp4": "IBMClone1985.mp4",
+      "duration": 1777,
+      "title": "IBM Clones",
+      "year": "1985"
+    },
+    {
+      "id": "Software1985",
+      "mp4": "Software1985.mp4",
+      "duration": 1766,
+      "title": "Software Piracy",
+      "year": "1985"
+    },
+    {
+      "id": "UNIX1985",
+      "mp4": "UNIX1985.mp4",
+      "duration": 1692,
+      "title": "UNIX",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_8",
+      "mp4": "Computer1985_8.mp4",
+      "duration": 1706,
+      "title": "Computers in Sports",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_9",
+      "mp4": "Computer1985_9.mp4",
+      "duration": 1712,
+      "title": "Computers in Communications",
+      "year": "1985"
+    },
+    {
+      "id": "Japanese1985",
+      "mp4": "Japanese1985.mp4",
+      "duration": 1689,
+      "title": "Japanese PC's",
+      "year": "1985"
+    },
+    {
+      "id": "LowEndCo1985",
+      "mp4": "LowEndCo1985.mp4",
+      "duration": 1776,
+      "title": "Low End Computers",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_10",
+      "mp4": "Computer1985_10.mp4",
+      "duration": 1721,
+      "title": "Computer Graphics",
+      "year": "1985"
+    },
+    {
+      "id": "Robots-J1985",
+      "mp4": "Robots-J1985.mp4",
+      "duration": 1710,
+      "title": "Robots - Japanese Style",
+      "year": "1985"
+    },
+    {
+      "id": "Slowdown1985",
+      "mp4": "Slowdown1985.mp4",
+      "duration": 1732,
+      "title": "Slowdown in  Silicon Valley #1",
+      "year": "1985"
+    },
+    {
+      "id": "Slowdown1985_2",
+      "mp4": "Slowdown1985_2.mp4",
+      "duration": 1693,
+      "title": "Slowdown in Silicon Valley #2",
+      "year": "1985"
+    },
+    {
+      "id": "Printers1985",
+      "mp4": "Printers1985.mp4",
+      "duration": 1720,
+      "title": "Printers & Business Graphics",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_2",
+      "mp4": "Computer1985_2.mp4",
+      "duration": 1704,
+      "title": "Computers & the Media",
+      "year": "1985"
+    },
+    {
+      "id": "ModemsBu1985",
+      "mp4": "ModemsBu1985.mp4",
+      "duration": 1752,
+      "title": "Modems & Bulletin Boards",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_3",
+      "mp4": "Computer1985_3.mp4",
+      "duration": 1741,
+      "title": "Computer Networks",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1985_5",
+      "mp4": "Computer1985_5.mp4",
+      "duration": 1763,
+      "title": "Computers & Medicine",
+      "year": "1985"
+    },
+    {
+      "id": "Business1985",
+      "mp4": "Business1985.mp4",
+      "duration": 1741,
+      "title": "Business Applications",
+      "year": "1985"
+    },
+    {
+      "id": "HardDisk1985",
+      "mp4": "HardDisk1985.mp4",
+      "duration": 1735,
+      "title": "Hard Disk Storage",
+      "year": "1985"
+    },
+    {
+      "id": "Computer1986_2",
+      "mp4": "Computer1986_2.mp4",
+      "duration": 1681,
+      "title": "Computers and the Pentagon Part One",
+      "year": "1986"
+    },
+    {
+      "id": "ProjectM1986",
+      "mp4": "ProjectM1986.mp4",
+      "duration": 1712,
+      "title": "Project Management Software",
+      "year": "1986"
+    },
+    {
+      "id": "Educatio1986",
+      "mp4": "Educatio1986.mp4",
+      "duration": 1759,
+      "title": "Educational Software Part 1",
+      "year": "1986"
+    },
+    {
+      "id": "pentagon1",
+      "mp4": "pentagon1.mp4",
+      "duration": 1641,
+      "title": "Computers & the Pentagon - Part One",
+      "year": "1986"
+    },
+    {
+      "id": "MIDIMusi1986",
+      "mp4": "MIDIMusi1986.mp4",
+      "duration": 1757,
+      "title": "MIDI Music",
+      "year": "1986"
+    },
+    {
+      "id": "Computer1986_3",
+      "mp4": "Computer1986_3.mp4",
+      "duration": 1781,
+      "title": "Computers & the Pentagon Part Two",
+      "year": "1986"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "computer-chronicles-bumper-0",
+      "slides": [
+        {
+          "text": "you taped this off the air and never labelled the cassette."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "computer-chronicles-bumper-1",
+      "slides": [
+        {
+          "text": "the presenter is wearing a jacket that cost more than the computer."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "computer-chronicles-bumper-2",
+      "slides": [
+        {
+          "text": "tune in next week for another format war."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "computer-chronicles-bumper-3",
+      "slides": [
+        {
+          "text": "this episode is brought to you by the concept of 640K."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "computer-chronicles-bumper-4",
+      "slides": [
+        {
+          "text": "[computer chronicles]"
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "computer-chronicles-bumper-5",
+      "slides": [
+        {
+          "text": "somewhere a VCR is still blinking 12:00."
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

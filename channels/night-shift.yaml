@@ -1,0 +1,33 @@
+id: night-shift
+name: NIGHT SHIFT
+color: "#4DE1FF"
+family: public-access
+description: "Public access television after dark: local call-in shows, city council meetings, and one man with a guitar and a strong opinion."
+logomark:
+  type: pixel
+  rows:
+    - "..ccc..."
+    - ".cc....."
+    - "cc......"
+    - "cc......"
+    - "cc......"
+    - ".cc....."
+    - "..ccc..."
+    - "........"
+source:
+  query: 'mediatype:movies AND subject:"public access" AND date:[1980-01-01 TO 2005-12-31] AND format:MPEG4'
+  limit: 50
+  sort: 'date asc'
+skim:
+  outS: null
+bumpers:
+  copy:
+    - "nobody is watching this but you."
+    - "the studio is a room above a shop."
+    - "call in. the line is open. it is always open."
+    - "the host has been doing this every week since 1987."
+    - "[night shift]"
+    - "the broadcast day never officially ended."
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

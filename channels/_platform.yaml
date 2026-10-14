@@ -1,0 +1,12 @@
+# Platform-level station IDs — shown between channels, attributed to the network
+# rather than to any one channel. Same schema as a channel's `bumpers` block.
+bumps:
+  copy:
+    - "you are watching NEONSTAR TV."
+    - "twenty-four hours of tape, forever in progress."
+    - "the signal has been running since before you tuned in."
+    - "nothing here is live. everything here is now."
+    - "no schedule slips. no commercial breaks you did not ask for."
+    - "coming to you from somewhere with a lot of shelving."
+    - "keep the tape rolling."
+    - "NEONSTAR TV — this is the channel for people who never threw anything out."

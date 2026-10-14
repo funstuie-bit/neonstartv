@@ -1,0 +1,18 @@
+id: query-channel
+name: QUERY CHANNEL
+color: "#FF00AA"
+
+source:
+  query: 'mediatype:movies AND collection:democollection'
+  limit: 3
+  sort: 'title asc'
+
+skim:
+  outS: 45
+
+bumpers:
+  copy: ["Stay with us.", "Next up."]
+
+schedule:
+  anchor: 2026-02-01T00:00:00Z
+  start_index: 1

@@ -1,0 +1,625 @@
+{
+  "engine": 2,
+  "channel": "golden-hour",
+  "version": 1,
+  "items": [
+    {
+      "id": "aStarIsBorn-Premiere09291954",
+      "mp4": "Motion_Picture_Preview_1954.ia.mp4",
+      "duration": 1769,
+      "title": "\"A Star is born\" - Premiere (09/29/1954)",
+      "year": "2009"
+    },
+    {
+      "id": "arthurGodfreyAndHisFriends-28january1953",
+      "mp4": "Arthur_Godfreys_friends_01_28_1953.mp4",
+      "duration": 1296,
+      "title": "\"Arthur Godfrey and his friends\" - 28/January/1953",
+      "year": "2009"
+    },
+    {
+      "id": "captainMidnight-FrozenMen1955",
+      "mp4": "Captain_Midnight_Frozen_Men_11_12_1955.ia.mp4",
+      "duration": 1710,
+      "title": "\"Captain Midnight\" - Frozen Men (1955)",
+      "year": "2012"
+    },
+    {
+      "id": "Arthur_Clodfrey",
+      "mp4": "Arthur_Clodfrey.mp4",
+      "duration": 150,
+      "title": "\"Cavalcade of Stars\": Arthur Clodfrey",
+      "year": "1950"
+    },
+    {
+      "id": "The_Schaller_Brothers",
+      "mp4": "The_Schaller_Brothers.mp4",
+      "duration": 271,
+      "title": "\"Cavalcade of Stars\": The Schaller Brothers (Trampolining act)",
+      "year": "1950"
+    },
+    {
+      "id": "chanceOfALifetime1956",
+      "mp4": "Chance_of_a_lifetime_02_12_56.ia.mp4",
+      "duration": 1770,
+      "title": "\"Chance of a lifetime\" (1956)",
+      "year": "2009"
+    },
+    {
+      "id": "Dear_Phoebe--The_Christmas_Show",
+      "mp4": "Dear_Phoebe--The_Christmas_Show.mp4",
+      "duration": 1625,
+      "title": "\"Dear Phoebe\" The Christmas Show (1954)",
+      "year": "1954"
+    },
+    {
+      "id": "Dial999FiftyThousandHands",
+      "mp4": "Dial 999 - 50,000 Hands (1959) - Robert Beatty, William Hartnell & Patrick Troughton.mp4",
+      "duration": 1508,
+      "title": "\"Dial 999\" - 50,000 Hands",
+      "year": "1959"
+    },
+    {
+      "id": "Dustys_Trail_2",
+      "mp4": "Dustys_Trail_2.ia.mp4",
+      "duration": 1420,
+      "title": "\"Dusty's Trail\" - Brookhaven U.S.A (70's Sitcom) (Classic TV)",
+      "year": "1973"
+    },
+    {
+      "id": "EmperorNortonDeathValleyDays1956",
+      "mp4": "Emperor_Norton_Death_Valley_Days_1956.mp4",
+      "duration": 1769,
+      "title": "\"Emperor Norton\" (1956) — Season 4, Episode 21, of Death Valley Days",
+      "year": "1956"
+    },
+    {
+      "id": "EmperorNortonsBridgeTelephoneTime1956",
+      "mp4": "Emperor_Norton's_Bridge_Telephone_Time_(1956).mp4",
+      "duration": 1573,
+      "title": "\"Emperor Norton's Bridge\" (1956) — Season 1, Episode 8, of Telephone Time",
+      "year": "1956"
+    },
+    {
+      "id": "feliz-2000-telecinco-2000-01-01",
+      "mp4": "Campanadas 1999-2000 (Parte 1 3).ia.mp4",
+      "duration": 3690,
+      "title": "\"Feliz 2000\" - Telecinco",
+      "year": "1999"
+    },
+    {
+      "id": "Four_Star_Playhouse--The_Gift",
+      "mp4": "Four_Star_Playhouse--The_Gift.mp4",
+      "duration": 1529,
+      "title": "\"Four Star Playhouse\" The Gift (1953)",
+      "year": "1953"
+    },
+    {
+      "id": "I_Married_Joan",
+      "mp4": "IMarriedJoanTalentScout.mp4",
+      "duration": 1470,
+      "title": "\"I Married Joan\" - Talent Scout (Classic TV)",
+      "year": "1953"
+    },
+    {
+      "id": "Game_Show_Lucille_Ball",
+      "mp4": "Ive_Got_A_Secret.mp4",
+      "duration": 1758,
+      "title": "\"I've Got a Secret\" - Episode with Lucille Ball & Desi Arnaz (Classic TV)",
+      "year": "2008"
+    },
+    {
+      "id": "JUDGE_ROY_BEAN_Black_Jack",
+      "mp4": "JUDGE_ROY_BEAN_Black_Jack.mp4",
+      "duration": 1539,
+      "title": "\"Judge Roy Bean\" Black Jack",
+      "year": "1956"
+    },
+    {
+      "id": "JUDGE_ROY_BEAN_Letty_Leaves_Home",
+      "mp4": "JUDGE_ROY_BEAN_Letty_Leaves_Home.mp4",
+      "duration": 1584,
+      "title": "\"Judge Roy Bean\" Letty Leaves Home",
+      "year": "1956"
+    },
+    {
+      "id": "JUDGE_ROY_BEAN_Slightly_Prodigal",
+      "mp4": "JUDGE_ROY_BEAN_Slightly_Prodigal.mp4",
+      "duration": 1593,
+      "title": "\"Judge Roy Bean\" Slightly Prodigal",
+      "year": "1956"
+    },
+    {
+      "id": "JUDGE_ROY_BEAN_The_Fugitive",
+      "mp4": "JUDGE_ROY_BEAN_The_Fugitive.mp4",
+      "duration": 1553,
+      "title": "\"Judge Roy Bean\" The Fugitive",
+      "year": "1956"
+    },
+    {
+      "id": "Friendly_Enemies",
+      "mp4": "Mack_And_Myer_For_Hire_Finders_Weepers.ia.mp4",
+      "duration": 690,
+      "title": "\"Mack and Myer for Hire\" - Finders Weepers (Classic TV)",
+      "year": "1963"
+    },
+    {
+      "id": "Mack_and_Myer_For_Hire_Dueling_Fools",
+      "mp4": "Mack_and_myer_for_hire_duelingFools.ia.mp4",
+      "duration": 688,
+      "title": "\"Mack and Myer For Hire\": Dueling Fools (Classic TV)",
+      "year": "1963"
+    },
+    {
+      "id": "Mack_And_Myer_For_Hire_Jennie",
+      "mp4": "MackAndMyerMeetJennie.mp4",
+      "duration": 689,
+      "title": "\"Mack And Myer For Hire\": Mack & Myer Meet Jennie (Classic TV)",
+      "year": "1963"
+    },
+    {
+      "id": "Mama1955",
+      "mp4": "Mama1955.ia.mp4",
+      "duration": 1576,
+      "title": "\"Mama\" - Mama's Nursery School (50's TV Show)",
+      "year": "1955"
+    },
+    {
+      "id": "Mama4",
+      "mp4": "Mama4.ia.mp4",
+      "duration": 1521,
+      "title": "\"Mama\" - T.R.'s Surprise Party (1954)",
+      "year": "1954"
+    },
+    {
+      "id": "ManufacturingConsentChomsky",
+      "mp4": "Manufacturing Consent - Noam Chomsky and the Media (1992).mp4",
+      "duration": 10028,
+      "title": "\"Manufacturing Consent: Noam Chomsky & the Media\" (1992) 📺",
+      "year": "1992"
+    },
+    {
+      "id": "martinKanePrivateEye-AJockeyIsMurdered1951",
+      "mp4": "Martin_Kane_Jockey_murdered_1951.mp4",
+      "duration": 1628,
+      "title": "\"Martin Kane Private Eye\" - A jockey is murdered (1951)",
+      "year": "2009"
+    },
+    {
+      "id": "martinKanePrivateEye-NightclubMurder1952",
+      "mp4": "Martin_Kane_Nightclub_murder_01_31_1952.mp4",
+      "duration": 1587,
+      "title": "\"Martin Kane Private Eye\" - Nightclub murder (1952)",
+      "year": "2008"
+    },
+    {
+      "id": "martinKanePrivateEye-RestHomeMurder1951",
+      "mp4": "Martin_Kane_Rest_Home_Murder_1951.mp4",
+      "duration": 1598,
+      "title": "\"Martin Kane Private Eye\" - Rest home murder (1951)",
+      "year": "2009"
+    },
+    {
+      "id": "martinKanePrivateEyeBlackPearls",
+      "mp4": "Martin_Kane_Black_Pearls_3_27_52.mp4",
+      "duration": 1580,
+      "title": "\"Martin Kane, Private Eye\" - Black Pearls",
+      "year": "2008"
+    },
+    {
+      "id": "MEDIC_Time_To_Be_Alive",
+      "mp4": "MEDIC_Time_To_Be_Alive.mp4",
+      "duration": 1558,
+      "title": "\"Medic\" A Time to Be Alive",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_Boy_In_The_Storm",
+      "mp4": "MEDIC_Boy_In_The_Storm.mp4",
+      "duration": 1554,
+      "title": "\"Medic\" Boy in the Storm",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_Break_Through",
+      "mp4": "MEDIC_Break_Through.mp4",
+      "duration": 1559,
+      "title": "\"Medic\" Break Through the Bars",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_Dr_Impossible",
+      "mp4": "MEDIC_Dr_Impossible.mp4",
+      "duration": 1563,
+      "title": "\"Medic\" Dr. Impossible",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_Flash_Of_Darkness",
+      "mp4": "MEDIC_Flash_Of_Darkness.mp4",
+      "duration": 1497,
+      "title": "\"Medic\" Flash of Darkness",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_General_Practitioner",
+      "mp4": "MEDIC_General_Practitioner.mp4",
+      "duration": 1522,
+      "title": "\"Medic\" General Practitioner",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_My_Brother_Joe",
+      "mp4": "MEDIC_My_Brother_Joe.mp4",
+      "duration": 1554,
+      "title": "\"Medic\" My Brother Joe",
+      "year": "1954"
+    },
+    {
+      "id": "MEDIC_Never_Comes_Sunday",
+      "mp4": "MEDIC_Never_Comes_Sunday.mp4",
+      "duration": 1553,
+      "title": "\"Medic\" Never Comes Sunday",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_The_Wild_Intruder",
+      "mp4": "MEDIC_The_Wild_Intruder.mp4",
+      "duration": 1568,
+      "title": "\"Medic\" The Wild Intruder",
+      "year": "1954"
+    },
+    {
+      "id": "MEDIC_Til_the_Song_Is_Done_-_Til_The_Dance_Is_Gone",
+      "mp4": "MEDIC_Til_the_Song_Is_Done_-_Til_The_Dance_Is_Gone.mp4",
+      "duration": 1557,
+      "title": "\"Medic\" Till the Song Is Done, till the Dance Is Gone",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_Walk_With_Lions",
+      "mp4": "MEDIC_Walk_With_Lions.mp4",
+      "duration": 1556,
+      "title": "\"Medic\" Walk with Lions",
+      "year": "1955"
+    },
+    {
+      "id": "MEDIC_Who_Search_for_Truth",
+      "mp4": "MEDIC_Who_Search_for_Truth.mp4",
+      "duration": 1555,
+      "title": "\"Medic\" Who Search for Truth",
+      "year": "1956"
+    },
+    {
+      "id": "A_Date_For_Doris",
+      "mp4": "A_Date_For_Doris.ia.mp4",
+      "duration": 1538,
+      "title": "\"Meet Corliss Archer\" - A Date for Doris",
+      "year": "1954"
+    },
+    {
+      "id": "Corliss_The_Cheerleader",
+      "mp4": "Corliss_The_Cheerleader.ia.mp4",
+      "duration": 1550,
+      "title": "\"Meet Corliss Archer\" - Corliss The Cheerleader",
+      "year": "1954"
+    },
+    {
+      "id": "Meet_Corliss_Archer_1954",
+      "mp4": "Meet_Corliss_Archer.ia.mp4",
+      "duration": 1551,
+      "title": "\"Meet Corliss Archer\" - Friends Forever",
+      "year": "1954"
+    },
+    {
+      "id": "Meet_Corliss_Archer_Algebra",
+      "mp4": "Meet_Corliss_Archer_Algebra.ia.mp4",
+      "duration": 1548,
+      "title": "\"Meet Corliss Archer\" - The Algebra Problem",
+      "year": "1954"
+    },
+    {
+      "id": "Corliss_Archer_Vase",
+      "mp4": "Meet_Corliss_Archer_Vase.ia.mp4",
+      "duration": 1546,
+      "title": "\"Meet Corliss Archer\" - The Vase That Came for Dinner",
+      "year": "1954"
+    },
+    {
+      "id": "Ed_the_Beneficiary",
+      "mp4": "Mr_Ed.ia.mp4",
+      "duration": 1528,
+      "title": "\"Mister Ed\" - Ed the Beneficiary",
+      "year": "1962"
+    },
+    {
+      "id": "PumpkinSeatBeltPSA",
+      "mp4": "416-9 PUMPKIN Seat Belt PSA National Version 06-11-1979.mp4",
+      "duration": 33,
+      "title": "\"Pumpkin\" Seat Belt PSA 1979",
+      "year": "1979"
+    },
+    {
+      "id": "rockyJonesSpaceRangerRockysOdyssey1954",
+      "mp4": "Rocky_Jones_-_Rockys_Odyssey_III_10_03_1954.ia.mp4",
+      "duration": 1514,
+      "title": "\"Rocky Jones, Space Ranger\" - Rocky's Odyssey (1954)",
+      "year": "2008"
+    },
+    {
+      "id": "Rocky_King_Detective",
+      "mp4": "RockyKingDetective-MurderPhD.mp4",
+      "duration": 1482,
+      "title": "\"Rocky King Detective\" - Murder, PH.D.",
+      "year": "1953"
+    },
+    {
+      "id": "Rocky_King_Detective_2",
+      "mp4": "RockyKingDetective-MurderScoresAKnockout.mp4",
+      "duration": 1622,
+      "title": "\"Rocky King, Detective\" - Murder Scores a Knockout (Classic TV)",
+      "year": "1952"
+    },
+    {
+      "id": "schoolHouse1949",
+      "mp4": "School_house_1949.mp4",
+      "duration": 1566,
+      "title": "\"School House\"  (1949)",
+      "year": "2008"
+    },
+    {
+      "id": "SmartGuysPilot",
+      "mp4": "Smart Guys Pilot.mp4",
+      "duration": 1430,
+      "title": "\"Smart Guys\" Unsold Pilot",
+      "year": "1988"
+    },
+    {
+      "id": "studioOneMr.MummerysSuspicion1951",
+      "mp4": "Studio_One_Mr_Mummerys_suspicion_09_03_51.ia.mp4",
+      "duration": 3560,
+      "title": "\"Studio One\" - Mr. Mummery's suspicion (1951)",
+      "year": "2009"
+    },
+    {
+      "id": "Ozzie_and_Harriet_Riding_Lesson",
+      "mp4": "Ozzie_and_Harriet.ia.mp4",
+      "duration": 1764,
+      "title": "\"The Adventures of Ozzie and Harriet\" - Rick's Riding Lesson",
+      "year": "1958"
+    },
+    {
+      "id": "Ozzie_and_Harriet_Christmas",
+      "mp4": "Ozzie_and_Harriet.ia.mp4",
+      "duration": 1743,
+      "title": "\"The Adventures of Ozzie and Harriet\" 1956 Christmas episode",
+      "year": "2008"
+    },
+    {
+      "id": "THE_BUCCANEERS_Before_The_Mast",
+      "mp4": "THE_BUCCANEERS_Before_The_Mast.mp4",
+      "duration": 1508,
+      "title": "\"The Buccaneers\" Before the Mast",
+      "year": "1956"
+    },
+    {
+      "id": "THE_BUCCANEERS_Blackbeard",
+      "mp4": "THE_BUCCANEERS_Blackbeard.mp4",
+      "duration": 1489,
+      "title": "\"The Buccaneers\" Blackbeard",
+      "year": "1956"
+    },
+    {
+      "id": "THE_BUCCANEERS_Blood_Will_Tell",
+      "mp4": "THE_BUCCANEERS_Blood_Will_Tell.mp4",
+      "duration": 1475,
+      "title": "\"The Buccaneers\" Blood Will Tell (1957)",
+      "year": "2009"
+    },
+    {
+      "id": "THE_BUCCANEERS_Captain_Dan_Tempest",
+      "mp4": "THE_BUCCANEERS_Captain_Dan_Tempest.mp4",
+      "duration": 1489,
+      "title": "\"The Buccaneers\" Captain Dan Tempest",
+      "year": "1956"
+    },
+    {
+      "id": "THE_BUCCANEERS_Conquest_Of_New_Providence",
+      "mp4": "THE_BUCCANEERS_Conquest_Of_New_Providence.mp4",
+      "duration": 1475,
+      "title": "\"The Buccaneers\" Conquest of New Providence",
+      "year": "1957"
+    },
+    {
+      "id": "THE_BUCCANEERS_Conquistador",
+      "mp4": "THE_BUCCANEERS_Conquistador.mp4",
+      "duration": 1468,
+      "title": "\"The Buccaneers\" Conquistador",
+      "year": "1957"
+    },
+    {
+      "id": "THE_BUCCANEERS_Cutlass_Wedding",
+      "mp4": "THE_BUCCANEERS_Cutlass_Wedding.mp4",
+      "duration": 1472,
+      "title": "\"The Buccaneers\" Cutlass Wedding",
+      "year": "1957"
+    },
+    {
+      "id": "THE_BUCCANEERS_Dan_Tempest_And_The_Amazons",
+      "mp4": "THE_BUCCANEERS_Dan_Tempest_And_The_Amazons.mp4",
+      "duration": 1501,
+      "title": "\"The Buccaneers\" Dan Tempest and the Amazons",
+      "year": "1956"
+    },
+    {
+      "id": "THE_BUCCANEERS_Dan_Tempests_War_With_Spain",
+      "mp4": "THE_BUCCANEERS_Dan_Tempests_War_With_Spain.mp4",
+      "duration": 1488,
+      "title": "\"The Buccaneers\" Dan Tempest's War with Spain",
+      "year": "1956"
+    },
+    {
+      "id": "THE_BUCCANEERS_Dangerous_Cargo",
+      "mp4": "THE_BUCCANEERS_Dangerous_Cargo.mp4",
+      "duration": 1474,
+      "title": "\"The Buccaneers\" Dangerous Cargo",
+      "year": "1957"
+    },
+    {
+      "id": "THE_BUCCANEERS_Dead_Mans_Rock",
+      "mp4": "THE_BUCCANEERS_Dead_Mans_Rock.mp4",
+      "duration": 1470,
+      "title": "\"The Buccaneers\" Dead Man's Rock",
+      "year": "1957"
+    },
+    {
+      "id": "THE_BUCCANEERS_Pirate_Honour",
+      "mp4": "THE_BUCCANEERS_Pirate_Honour.mp4",
+      "duration": 1474,
+      "title": "\"The Buccaneers\" Pirate Honour",
+      "year": "1957"
+    },
+    {
+      "id": "THE_BUCCANEERS_The_Aztec_Treasure",
+      "mp4": "THE_BUCCANEERS_The_Aztec_Treasure.mp4",
+      "duration": 1456,
+      "title": "\"The Buccaneers\" The Aztec Treasure",
+      "year": "1957"
+    },
+    {
+      "id": "THE_BUCCANEERS_The_Decoy",
+      "mp4": "THE_BUCCANEERS_The_Decoy.mp4",
+      "duration": 1476,
+      "title": "\"The Buccaneers\" The Decoy (1957)",
+      "year": "2009"
+    },
+    {
+      "id": "THE_BUCCANEERS_Instrument_Of_War",
+      "mp4": "THE_BUCCANEERS_Instrument_Of_War.mp4",
+      "duration": 1473,
+      "title": "\"The Buccaneers\" The Instrument of War",
+      "year": "1957"
+    },
+    {
+      "id": "Dennis_OKeefe_Counterfeiters",
+      "mp4": "Dennis_OKeefe_2.ia.mp4",
+      "duration": 1502,
+      "title": "\"The Dennis O'Keefe Show\" - It's Only Money",
+      "year": "1959"
+    },
+    {
+      "id": "Dennis_OKeefe",
+      "mp4": "Dennis_O_Keefe_Show.ia.mp4",
+      "duration": 1523,
+      "title": "\"The Dennis O'Keefe Show\" Episode 1",
+      "year": "1959"
+    },
+    {
+      "id": "theDinahShoreShowc1952",
+      "mp4": "Dinah_Shore_Show_1952.ia.mp4",
+      "duration": 865,
+      "title": "\"The Dinah Shore Show\" (c1952)",
+      "year": "2009"
+    },
+    {
+      "id": "TheEmperorNortonBonanza1966",
+      "mp4": "The_Emperor_Norton_Bonanza_1966.mp4",
+      "duration": 3132,
+      "title": "\"The Emperor Norton\" (1966) — Season 7, Episode 23, of Bonanza",
+      "year": "1966"
+    },
+    {
+      "id": "theFordFestival1951",
+      "mp4": "Ford_Festival_04_26_1951.ia.mp4",
+      "duration": 3059,
+      "title": "\"The Ford Festival\" (1951)",
+      "year": "2009"
+    },
+    {
+      "id": "Lucy_Show_Main_Street",
+      "mp4": "Lucy_MelTorme.ia.mp4",
+      "duration": 1518,
+      "title": "\"The Lucy Show\" - Main Street U.S.A.",
+      "year": "1967"
+    },
+    {
+      "id": "theOldAmericanBarnDance1953",
+      "mp4": "1_Old_american_barn_dance_1953.ia.mp4",
+      "duration": 1667,
+      "title": "\"The old american barn dance\" (1953)",
+      "year": "2009"
+    },
+    {
+      "id": "thePerryComoShow-16september1953",
+      "mp4": "53-09-16_Perry_Como_show.ia.mp4",
+      "duration": 864,
+      "title": "\"The Perry Como Show\" - 16/September/1953",
+      "year": "2009"
+    },
+    {
+      "id": "thePerryComoShow-20january1954",
+      "mp4": "54-01-20_Perry_Como_show.ia.mp4",
+      "duration": 877,
+      "title": "\"The Perry Como Show\" - 20/January/1954",
+      "year": "2009"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "golden-hour-bumper-0",
+      "slides": [
+        {
+          "text": "we now return you to the programme already in progress."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "golden-hour-bumper-1",
+      "slides": [
+        {
+          "text": "this tape has been rewound more times than you can count."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "golden-hour-bumper-2",
+      "slides": [
+        {
+          "text": "someone recorded over the end of this. we left it in."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "golden-hour-bumper-3",
+      "slides": [
+        {
+          "text": "stations signed off at midnight. this one did not."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "golden-hour-bumper-4",
+      "slides": [
+        {
+          "text": "[golden hour]"
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "golden-hour-bumper-5",
+      "slides": [
+        {
+          "text": "the tracking is off. that is part of it."
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

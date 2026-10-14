@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "identifier": "demo-item-a",
+    "title": "Demo Item A",
+    "date": "1993-05-01",
+    "description": "The first fixture item.",
+    "licenseurl": "http://creativecommons.org/licenses/by/4.0/",
+    "collection": ["democollection", "test-fixtures"]
+  },
+  "files": [
+    {"name": "demo-item-a.mp4", "format": "h.264", "length": "900.4"},
+    {"name": "demo-item-a.ogg", "format": "Ogg Vorbis", "length": "900.4"}
+  ]
+}

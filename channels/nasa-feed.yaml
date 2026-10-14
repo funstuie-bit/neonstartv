@@ -1,0 +1,33 @@
+id: nasa-feed
+name: NASA FEED
+color: "#7C5CFF"
+family: science
+description: "Mission footage, press conferences and resource reels straight from the agency's own archive. Long stretches of nothing happening, beautifully."
+logomark:
+  type: pixel
+  rows:
+    - "....c..."
+    - "...ccc.."
+    - "...ccc.."
+    - "...ccc.."
+    - "..ccccc."
+    - ".c.cc.c."
+    - "c..cc..c"
+    - "........"
+source:
+  query: 'mediatype:movies AND collection:nasa AND format:MPEG4'
+  limit: 60
+  sort: 'date asc'
+skim:
+  outS: null
+bumpers:
+  copy:
+    - "telemetry nominal. keep watching."
+    - "this was recorded because someone had to record something."
+    - "the downlink is noisy and we are leaving it that way."
+    - "three hours of docking procedure. enjoy responsibly."
+    - "[nasa feed]"
+    - "the commentary is calm because nothing is wrong."
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

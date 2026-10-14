@@ -1,0 +1,33 @@
+id: saturday-morning
+name: SATURDAY MORNING
+color: "#B6FF3C"
+family: kids
+description: "Cartoons, toy ads, and the exact energy of being awake at 6am on a Saturday with nothing to do but watch."
+logomark:
+  type: pixel
+  rows:
+    - "........"
+    - "cc....cc"
+    - "cccccccc"
+    - "ccllllcc"
+    - ".cccccc."
+    - "..dddd.."
+    - "...dd..."
+    - "........"
+source:
+  query: 'mediatype:movies AND collection:vhskids AND format:MPEG4'
+  limit: 80
+  sort: 'title asc'
+skim:
+  outS: null
+bumpers:
+  copy:
+    - "poured a bowl of cereal. you are ready."
+    - "the adverts are longer than the cartoons now."
+    - "this is the tape that lived under the television."
+    - "school is out. the schedule does not know that."
+    - "[saturday morning]"
+    - "someone left the recording going past the end of the show."
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

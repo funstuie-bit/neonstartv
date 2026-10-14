@@ -1,0 +1,35 @@
+# NeonStarTV channel definition.
+# See docs/authoring-channels.md for every field.
+id: computer-chronicles
+name: COMPUTER CHRONICLES
+color: "#00E5FF"
+family: tv-series
+description: "The long-running computer show, in order, all of it — beige boxes, bold predictions, and the occasional demo that no longer runs."
+logomark:
+  type: pixel
+  rows:
+    - "..kkkk.."
+    - ".kcccck."
+    - ".kclllk."
+    - ".kcclck."
+    - ".kkkkkk."
+    - "..k..k.."
+    - ".kkkkkk."
+    - "........"
+source:
+  query: 'mediatype:movies AND collection:computerchronicles AND format:MPEG4'
+  limit: 60
+  sort: 'date asc'
+skim:
+  outS: null
+bumpers:
+  copy:
+    - "you taped this off the air and never labelled the cassette."
+    - "the presenter is wearing a jacket that cost more than the computer."
+    - "tune in next week for another format war."
+    - "this episode is brought to you by the concept of 640K."
+    - "[computer chronicles]"
+    - "somewhere a VCR is still blinking 12:00."
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

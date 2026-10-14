@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEONSTAR TV</title>
+<meta name="theme-color" content="#0B0416">
+<script>
+  (function (d, w) {
+    var root = d.documentElement, skin = 'neon', kept = null, last = null, i;
+    try { kept = w.localStorage.getItem('neonstartv:skin'); } catch (e) {}
+    if (kept === 'modern' || kept === 'neon') skin = kept;
+    var q = String(w.location.search || '').replace(/^\?/, '').split('&');
+    for (i = 0; i < q.length; i++) if (q[i] === 'skin' || q[i].indexOf('skin=') === 0) last = q[i].slice(5);
+    if (last === 'classic') last = 'neon';
+    if (last === 'modern' || last === 'neon') {
+      skin = last;
+      try { w.localStorage.setItem('neonstartv:skin', skin); } catch (e) {}
+    }
+    root.setAttribute('data-skin', skin);
+    if (skin !== 'neon') {
+      root.classList.remove('theme-neon');
+      var meta = d.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', '#0A0E1A');
+      return;
+    }
+    var faces = ['vt323', 'silkscreen-400', 'silkscreen-700'];
+    for (i = 0; i < faces.length; i++) {
+      var link = d.createElement('link');
+      link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = 'anonymous';
+      link.href = 'assets/fonts/' + faces[i] + '.woff2';
+      d.head.appendChild(link);
+    }
+  })(document, window);
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/brand/mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="epg-header-bar">
+    <a class="epg-header-logo" href="?">NEONSTAR TV</a>
+    <div class="header-nav">
+      <button type="button" class="header-nav-item active" data-nav="guide">GUIDE</button>
+      <button type="button" class="header-nav-item" data-nav="directory">DIRECTORY</button>
+      <button type="button" class="header-nav-item" data-nav="about">ABOUT</button>
+      <button type="button" class="header-nav-item" data-nav="updates">UPDATES</button>
+    </div>
+    <div class="header-spacer"></div>
+    <span class="header-live"><span class="header-live-dot"></span>LIVE</span>
+    <span class="header-viewers" id="viewers"><span class="header-viewers-num">1</span> WATCHING</span>
+    <span class="epg-header-clock" id="clock">--:--:--</span>
+  </div>
+
+  <main id="app" class="app app--guide">
+    <div class="stage stage--guide">
+      <div class="stage-video-col">
+        <div class="stage-video-wrap" id="videoWrap">
+          <video class="stage-video" id="video" playsinline preload="none"></video>
+
+          <!-- channel-change / rebuffer slate -->
+          <div class="tuning-slate" id="tuning" hidden>
+            <div class="tuning-slate-scan"></div>
+            <div class="tuning-slate-band"></div>
+            <div class="tuning-slate-inner">
+              <div class="tuning-slate-title">NOW TUNING</div>
+              <div class="tuning-slate-sub">PLEASE STAND BY<span class="tuning-dots"><span>.</span><span>.</span><span>.</span><span>.</span></span></div>
+              <div class="tuning-slate-ch" id="tuningCh">CH 00</div>
+            </div>
+          </div>
+
+          <!-- station-ID / bump card (drawn in place of the picture) -->
+          <div class="bump-renderer" id="bumpCard" hidden>
+            <div class="bump-text-wrap"><div class="bump-text" id="bumpText"></div></div>
+            <div class="bump-attribution" id="bumpCredit" hidden></div>
+          </div>
+
+          <!-- up-next card shown during a "block" break -->
+          <div class="up-next-card" id="upNextCard" hidden>
+            <div class="up-next-inner">
+              <div class="up-next-label">UP NEXT</div>
+              <div class="up-next-title" id="upNextTitle"></div>
+              <div class="up-next-channel" id="upNextChannel"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-guide-controls">
+          <button type="button" class="bbtn bbtn-outline" id="chDown" title="previous channel">◄ CH</button>
+          <span class="guide-ctrl-ch" id="ctrlCh">CH 01</span>
+          <button type="button" class="bbtn bbtn-outline" id="chUp" title="next channel">CH ►</button>
+          <button type="button" class="bbtn bbtn-gold" id="playBtn" title="play / pause">PAUSE</button>
+          <button type="button" class="bbtn bbtn-outline" id="stopBtn" title="stop and return to standby">STOP</button>
+          <span class="guide-ctrl-url">NEONSTAR TV</span>
+        </div>
+        <div class="stage-branding"><span class="branding-name" id="brandName">NEONSTAR TV</span></div>
+      </div>
+
+      <div class="stage-info-col">
+        <div class="guide-info-channel-header">
+          <span id="infoLogomark"></span>
+          <span class="guide-info-channel-name" id="infoName">—</span>
+          <span class="btag btag-ghost guide-info-channel-num" id="infoChNum">CH 00</span>
+        </div>
+        <div class="guide-info-description" id="infoDesc"></div>
+
+        <div class="guide-info-now">
+          <div class="guide-info-now-label">NOW PLAYING</div>
+          <div class="guide-info-now-title-row">
+            <span class="guide-info-now-title" id="infoTitle">—</span>
+            <span class="btag btag-cyan guide-info-year-badge" id="infoYear"></span>
+          </div>
+          <div class="guide-info-credits" id="infoCredits"></div>
+          <div class="guide-info-now-desc" id="infoNowDesc"></div>
+        </div>
+
+        <div class="vcr-progress">
+          <span class="vcr-elapsed" id="vcrElapsed">0:00</span>
+          <span class="vcr-bar" id="vcrBar">
+            <span class="vcr-bar-fill" id="vcrFill" style="width:0%"></span>
+            <span class="comment-markers" id="vcrMarkers"></span>
+            <span class="vcr-bar-thumb" id="vcrThumb"></span>
+          </span>
+          <span class="vcr-remaining" id="vcrRemaining">0:00</span>
+        </div>
+
+        <div class="guide-info-upcoming">
+          <div class="guide-info-upcoming-label">UP NEXT</div>
+          <div id="upNext"></div>
+        </div>
+
+        <div class="social" id="social">
+          <div class="social-row">
+            <span class="social-label">REACT</span>
+            <span class="reactions" id="reactions"></span>
+          </div>
+          <div class="social-row">
+            <span class="social-label">CHAT</span>
+            <span class="comment-entry">
+              <input type="text" id="commentInput" maxlength="120" placeholder="say something about this tape…" autocomplete="off">
+              <button type="button" class="bbtn bbtn-outline" id="commentSend">POST</button>
+            </span>
+          </div>
+          <div class="comment-list" id="commentList"></div>
+          <div class="social-note">Local-only: reactions and chat are stored in this browser — no server.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tv-grid" id="tvGrid"></div>
+
+    <!-- standby slate: nothing plays until you tune in -->
+    <div class="standby" id="standby">
+      <div class="standby-inner">
+        <div class="standby-logo">NEONSTAR TV<small>PROGRAM GUIDE</small></div>
+        <p class="standby-lede">24/7 channels cut from Internet Archive video, all running on
+          one shared clock. Tune in and it is always already on air.</p>
+        <div class="standby-stats">
+          <div class="sb-stat"><span class="sb-stat-val" id="stChannels">–</span><span class="sb-stat-sub">CHANNELS AND COUNTING</span></div>
+          <div class="sb-stat"><span class="sb-stat-val">24/7</span><span class="sb-stat-sub">LIVE SYNC</span></div>
+          <div class="sb-stat"><span class="sb-stat-val" id="stHours">–</span><span class="sb-stat-sub">HOURS AND COUNTING</span></div>
+        </div>
+        <button type="button" class="bbtn bbtn-gold tunein" id="tuneBtn">TUNE IN</button>
+        <p class="standby-hint">or press any key · <span id="standbyNote">selected channel: —</span></p>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay" id="ov-directory"><div class="directory-grid"></div></div>
+
+  <div class="overlay" id="ov-about">
+    <div class="prose">
+      <h1>NEONSTAR TV</h1>
+      <p>A linear-TV engine for Internet Archive video. There is no stream server: the page
+      syncs to a shared clock, works out which clip (or station ID) should be on air and
+      how far into it, then streams that clip straight from <code>archive.org</code> and
+      seeks to the offset. Any static host will do.</p>
+      <p>Channel line-ups are plain JSON produced by the bundled publisher, so you can
+      point it at whatever archive.org material you like. Bumpers, station IDs and
+      “block” breaks are scheduled deterministically from the clock, so every viewer sees
+      the same thing at the same moment.</p>
+      <p>Nothing plays until you press <strong>TUNE IN</strong>; <strong>PAUSE</strong>
+      holds the picture and <strong>STOP</strong> returns to standby. Reactions and chat
+      are deliberately local-only in this build — they live in your browser, with no
+      backend.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-updates">
+    <div class="prose">
+      <h1>UPDATES</h1>
+      <p><strong>2026-10-13 — v0.1</strong>. First standalone release: unbranded engine,
+      own fonts (VT323 / Silkscreen, OFL), NeonStar skin, bundled publisher that builds
+      channels from archive.org queries, no third-party dependencies.</p>
+      <p>To change what is on air, edit <code>channels/*.yaml</code> and re-run
+      <code>make publish</code>.</p>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <div class="sb-row">
+      <span class="sb-left" id="sbLeft">— CHANNELS · ARCHIVE.ORG</span>
+      <span class="sb-center">Like cable TV, but weirder.</span>
+      <span class="sb-right" id="sbRight">NEONSTAR TV</span>
+    </div>
+    <span class="skin-switch sb-skin" role="group" aria-label="Look">
+      <span class="skin-switch-label" aria-hidden="true">LOOK</span>
+      <button type="button" class="skin-switch-opt" data-skin="neon">NEON</button>
+      <button type="button" class="skin-switch-opt" data-skin="modern">FLAT</button>
+    </span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

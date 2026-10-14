@@ -1,0 +1,4 @@
+# Platform-level bumper copy (not a channel; the leading underscore marks it
+# as supporting config). Optional file.
+bumps:
+  copy: ["Fixture platform identification.", "Fixture station break."]

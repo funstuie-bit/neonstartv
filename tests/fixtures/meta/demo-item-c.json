@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "identifier": "demo-item-c",
+    "title": "Demo Item C",
+    "date": "1995-03-03",
+    "description": "An audio-only fixture item with no video."
+  },
+  "files": [
+    {"name": "demo-item-c.ogg", "format": "Ogg Vorbis", "length": "600.0"}
+  ]
+}

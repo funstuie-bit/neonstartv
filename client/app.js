@@ -1,0 +1,1033 @@
+/* NEONSTAR TV — client engine.
+ *
+ * No stream server. Position is a pure function of a shared clock; video bytes are
+ * streamed and seeked straight from archive.org. Station-ID bumpers and "block"
+ * breaks are interleaved by a seeded-deterministic algorithm, so every viewer sees
+ * the same thing at the same moment.
+ *
+ * Everything deployment-specific lives in CONFIG below — edit it and nothing else.
+ */
+(() => {
+  "use strict";
+  const CONFIG = {
+    name: "NeonStarTV",
+    dataBase: "data",                                  // where lineup.json + manifests live
+    audioBase: "assets/bumpers/music/",                // bumper music, relative to the page
+    clockPath: "/?_clock=",                            // any host's Date header is the clock
+    storagePrefix: "neonstartv:",                      // localStorage namespace
+    skin: "neon",                                      // "neon" | "modern"
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+
+  const DEADBAND_MS = 2000;
+  const SYNC_MS = 10_000;
+  const DRIFT_MS = 1000;
+  const GRID_MS = 15_000;
+  const WINDOW_BACK_MS = 10 * 60_000;
+  const WINDOW_FWD_MS = 170 * 60_000;
+
+  /* ================================================================ clock */
+
+  let offsetSec = 0, clockSynced = false;
+  const nowSec = () => Date.now() / 1000 + offsetSec;
+  const nowMs = () => Math.round(nowSec() * 1000);
+
+  async function probe() {
+    const t0 = Date.now();
+    const res = await fetch(`${location.origin}${CONFIG.clockPath}${t0}`, { cache: "no-store" });
+    const t1 = Date.now();
+    const date = res.headers.get("date");
+    if (!date) return null;
+    const ms = new Date(date).getTime();
+    if (!Number.isFinite(ms)) return null;
+    return { rtt: t1 - t0, skewMs: ms - (t0 + (t1 - t0) / 2) };
+  }
+  async function syncClock() {
+    const samples = [];
+    for (let i = 0; i < 3; i++) { const s = await probe(); if (s) samples.push(s); }
+    if (!samples.length) return false;
+    samples.sort((a, b) => a.rtt - b.rtt);
+    const best = samples[0];
+    offsetSec = Math.abs(best.skewMs) > DEADBAND_MS ? best.skewMs / 1000 : 0;
+    clockSynced = true;
+    return true;
+  }
+
+  /* ============================================================ logomarks */
+  // pixel-logomark renderer: channel art arrives as `rows` (a square grid of chars),
+  // coloured from the channel's own hue
+  const KG = { k: "#0b0f26", n: "#2a3580", s: "#8899cc", p: "#e8eaf0", g: "#ffd740" };
+  const PAL = { shade: { hueToward: 255, hueStep: 14, satMul: 1.1, valueMul: .6 },
+                light: { hueToward: 50,  hueStep: 10, satMul: .6,  valueLift: .6 } };
+  const FALLBACK = "#666666";
+
+  function rgb2hsv(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0;
+    if (d) {
+      if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+      else if (mx === g) h = ((b - r) / d + 2) / 6;
+      else h = ((r - g) / d + 4) / 6;
+    }
+    return [h * 360, d ? (d / mx) * 100 : 0, mx * 100];
+  }
+  function hsv2hex(h, s, v) {
+    s /= 100; v /= 100;
+    const c = (i) => Math.round(255 * (v - v * s * Math.max(0, Math.min((i + h / 60) % 6, 4 - ((i + h / 60) % 6), 1))))
+      .toString(16).padStart(2, "0");
+    return `#${c(5)}${c(3)}${c(1)}`;
+  }
+  function hueToward(h, toward, step) {
+    const d = (toward - h + 540) % 360 - 180;
+    return (h + Math.sign(d) * Math.min(step, Math.abs(d)) + 360) % 360;
+  }
+  function palette(color) {
+    const base = /^#[0-9a-f]{6}$/i.test(color || "") ? color.toLowerCase() : FALLBACK;
+    const [h, s, v] = rgb2hsv(base);
+    const { shade, light } = PAL;
+    return Object.assign({}, KG, {
+      c: base,
+      d: hsv2hex(hueToward(h, shade.hueToward, shade.hueStep), Math.min(100, s * shade.satMul), v * shade.valueMul),
+      l: hsv2hex(hueToward(h, light.hueToward, light.hueStep), s * light.satMul, v + (100 - v) * light.valueLift),
+    });
+  }
+  function pixelRuns(rows) {
+    const out = [], open = new Map();
+    for (let y = 0; y < rows.length; y++) {
+      const line = rows[y], seen = new Set();
+      for (let x = 0; x < line.length;) {
+        const ch = line[x];
+        let end = x + 1;
+        while (end < line.length && line[end] === ch) end++;
+        if (ch !== ".") {
+          const key = `${x}:${end - x}:${ch}`;
+          const prev = open.get(key);
+          if (prev && prev.y + prev.h === y) prev.h++;
+          else { const box = { x, y, w: end - x, h: 1, t: ch }; out.push(box); open.set(key, box); }
+          seen.add(key);
+        }
+        x = end;
+      }
+      for (const k of [...open.keys()]) if (!seen.has(k)) open.delete(k);
+    }
+    return out;
+  }
+  function logomarkSVG(lm, color, size) {
+    if (!lm || lm.type !== "pixel" || !Array.isArray(lm.rows) || !lm.rows.length) return null;
+    const rows = lm.rows, n = rows.length;
+    if (!rows.every((r) => typeof r === "string" && r.length === n)) return null;
+    const px = n * Math.max(1, Math.floor(size / n));
+    const pal = palette(color);
+    const groups = new Map();
+    for (const box of pixelRuns(rows)) {
+      const fill = pal[box.t] || pal.p;
+      if (!groups.has(fill)) groups.set(fill, []);
+      groups.get(fill).push(box);
+    }
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", px); svg.setAttribute("height", px);
+    svg.setAttribute("viewBox", `0 0 ${n} ${n}`);
+    svg.setAttribute("shape-rendering", "crispEdges");
+    svg.setAttribute("class", "grid-channel-logomark");
+    for (const [fill, boxes] of groups) {
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("fill", fill);
+      for (const b of boxes) {
+        const r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", b.x); r.setAttribute("y", b.y);
+        r.setAttribute("width", b.w); r.setAttribute("height", b.h);
+        g.appendChild(r);
+      }
+      svg.appendChild(g);
+    }
+    return svg;
+  }
+
+  /* ==================================================== bump/break algo */
+  // seeded, deterministic: same breakIndex + seed => same bumper everywhere
+  const hash32 = (str) => { let h = 0; for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0; return h; };
+  const mulberry = (seed) => {
+    let t = seed | 0;
+    return () => {
+      t = (t + 0x6D2B79F5) | 0;
+      let n = Math.imul(t ^ (t >>> 15), 1 | t);
+      n ^= n + Math.imul(n ^ (n >>> 7), 61 | n);
+      return ((n ^ (n >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+
+  const SLIDE_MIN = 2500, SLIDE_BASE = 1500, SLIDE_PER_CHAR = 55;
+  const INTRO_MS = 3500, BLACK_MS = 1000, GAP_MS = 1000, MID_MS = 300, CARD_MS = 10000;
+  const slideMs = (text) => Math.max(SLIDE_MIN, SLIDE_BASE + String(text).length * SLIDE_PER_CHAR);
+  const slidesMs = (slides) => (slides || []).reduce((a, s) => a + slideMs(s.text), 0);
+  const bumpMs = (ch, plat) =>
+    INTRO_MS + slidesMs(ch.slides) + BLACK_MS + GAP_MS + MID_MS + slidesMs(plat.slides) + GAP_MS + BLACK_MS;
+
+  function inDateRange(range, t) {
+    if (!Array.isArray(range) || range.length !== 2) return false;
+    const [a, b] = range;
+    if (/^\d{4}-/.test(a)) return t >= Date.parse(`${a}T00:00:00Z`) && t <= Date.parse(`${b}T23:59:59.999Z`);
+    const key = (s) => { const [m, d] = s.split("-").map(Number); return m * 100 + d; };
+    const dt = new Date(t), day = (dt.getUTCMonth() + 1) * 100 + dt.getUTCDate();
+    const lo = key(a), hi = key(b);
+    return lo <= hi ? day >= lo && day <= hi : day >= lo || day <= hi;
+  }
+  function classify(bumps) {
+    const live = (bumps || []).filter((b) => b.active !== false);
+    return { live, yearRound: live.filter((b) => !b.date_range), seasonal: live.filter((b) => b.date_range) };
+  }
+  function pickBump(bumps, breakIndex, channelId, seed, seasonMs) {
+    if (!bumps || !bumps.length) return null;
+    const { live, yearRound, seasonal } = classify(bumps);
+    const pool = seasonal.some((b) => inDateRange(b.date_range, seasonMs))
+      ? live.filter((b) => !b.date_range || inDateRange(b.date_range, seasonMs))
+      : yearRound;
+    if (!pool.length) return null;
+    const r = mulberry(hash32(`${channelId}-break-${breakIndex}-${seed}`));
+    return pool[Math.floor(r() * pool.length)];
+  }
+  function pickAudio(audio, bumpId, breakIndex, seed) {
+    if (!audio || !audio.length) return null;
+    const r = mulberry(hash32(`${bumpId}-audio-${breakIndex}-${seed}`));
+    return Object.assign({}, audio[Math.floor(r() * audio.length)], { startOffset: Math.floor(r() * 60) });
+  }
+  function pickSting(stings, breakIndex, channelId, seed) {
+    if (!stings || !stings.length) return null;
+    const r = mulberry(hash32(`${channelId}-card-${breakIndex}-${seed}`));
+    return stings[Math.floor(r() * stings.length)];
+  }
+
+  // expand a list of programmes into a timeline of segments (video / bump / up-next)
+  function expand(items, ctx) {
+    const { channelBumps, platformBumps, channelAudio, platformAudio, channelId, seed, block, firstIndex, cycleStartMs, seasonAtMs } = ctx;
+    const plain = () => items.map((it) => ({ type: "video", item: it, durationMs: it.seconds * 1000 }));
+    if (!channelBumps || !channelBumps.length || !platformBumps || !platformBumps.length) return plain();
+
+    const out = [];
+    let cursor = cycleStartMs || 0, sinceBlock = 0, cardIndex = 0;
+    items.forEach((it, g) => {
+      const breakIndex = firstIndex + g;
+      out.push({ type: "video", item: it, durationMs: it.seconds * 1000 });
+      cursor += it.seconds * 1000;
+      sinceBlock += it.seconds * 1000;
+      if (block && g < items.length - 1 && sinceBlock < block.lengthMs) {
+        const sting = pickSting(block.stings, breakIndex, channelId, seed);
+        const dur = sting ? sting.lengthMs : block.cardMs;
+        out.push({ type: "up-next", breakIndex, cardIndex: cardIndex++, sting, durationMs: dur });
+        cursor += dur; sinceBlock += dur;
+        return;
+      }
+      sinceBlock = 0;
+      const season = seasonAtMs == null ? cursor : seasonAtMs;
+      const cb = pickBump(channelBumps, breakIndex, channelId, seed, season);
+      const pb = pickBump(platformBumps, breakIndex, "neonstar", seed, season);
+      if (cb && pb) {
+        out.push({
+          type: "bump", breakIndex,
+          channelBump: cb, platformBump: pb,
+          channelAudio: pickAudio(channelAudio || [], cb.id, breakIndex, seed),
+          platformAudio: pickAudio(platformAudio || [], pb.id, breakIndex, seed),
+          durationMs: bumpMs(cb, pb),
+        });
+        cursor += bumpMs(cb, pb);
+      }
+    });
+    return out;
+  }
+
+  /* ============================================================= schedule */
+
+  let audioBase = CONFIG.audioBase;
+  let channels = [];
+  let channelTagMap = {};
+  let tuned = null;
+  let lastPos = null;
+
+  const itemSeconds = (it) =>
+    Number.isInteger(it.outS) && it.outS > 0 && it.outS < it.duration ? it.outS : it.duration;
+
+  async function loadData() {
+    const lineup = await (await fetch(`${CONFIG.dataBase}/lineup.json`, { cache: "no-store" })).json();
+    if (typeof lineup.audioBase === "string" && lineup.audioBase) audioBase = lineup.audioBase;
+    const debug = /(^|&)debug(=|&|$)/.test(location.search.replace(/^\?/, ""));
+
+    const platformCache = new Map();
+    const getJson = async (path) => {
+      try { return await (await fetch(`${CONFIG.dataBase}/${path}`, { cache: "no-store" })).json(); }
+      catch (_) { return null; }
+    };
+
+    const out = [];
+    for (let i = 0; i < lineup.channels.length; i++) {
+      const ch = lineup.channels[i];
+      const ptr = ch.versions[0];
+      const manifest = await getJson(ptr.manifest);
+      if (!manifest) continue;
+      const details = ptr.details ? await getJson(ptr.details) : null;
+      const detailItems = details && Array.isArray(details.items) ? details.items : [];
+      const items = manifest.items.map((it, idx) => ({
+        ...it, seconds: itemSeconds(it), detail: detailItems[idx] || null,
+      }));
+      let platform = null;
+      if (manifest.platform) {
+        if (!platformCache.has(manifest.platform)) platformCache.set(manifest.platform, await getJson(manifest.platform));
+        platform = platformCache.get(manifest.platform);
+      }
+      out.push({
+        id: ch.id, num: i + 1, name: ch.name, emoji: ch.emoji || "", color: ch.color || null,
+        description: ch.description || "", family: ch.family || null, logomark: ch.logomark || null,
+        stats: ch.stats || {}, audioOverlay: !!ch.audioOverlay,
+        hidden: !!ch.debugOnly && !debug,
+        version: {
+          v: ptr.v, items, startIndex: ptr.startIndex || 0, channelId: ch.id,
+          epochMs: ptr.epochMs, effectiveAtMs: ptr.effectiveAtMs ?? ptr.epochMs,
+          bumps: manifest.bumps || [], audio: manifest.audio || [],
+          block: manifest.block || null,
+          platformBumps: (platform && platform.bumps) || [],
+          platformAudio: (platform && platform.audio) || [],
+          cycles: new Map(),
+        },
+      });
+    }
+    channels = out;
+    channelTagMap = {};
+    channels.forEach((c, i) => { channelTagMap[c.name.toLowerCase()] = i + 1; channelTagMap[c.id] = i + 1; });
+    channelTagMap.rewind = null;
+  }
+
+  function cycleOf(v, lap) {
+    if (v.cycles.has(lap)) return v.cycles.get(lap);
+    let segs, startMs;
+    if (lap === 0) {
+      segs = expand(v.items.slice(v.startIndex), {
+        channelBumps: v.bumps, platformBumps: v.platformBumps,
+        channelAudio: v.audio, platformAudio: v.platformAudio,
+        channelId: v.channelId, seed: `${v.v}.0`, block: v.block,
+        firstIndex: v.startIndex, cycleStartMs: v.epochMs,
+      });
+      startMs = v.epochMs;
+    } else if (lap > 0) {
+      const prev = cycleOf(v, lap - 1);
+      startMs = prev.startMs + prev.lengthMs;
+      segs = expand(v.items, {
+        channelBumps: v.bumps, platformBumps: v.platformBumps,
+        channelAudio: v.audio, platformAudio: v.platformAudio,
+        channelId: v.channelId, seed: `${v.v}.${lap}`, block: v.block,
+        firstIndex: 0, cycleStartMs: startMs,
+      });
+    } else {
+      segs = expand(v.items, {
+        channelBumps: v.bumps, platformBumps: v.platformBumps,
+        channelAudio: v.audio, platformAudio: v.platformAudio,
+        channelId: v.channelId, seed: `${v.v}.${lap}`, block: v.block,
+        firstIndex: 0, cycleStartMs: 0, seasonAtMs: v.epochMs,
+      });
+      const nextUp = cycleOf(v, lap + 1);
+      startMs = nextUp.startMs - segs.reduce((a, s) => a + s.durationMs, 0);
+    }
+    const lengthMs = segs.reduce((a, s) => a + s.durationMs, 0);
+    const c = { lap, startMs, segs, lengthMs };
+    v.cycles.set(lap, c);
+    return c;
+  }
+
+  function cycleAt(v, t) {
+    let c = cycleOf(v, 0);
+    let guard = 0;
+    while (t >= c.startMs + c.lengthMs && guard++ < 5000) c = cycleOf(v, c.lap + 1);
+    while (t < c.startMs && guard++ < 5000) c = cycleOf(v, c.lap - 1);
+    return c;
+  }
+
+  function positionAt(v, t) {
+    const c = cycleAt(v, t);
+    let acc = c.startMs;
+    for (let i = 0; i < c.segs.length; i++) {
+      const s = c.segs[i];
+      if (t >= acc && t < acc + s.durationMs) {
+        return { seg: s, index: i, cycle: c, startMs: acc,
+                 offsetSec: (t - acc) / 1000, remainingSec: (acc + s.durationMs - t) / 1000 };
+      }
+      acc += s.durationMs;
+    }
+    return { seg: c.segs[0], index: 0, cycle: c, startMs: c.startMs, offsetSec: 0, remainingSec: c.segs[0].durationMs / 1000 };
+  }
+
+  function nextVideoAfter(cycle, index) {
+    for (let i = index + 1; i < cycle.segs.length; i++) if (cycle.segs[i].type === "video") return cycle.segs[i].item;
+    const nxt = cycleOf(tuned.version, cycle.lap + 1);
+    return (nxt.segs.find((s) => s.type === "video") || {}).item || null;
+  }
+
+  function upcomingVideos(pos, n = 6) {
+    const out = [];
+    let cyc = pos.cycle, i = pos.index + 1, start = pos.startMs + pos.seg.durationMs;
+    let guard = 0;
+    while (out.length < n && guard++ < 500) {
+      if (i >= cyc.segs.length) { cyc = cycleOf(tuned.version, cyc.lap + 1); i = 0; start = cyc.startMs; }
+      const s = cyc.segs[i];
+      if (s.type === "video") out.push({ item: s.item, startMs: start });
+      start += s.durationMs; i++;
+    }
+    return out;
+  }
+
+  // every segment intersecting [from, to)
+  function segmentsInWindow(v, from, to, max = 120) {
+    let cyc = cycleAt(v, from);
+    let i = 0, acc = cyc.startMs;
+    while (i < cyc.segs.length && acc + cyc.segs[i].durationMs <= from) { acc += cyc.segs[i].durationMs; i++; }
+    const out = [];
+    let start = acc, guard = 0;
+    while (start < to && out.length < max && guard++ < 5000) {
+      if (i >= cyc.segs.length) { cyc = cycleOf(v, cyc.lap + 1); i = 0; start = cyc.startMs; }
+      const s = cyc.segs[i];
+      out.push({ seg: s, startMs: start, endMs: start + s.durationMs });
+      start += s.durationMs; i++;
+    }
+    return out;
+  }
+
+  /* =============================================================== format */
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const mmss = (s) => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${pad2(s % 60)}`; };
+  const hms = (s) => {
+    s = Math.max(0, Math.floor(s));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+    return h ? `${h}:${pad2(m)}:${pad2(s % 60)}` : `${m}:${pad2(s % 60)}`;
+  };
+  const clock12 = (ms) => {
+    const d = new Date(ms); let h = d.getHours() % 12; if (!h) h = 12;
+    return `${h}:${pad2(d.getMinutes())} ${d.getHours() < 12 ? "AM" : "PM"}`;
+  };
+  const chLabel = (n) => `CH ${pad2(n)}`;
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // "[channel name]" tags inside bump copy are substituted with the channel name
+  function bumpTextHTML(text) {
+    const re = /\[([^\]]+)\]/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) out += esc(text.slice(last, m.index));
+      const label = m[1], num = channelTagMap[label.toLowerCase()];
+      if (num !== undefined) {
+        out += `<span class="bump-channel-tag">${num != null ? `<span class="bump-channel-tag-num">CH ${num}</span>` : ""}${esc(label.toLowerCase())}</span>`;
+      } else {
+        out += esc(`[${label}]`);
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) out += esc(text.slice(last));
+    return out;
+  }
+
+  /* ================================================================ audio */
+
+  const audioA = new Audio(), audioB = new Audio();
+  audioA.preload = audioB.preload = "none";
+  let audioToken = 0;
+  let audioMuted = false;
+
+  function audioUrl(track) {
+    const file = track && (track.filename || track.track);
+    return file ? audioBase + encodeURIComponent(file) : null;
+  }
+  function stopAudio() { audioToken++; audioA.pause(); audioB.pause(); }
+
+  function playTrack(el, track, fromSec, forMs) {
+    const url = audioUrl(track);
+    if (!url) return;
+    const token = audioToken;
+    el.src = url;
+    el.muted = audioMuted;
+    el.loop = true;
+    const onMeta = () => {
+      if (token !== audioToken) return;
+      try { el.currentTime = Math.max(0, fromSec || 0); } catch (_) {}
+      el.play().catch(() => {});
+      const d = el.duration;
+      if (Number.isFinite(d) && d > 0 && forMs > d * 1000) el.loop = true;
+      setTimeout(() => { if (token === audioToken) el.pause(); }, Math.max(250, forMs));
+    };
+    el.addEventListener("loadedmetadata", onMeta, { once: true });
+    el.load();
+  }
+
+  // phase model of a bump break (hold + slide time + sting + pad)
+  function bumpPhase(seg, tMs) {
+    const chDur = slidesMs(seg.channelBump.slides);
+    const gapStart = INTRO_MS + chDur;
+    const platStart = gapStart + BLACK_MS + GAP_MS + MID_MS;
+    if (tMs < INTRO_MS) return { phase: "intro" };
+    if (tMs < gapStart) {
+      let a = INTRO_MS;
+      for (const s of seg.channelBump.slides) {
+        const d = slideMs(s.text);
+        if (tMs < a + d) return { phase: "channel", text: s.text, progress: (tMs - a) / d };
+        a += d;
+      }
+    }
+    if (tMs < platStart) return { phase: "black" };
+    let a = platStart;
+    for (const s of seg.platformBump.slides) {
+      const d = slideMs(s.text);
+      if (tMs < a + d) return { phase: "platform", text: s.text, progress: (tMs - a) / d };
+      a += d;
+    }
+    return { phase: "tail" };
+  }
+
+  function renderBreak(seg, pos) {
+    const card = $("#bumpCard"), upCard = $("#upNextCard");
+    if (!seg) { card.hidden = true; upCard.hidden = true; return; }
+    if (seg.type === "bump") {
+      upCard.hidden = true; card.hidden = false;
+      const tMs = nowMs() - pos.startMs;
+      const ph = bumpPhase(seg, tMs);
+      const text = $("#bumpText"), credit = $("#bumpCredit");
+      if (ph.phase === "intro" || ph.phase === "black" || ph.phase === "tail") {
+        text.innerHTML = "PLEASE STAND BY";
+        text.classList.toggle("bump-text--standby", true);
+        credit.hidden = true;
+      } else {
+        text.innerHTML = bumpTextHTML(ph.text);
+        text.classList.toggle("bump-text--standby", false);
+        const track = ph.phase === "channel" ? seg.channelAudio : seg.platformAudio;
+        credit.hidden = !track;
+        if (track) credit.textContent = `♫ "${track.title || track.filename || "untitled"}"${track.artist ? ` — ${track.artist}` : ""}${track.license ? ` · CC ${String(track.license).toUpperCase()} 4.0 · clip used` : ""}`;
+      }
+      card.style.background = ph.phase === "channel" || ph.phase === "platform" ? "#000" : "";
+      card.style.color = ph.phase === "channel" || ph.phase === "platform" ? (tuned.color || "") : "";
+    } else {
+      card.hidden = true; upCard.hidden = false;
+      const nx = nextVideoAfter(pos.cycle, pos.index);
+      $("#upNextTitle").textContent = nx ? nx.title + (nx.year ? ` (${nx.year})` : "") : "";
+      $("#upNextChannel").textContent = tuned ? `${chLabel(tuned.num)} · ${tuned.name}` : "";
+    }
+  }
+
+  function audioForSegment(seg, pos) {
+    const tMs = nowMs() - pos.startMs;
+    if (seg.type === "up-next" && seg.sting) {
+      playTrack(audioA, seg.sting, (seg.sting.startMs || 0) / 1000, seg.sting.lengthMs || 4000);
+      return;
+    }
+    if (seg.type !== "bump") return stopAudio();
+    const ph = bumpPhase(seg, tMs);
+    if (ph.phase === "channel" && seg.channelAudio) {
+      playTrack(audioA, seg.channelAudio, seg.channelAudio.startOffset || 0, seg.durationMs);
+    } else if (ph.phase === "platform" && seg.platformAudio) {
+      playTrack(audioB, seg.platformAudio, seg.platformAudio.startOffset || 0, seg.durationMs);
+    }
+  }
+
+  /* =============================================================== player */
+
+  const video = $("#video");
+  let mode = "standby";             // standby | playing | paused
+  let currentKey = null;
+  let tuningTimer = null;
+
+  const fileUrl = (it) => {
+    const name = it.mp4 || it.file;
+    return name ? `https://archive.org/download/${encodeURIComponent(it.id)}/${encodeURIComponent(name)}` : null;
+  };
+
+  function showTuning(on) {
+    const slate = $("#tuning");
+    if (!slate) return;
+    if (on) { slate.hidden = false; $("#tuningCh").textContent = tuned ? chLabel(tuned.num) : "CH 00"; }
+    else slate.hidden = true;
+  }
+
+  function setMode(next) {
+    mode = next;
+    $("#standby").classList.toggle("open", mode === "standby");
+    $("#playBtn").textContent = mode === "paused" ? "PLAY" : "PAUSE";
+    if (mode === "standby") {
+      stopAudio(); video.pause(); video.removeAttribute("src"); video.load();
+      currentKey = null; renderBreak(null);
+      showTuning(false);
+    }
+    if (mode === "paused") { video.pause(); stopAudio(); }
+  }
+
+  function applyPosition() {
+    if (!tuned) return;
+    const t = nowMs();
+    const pos = positionAt(tuned.version, t);
+    lastPos = pos;
+
+    if (mode !== "playing") { renderBreak(null); renderInfo(pos); return; }
+
+    const seg = pos.seg;
+    if (seg.type === "video") {
+      renderBreak(null);
+      const it = seg.item;
+      const key = `${tuned.id}/${it.id}`;
+      if (currentKey !== key) {
+        currentKey = key;
+        video.dataset.item = it.id;
+        video.src = fileUrl(it);
+        video.load();
+        showTuning(true);
+        clearTimeout(tuningTimer);
+        tuningTimer = setTimeout(() => showTuning(false), 6000);
+        video.addEventListener("loadedmetadata", () => {
+          if (video.dataset.item === it.id) { try { video.currentTime = pos.offsetSec; } catch (_) {} video.play().catch(() => {}); }
+        }, { once: true });
+        video.addEventListener("playing", () => showTuning(false), { once: true });
+      } else if (video.readyState >= 1) {
+        if (Math.abs(video.currentTime - pos.offsetSec) * 1000 > DRIFT_MS) { try { video.currentTime = pos.offsetSec; } catch (_) {} }
+        if (video.paused) video.play().catch(() => {});
+      }
+    } else {
+      video.pause();
+      renderBreak(seg, pos);
+      audioForSegment(seg, pos);
+    }
+    renderInfo(pos);
+  }
+
+  function tune(id) {
+    const ch = channels.find((c) => c.id === id);
+    if (!ch) return;
+    tuned = ch;
+    currentKey = null;
+    stopAudio();
+    try { localStorage.setItem(CONFIG.storagePrefix + "channel", ch.id); } catch (_) {}
+    history.replaceState(null, "", `#${ch.id}`);
+    document.title = `${CONFIG.name.toUpperCase()} — ${ch.name}`;
+    $("#standbyNote").textContent = `selected channel: ${chLabel(ch.num)} ${ch.name}`;
+    renderGrid();
+    if (mode === "playing") applyPosition(); else renderInfo(positionAt(ch.version, nowMs()));
+  }
+
+  function step(delta) {
+    const visible = channels.filter((c) => !c.hidden);
+    if (!visible.length) return;
+    const i = Math.max(0, visible.findIndex((c) => tuned && c.id === tuned.id));
+    tune(visible[(i + delta + visible.length) % visible.length].id);
+  }
+
+  /* =========================================================== guides/grid */
+
+  function renderGrid() {
+    const grid = $("#tvGrid");
+    const now = nowMs();
+    const from = now - WINDOW_BACK_MS, to = now + WINDOW_FWD_MS;
+    const span = to - from;
+
+    const header = document.createElement("div");
+    header.className = "grid-time-header";
+    header.innerHTML = `<div class="grid-time-label-cell"><span class="grid-time-channel-label">CHANNEL</span></div>
+      <div class="grid-time-axis" id="timeAxis"></div>`;
+    grid.replaceChildren(header);
+
+    const axis = header.querySelector(".grid-time-axis");
+    const firstHour = Math.ceil(from / 3_600_000) * 3_600_000;
+    for (let h = firstHour; h <= to; h += 3_600_000) {
+      const l = document.createElement("span");
+      l.className = "grid-time-label";
+      l.style.left = `${((h - from) / span) * 100}%`;
+      l.textContent = clock12(h);
+      axis.appendChild(l);
+    }
+    const nowMark = document.createElement("span");
+    nowMark.className = "grid-time-now";
+    nowMark.style.left = `${((now - from) / span) * 100}%`;
+    axis.appendChild(nowMark);
+
+    // the programmes column shares the axis geometry — measured once (forced reflow)
+    // and reused so cells narrower than their own padding collapse to hairlines
+    const progsPx = axis.getBoundingClientRect().width || axis.clientWidth || 1000;
+    const PAD_FLOOR = 21; // 10px padding each side + 1px border, box-sizing:border-box
+
+    for (const ch of channels) {
+      if (ch.hidden) continue;
+      const row = document.createElement("div");
+      row.className = "grid-row" + (tuned && tuned.id === ch.id ? " active" : "");
+      row.dataset.channel = ch.id;
+      row.style.setProperty("--ch-color", ch.color || "#888");
+
+      const info = document.createElement("div");
+      info.className = "grid-channel-info";
+      const num = document.createElement("span");
+      num.className = "grid-channel-num";
+      num.textContent = pad2(ch.num);
+      info.appendChild(num);
+      const lm = logomarkSVG(ch.logomark, ch.color, 32);
+      if (lm) info.appendChild(lm);
+      const wrap = document.createElement("span");
+      wrap.className = "grid-channel-name-wrap";
+      wrap.innerHTML = `<span class="grid-channel-name">${esc(ch.name)}</span>`;
+      info.appendChild(wrap);
+      row.appendChild(info);
+
+      const progs = document.createElement("div");
+      progs.className = "grid-programs";
+      for (const b of segmentsInWindow(ch.version, from, to)) {
+        const s = Math.max(b.startMs, from), e = Math.min(b.endMs, to);
+        if (e <= s) continue;
+        const cell = document.createElement("div");
+        const kind = b.seg.type;
+        const pctW = ((e - s) / span) * 100;
+        cell.className = "grid-program" + (kind === "video" ? "" : ` grid-program--${kind}`)
+          + (pctW / 100 * progsPx < PAD_FLOOR ? " grid-program--sliver" : "")
+          + (kind === "video" && now >= b.startMs && now < b.endMs ? " current" : "");
+        cell.style.left = `${((s - from) / span) * 100}%`;
+        cell.style.width = `${pctW}%`;
+        if (kind === "video") {
+          const it = b.seg.item;
+          cell.title = `${it.title} — ${clock12(b.startMs)}`;
+          cell.innerHTML = `<span class="grid-program-title">${esc(it.title)}${it.year ? ` (${esc(it.year)})` : ""}</span>
+            <span class="grid-program-time">${clock12(b.startMs)}</span>`;
+        } else if (kind === "bump") {
+          const words = (b.seg.channelBump.slides[0] || {}).text || "station ID";
+          cell.title = `station ID — ${words}`;
+          cell.innerHTML = `<span class="grid-program-title">▓</span>`;
+        } else {
+          cell.title = b.seg.sting ? `up next — ${b.seg.sting.title || ""}` : "up next";
+          cell.innerHTML = `<span class="grid-program-title">UP NEXT</span>`;
+        }
+        progs.appendChild(cell);
+      }
+      row.appendChild(progs);
+      row.addEventListener("click", () => tune(ch.id));
+      grid.appendChild(row);
+    }
+  }
+
+  function renderInfo(pos) {
+    if (!tuned) return;
+    if (!pos) pos = positionAt(tuned.version, nowMs());
+    const seg = pos.seg;
+    const it = seg.type === "video" ? seg.item : null;
+
+    $("#infoName").textContent = tuned.name;
+    $("#infoChNum").textContent = chLabel(tuned.num);
+    $("#ctrlCh").textContent = chLabel(tuned.num);
+    $("#brandName").textContent = `${chLabel(tuned.num)} · ${tuned.name}`;
+    $("#infoDesc").textContent = tuned.description;
+
+    const logomark = $("#infoLogomark");
+    logomark.replaceChildren();
+    const lm = logomarkSVG(tuned.logomark, tuned.color, 32);
+    if (lm) logomark.appendChild(lm);
+
+    if (seg.type === "bump") {
+      $("#infoTitle").textContent = "STATION ID";
+      $("#infoYear").style.display = "none";
+      $("#infoCredits").replaceChildren();
+      $("#infoNowDesc").textContent = (seg.channelBump.slides[0] || {}).text || "";
+    } else if (seg.type === "up-next") {
+      $("#infoTitle").textContent = "UP NEXT";
+      $("#infoYear").style.display = "none";
+      $("#infoCredits").replaceChildren();
+      const nx = nextVideoAfter(pos.cycle, pos.index);
+      $("#infoNowDesc").textContent = nx ? nx.title : "";
+    } else {
+      $("#infoTitle").textContent = it.title;
+      $("#infoYear").textContent = it.year || "";
+      $("#infoYear").style.display = it.year ? "" : "none";
+      const d = it.detail || {};
+      const credits = $("#infoCredits");
+      credits.replaceChildren();
+      if (Array.isArray(d.stars) && d.stars.length) {
+        const b = document.createElement("span");
+        b.className = "btag btag-ghost guide-info-credit-item";
+        b.textContent = d.stars.slice(0, 3).join(", ");
+        credits.appendChild(b);
+      }
+      if (d.imdbId) {
+        const a = document.createElement("a");
+        a.className = "btag btag-cyan guide-info-credit-item";
+        a.href = `https://www.imdb.com/title/${encodeURIComponent(d.imdbId)}`;
+        a.target = "_blank"; a.rel = "noopener";
+        a.textContent = d.imdbId;
+        credits.appendChild(a);
+      }
+      $("#infoNowDesc").textContent = d.description || `via archive.org · ${it.id}`;
+    }
+
+    $("#vcrElapsed").textContent = mmss(pos.offsetSec);
+    $("#vcrRemaining").textContent = hms(pos.remainingSec);
+    const frac = pos.seg.durationMs ? pos.offsetSec / (pos.seg.durationMs / 1000) : 0;
+    $("#vcrFill").style.width = `${Math.min(100, frac * 100)}%`;
+    $("#vcrThumb").style.left = `${Math.min(100, frac * 100)}%`;
+
+    const box = $("#upNext");
+    box.replaceChildren();
+    for (const n of upcomingVideos(pos, 6)) {
+      const row = document.createElement("div");
+      row.className = "guide-info-upcoming-item";
+      row.innerHTML = `<span class="guide-info-upcoming-time">${clock12(n.startMs)}</span>
+        <span class="guide-info-upcoming-title">${esc(n.item.title)}${n.item.year ? ` (${esc(n.item.year)})` : ""}</span>`;
+      box.appendChild(row);
+    }
+    renderSocial(pos, it);
+  }
+
+  /* =============================================================== social */
+  // deliberately local-only: no backend, everything in this browser
+  const REACTIONS = [["laugh", "😂"], ["skull", "💀"], ["shocked", "😱"], ["fire", "🔥"],
+                     ["question", "❓"], ["poo", "💩"], ["heart", "❤️"]];
+  const LS_REACT = "local-archive-tv:reactions";
+  const LS_CHAT = "local-archive-tv:chat";
+
+  const socialKey = (pos, item) => `${tuned.id}/${item ? item.id : "break"}`;
+  const readStore = (key) => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (_) { return {}; } };
+  const writeStore = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} };
+
+  let socialFor = null;
+
+  function renderSocial(pos, item) {
+    const key = socialKey(pos, item);
+    if (socialFor !== key) {
+      socialFor = key;
+      $("#commentList").replaceChildren();
+      const chat = readStore(LS_CHAT)[key] || [];
+      for (const c of chat) addCommentRow(c);
+    }
+    const reacts = readStore(LS_REACT)[key] || {};
+    const bar = $("#reactions");
+    bar.replaceChildren();
+    for (const [name, emoji] of REACTIONS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "reaction-btn";
+      b.dataset.reaction = name;
+      b.title = `${name} (${reacts[name] || 0})`;
+      b.innerHTML = `${emoji}<span class="reaction-count">${reacts[name] || 0}</span>`;
+      b.addEventListener("click", () => react(name, emoji, key));
+      bar.appendChild(b);
+    }
+    renderMarkers(key);
+  }
+
+  function react(name, emoji, key) {
+    const store = readStore(LS_REACT);
+    store[key] = store[key] || {};
+    store[key][name] = (store[key][name] || 0) + 1;
+    writeStore(LS_REACT, store);
+    renderSocial(lastPos || positionAt(tuned.version, nowMs()), lastPos && lastPos.seg.type === "video" ? lastPos.seg.item : null);
+    floatEmoji(emoji);
+  }
+
+  function floatEmoji(emoji) {
+    const el = document.createElement("span");
+    el.className = "reaction-float";
+    el.textContent = emoji;
+    el.style.left = `${20 + Math.random() * 60}%`;
+    el.style.setProperty("--drift", `${(Math.random() * 40 - 20).toFixed(0)}px`);
+    $("#videoWrap").appendChild(el);
+    setTimeout(() => el.remove(), 2200);
+  }
+
+  function addCommentRow(c) {
+    const row = document.createElement("div");
+    row.className = "comment-row";
+    row.innerHTML = `<span class="comment-time">${mmss(c.at)}</span>
+      <span class="comment-text">${esc(c.text)}</span>
+      <span class="comment-mark" title="jump to ${mmss(c.at)}">↦</span>`;
+    row.querySelector(".comment-mark").addEventListener("click", () => {
+      if (mode !== "playing" || !lastPos || lastPos.seg.type !== "video") return;
+      try { video.currentTime = c.at; } catch (_) {}
+    });
+    $("#commentList").appendChild(row);
+  }
+
+  function postComment() {
+    const input = $("#commentInput");
+    const text = input.value.trim();
+    if (!text || !lastPos) return;
+    const key = socialKey(lastPos, lastPos.seg.type === "video" ? lastPos.seg.item : null);
+    const store = readStore(LS_CHAT);
+    store[key] = store[key] || [];
+    const c = { at: Math.round(lastPos.offsetSec), text, when: Date.now() };
+    store[key].push(c);
+    writeStore(LS_CHAT, store);
+    addCommentRow(c);
+    renderMarkers(key);
+    input.value = "";
+  }
+
+  function renderMarkers(key) {
+    const chat = readStore(LS_CHAT)[key] || [];
+    const wrap = $("#vcrMarkers");
+    wrap.replaceChildren();
+    if (!lastPos || lastPos.seg.type !== "video") return;
+    const dur = lastPos.seg.durationMs / 1000;
+    for (const c of chat) {
+      const m = document.createElement("span");
+      m.className = "comment-marker";
+      m.style.left = `${Math.min(100, (c.at / dur) * 100)}%`;
+      m.title = `${mmss(c.at)} — ${c.text}`;
+      wrap.appendChild(m);
+    }
+  }
+
+  /* ============================================================= directory */
+
+  function buildDirectory() {
+    const grid = $("#ov-directory .directory-grid");
+    grid.replaceChildren();
+    for (const ch of channels) {
+      if (ch.hidden) continue;
+      const pos = positionAt(ch.version, nowMs());
+      const it = pos.seg.type === "video" ? pos.seg.item : null;
+      const card = document.createElement("div");
+      card.className = "directory-card";
+      const head = document.createElement("div");
+      head.className = "directory-card-head";
+      head.innerHTML = `<span class="directory-card-num">${pad2(ch.num)}</span>`;
+      const lm = logomarkSVG(ch.logomark, ch.color, 32);
+      if (lm) head.appendChild(lm);
+      head.insertAdjacentHTML("beforeend", `<span class="directory-card-name">${esc(ch.name)}</span>`);
+      card.appendChild(head);
+      card.insertAdjacentHTML("beforeend",
+        `<span class="directory-card-family">${esc(ch.family || "")}</span>` +
+        `<span class="directory-card-desc">${esc(ch.description)}</span>` +
+        `<span class="directory-card-now-label">NOW</span>` +
+        `<span class="directory-card-now-title">${esc(it ? it.title : "STATION ID")}</span>` +
+        `<span class="directory-card-holds">${ch.stats.items || 0} titles · ${Math.round((ch.stats.videoSeconds || 0) / 3600)}h · ${chLabel(ch.num)}</span>`);
+      card.addEventListener("click", () => { openOverlay("guide"); tune(ch.id); });
+      grid.appendChild(card);
+    }
+  }
+
+  /* ================================================================= skin */
+
+  function applySkinUI() {
+    const skin = document.documentElement.getAttribute("data-skin") || "neon";
+    for (const b of document.querySelectorAll(".skin-switch-opt")) b.classList.toggle("on", b.dataset.skin === skin);
+  }
+  function setSkin(skin) {
+    const root = document.documentElement;
+    root.setAttribute("data-skin", skin);
+    root.classList.toggle("theme-neon", skin === "neon");
+    try { localStorage.setItem(CONFIG.storagePrefix + "skin", skin); } catch (_) {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", skin === "neon" ? "#1C0A57" : "#0a1628");
+    applySkinUI();
+  }
+
+  function openOverlay(name) {
+    const target = document.getElementById(`ov-${name}`);
+    const isGuide = name === "guide" || !target;
+    if (isGuide) {
+      for (const el of document.querySelectorAll(".overlay")) el.classList.remove("open");
+      $("#app").style.visibility = "";
+    } else {
+      for (const el of document.querySelectorAll(".overlay")) el.classList.toggle("open", el === target);
+      $("#app").style.visibility = "hidden";
+    }
+    for (const b of document.querySelectorAll(".header-nav-item")) b.classList.toggle("active", b.dataset.nav === name);
+  }
+
+  /* ========================================================= auto-scroll */
+
+  let autoScroll = true;
+  function startAutoScroll() {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const grid = $("#tvGrid");
+    grid.classList.add("tv-grid--scroll");
+    let paused = false;
+    grid.addEventListener("mouseenter", () => { paused = true; });
+    grid.addEventListener("mouseleave", () => { paused = false; });
+    setInterval(() => {
+      if (paused || !autoScroll) return;
+      if (grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 2) grid.scrollTop = 0;
+      else grid.scrollTop += 1;
+    }, 90);
+  }
+
+  /* ================================================================= boot */
+
+  function tuneIn() {
+    setMode("playing");
+    applyPosition();
+  }
+
+  $("#chUp").addEventListener("click", () => step(1));
+  $("#chDown").addEventListener("click", () => step(-1));
+  $("#stopBtn").addEventListener("click", () => setMode("standby"));
+  $("#playBtn").addEventListener("click", () => {
+    if (mode === "playing") setMode("paused");
+    else if (mode === "paused") { setMode("playing"); applyPosition(); }
+    else tuneIn();
+  });
+  $("#tuneBtn").addEventListener("click", tuneIn);
+  $("#videoWrap").addEventListener("click", () => { if (mode === "standby") tuneIn(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (mode === "standby") { tuneIn(); return; }
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step(e.key === "ArrowUp" ? 1 : -1); }
+    if (e.key === "Escape") openOverlay("guide");
+    if (e.key === " ") { e.preventDefault(); $("#playBtn").click(); }
+  });
+  $("#videoWrap").addEventListener("dblclick", () => {
+    const el = $("#videoWrap");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else el.requestFullscreen && el.requestFullscreen().catch(() => {});
+  });
+  $("#commentSend").addEventListener("click", postComment);
+  $("#commentInput").addEventListener("keydown", (e) => { if (e.key === "Enter") postComment(); });
+  for (const b of document.querySelectorAll(".header-nav-item")) b.addEventListener("click", () => openOverlay(b.dataset.nav));
+  for (const b of document.querySelectorAll(".skin-switch-opt")) b.addEventListener("click", () => setSkin(b.dataset.skin));
+  window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id) tune(id); });
+
+  setInterval(() => {
+    $("#clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+  }, 250);
+  setInterval(() => { applyPosition(); }, SYNC_MS);
+  setInterval(renderGrid, GRID_MS);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") applyPosition(); });
+
+  (async () => {
+    await loadData();
+    await syncClock();
+    const visible = channels.filter((c) => !c.hidden);
+    $("#sbLeft").textContent = `${visible.length} CHANNELS · ARCHIVE.ORG`;
+    $("#stChannels").textContent = String(visible.length);
+    $("#stHours").textContent = Math.round(visible.reduce((a, c) => a + (c.stats.videoSeconds || 0), 0) / 3600).toLocaleString();
+    buildDirectory();
+    renderGrid();
+    applySkinUI();
+    startAutoScroll();
+
+    let id = location.hash.slice(1);
+    if (!id) { try { id = localStorage.getItem(CONFIG.storagePrefix + "channel") || ""; } catch (_) {} }
+    tune(id && channels.some((c) => c.id === id) ? id : visible[0].id);
+    setMode("standby");
+    renderInfo(lastPos || positionAt(tuned.version, nowMs()));
+
+    // test seam: ?debug exposes the schedule internals for verification
+    if (/(^|&)debug(=|&|$)/.test(location.search.replace(/^\?/, ""))) {
+      window.latv = {
+        get channels() { return channels; },
+        get tuned() { return tuned; },
+        nowMs, positionAt, cycleOf, segmentsInWindow, bumpPhase, pickBump, expand,
+        get mode() { return mode; },
+        setMode, tune,
+        setOffset(sec) { offsetSec = sec; applyPosition(); renderGrid(); },
+        setNow(targetMs) { offsetSec = targetMs / 1000 - Date.now() / 1000; applyPosition(); renderGrid(); },
+        nextBreakMs(chId, type) {
+          const ch = channels.find((c) => c.id === chId);
+          let t = nowMs();
+          for (let k = 0; k < 60_000; k++) {
+            const p = positionAt(ch.version, t);
+            if (!type || p.seg.type === type) return p.startMs;
+            t += 500;
+          }
+          return null;
+        },
+      };
+    }
+  })();
+})();

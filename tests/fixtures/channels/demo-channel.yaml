@@ -1,0 +1,24 @@
+# NeonStarTV fixture channel (identifier based)
+id: demo-channel
+
+name: DEMO CHANNEL
+color: "#00E5FF"
+family: tv-series          # informational grouping label
+description: "A fixture channel for the publisher tests."   # trailing comment
+logomark: "DEMO"
+
+source:
+  identifiers: [demo-item-a, demo-item-b]
+  limit: 2
+  exclude: [demo-item-skip]
+  sort: 'title asc'
+
+skim:
+  outS: null
+
+bumpers:
+  copy: ["Back in a moment.", 'Stay tuned!']
+
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

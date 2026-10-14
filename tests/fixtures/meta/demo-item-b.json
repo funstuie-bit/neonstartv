@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "identifier": "demo-item-b",
+    "title": "Demo Item B",
+    "date": "1994-02-02",
+    "description": "The second fixture item."
+  },
+  "files": [
+    {"name": "demo-item-b.mp4", "format": "512Kb MPEG4", "length": "1234.6"},
+    {"name": "demo-item-b.mp4", "format": "MPEG2", "length": "1234.6"}
+  ]
+}

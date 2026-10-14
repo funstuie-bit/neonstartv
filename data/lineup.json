@@ -1,0 +1,211 @@
+{
+  "engine": 2,
+  "generatedAt": "2026-10-14T07:08:10Z",
+  "audioBase": "assets/bumpers/music/",
+  "channels": [
+    {
+      "id": "computer-chronicles",
+      "name": "COMPUTER CHRONICLES",
+      "color": "#00E5FF",
+      "family": "tv-series",
+      "description": "The long-running computer show, in order, all of it — beige boxes, bold predictions, and the occasional demo that no longer runs.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "..kkkk..",
+          ".kcccck.",
+          ".kclllk.",
+          ".kcclck.",
+          ".kkkkkk.",
+          "..k..k..",
+          ".kkkkkk.",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 60,
+        "videoSeconds": 99769
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/computer-chronicles/v1.json",
+          "details": "details/computer-chronicles/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "ephemera-theatre",
+      "name": "EPHEMERA THEATRE",
+      "color": "#FF3B6B",
+      "family": "documentary",
+      "description": "Industrial films, training reels and sponsored shorts — the public-domain leftovers that explain a century to itself.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "..kkkk..",
+          ".kcccck.",
+          "kck..kck",
+          "kc.kk.ck",
+          "kck..kck",
+          ".kcccck.",
+          "..kkkk..",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 60,
+        "videoSeconds": 43367
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/ephemera-theatre/v1.json",
+          "details": "details/ephemera-theatre/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "golden-hour",
+      "name": "GOLDEN HOUR",
+      "color": "#FFE94A",
+      "family": "tv-series",
+      "description": "Off-air network television from the days when the schedule was a promise. Dramas, game shows, pilots that never got a second episode.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "...cc...",
+          "...cc...",
+          ".ccggcc.",
+          "cccggccc",
+          ".ccggcc.",
+          "...cc...",
+          "..c..c..",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 80,
+        "videoSeconds": 130928
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/golden-hour/v1.json",
+          "details": "details/golden-hour/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "nasa-feed",
+      "name": "NASA FEED",
+      "color": "#7C5CFF",
+      "family": "science",
+      "description": "Mission footage, press conferences and resource reels straight from the agency's own archive. Long stretches of nothing happening, beautifully.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "....c...",
+          "...ccc..",
+          "...ccc..",
+          "...ccc..",
+          "..ccccc.",
+          ".c.cc.c.",
+          "c..cc..c",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 60,
+        "videoSeconds": 105319
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/nasa-feed/v1.json",
+          "details": "details/nasa-feed/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "night-shift",
+      "name": "NIGHT SHIFT",
+      "color": "#4DE1FF",
+      "family": "public-access",
+      "description": "Public access television after dark: local call-in shows, city council meetings, and one man with a guitar and a strong opinion.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "..ccc...",
+          ".cc.....",
+          "cc......",
+          "cc......",
+          "cc......",
+          ".cc.....",
+          "..ccc...",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 50,
+        "videoSeconds": 131471
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/night-shift/v1.json",
+          "details": "details/night-shift/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "saturday-morning",
+      "name": "SATURDAY MORNING",
+      "color": "#B6FF3C",
+      "family": "kids",
+      "description": "Cartoons, toy ads, and the exact energy of being awake at 6am on a Saturday with nothing to do but watch.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "........",
+          "cc....cc",
+          "cccccccc",
+          "ccllllcc",
+          ".cccccc.",
+          "..dddd..",
+          "...dd...",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 79,
+        "videoSeconds": 267986
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/saturday-morning/v1.json",
+          "details": "details/saturday-morning/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    }
+  ]
+}

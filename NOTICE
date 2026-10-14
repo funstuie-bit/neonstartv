@@ -1,0 +1,42 @@
+NeonStarTV — attributions and third-party notices
+=================================================
+
+Fonts
+-----
+This project bundles two typefaces under the SIL Open Font License, Version
+1.1 (OFL). The full licence texts are vendored alongside the font files:
+
+  * VT323        — assets/fonts/vt323.woff2
+                   licence: assets/fonts/OFL-VT323.txt
+                   Copyright 2011, The VT323 Project Authors
+                   (peter.hull@oikoi.com)
+
+  * Silkscreen   — assets/fonts/silkscreen-400.woff2
+                   assets/fonts/silkscreen-700.woff2
+                   licence: assets/fonts/OFL-Silkscreen.txt
+                   Copyright 2001 The Silkscreen Project Authors
+                   (https://github.com/googlefonts/silkscreen)
+
+The OFL permits use, modification and redistribution of the font software,
+including bundling and embedding, provided the fonts are not sold by
+themselves and the licence notices are retained. See the vendored licence
+files for the exact terms.
+
+Media
+-----
+NeonStarTV streams video and audio media from archive.org. That media remains
+the property of its respective rights-holders and is not covered by this
+project's software licence. NeonStarTV claims no ownership over it and
+redistributes none of it — items are referenced by identifier and resolved
+at playback time from archive.org.
+
+Archive.org items are not uniformly free to reuse: rights vary from item to
+item. Where the source metadata publishes a licence, the licence URL is
+recorded per item in the generated files under data/details/<channel>/.
+Users are responsible for respecting the individual licence and rights terms
+of every item they stream or reuse.
+
+Software
+--------
+All original source code in this repository is licensed under the MIT
+License. See LICENSE.
