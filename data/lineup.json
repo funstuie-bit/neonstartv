@@ -1,6 +1,6 @@
 {
   "engine": 2,
-  "generatedAt": "2026-10-14T07:08:10Z",
+  "generatedAt": "2026-10-14T20:54:55Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
     {
@@ -28,9 +28,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/computer-chronicles/v1.json",
-          "details": "details/computer-chronicles/v1.json",
+          "v": 2,
+          "manifest": "manifests/computer-chronicles/v2.json",
+          "details": "details/computer-chronicles/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -62,9 +62,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/ephemera-theatre/v1.json",
-          "details": "details/ephemera-theatre/v1.json",
+          "v": 4,
+          "manifest": "manifests/ephemera-theatre/v4.json",
+          "details": "details/ephemera-theatre/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -96,9 +96,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/golden-hour/v1.json",
-          "details": "details/golden-hour/v1.json",
+          "v": 2,
+          "manifest": "manifests/golden-hour/v2.json",
+          "details": "details/golden-hour/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -130,9 +130,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/nasa-feed/v1.json",
-          "details": "details/nasa-feed/v1.json",
+          "v": 2,
+          "manifest": "manifests/nasa-feed/v2.json",
+          "details": "details/nasa-feed/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -164,9 +164,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/night-shift/v1.json",
-          "details": "details/night-shift/v1.json",
+          "v": 2,
+          "manifest": "manifests/night-shift/v2.json",
+          "details": "details/night-shift/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -198,9 +198,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/saturday-morning/v1.json",
-          "details": "details/saturday-morning/v1.json",
+          "v": 3,
+          "manifest": "manifests/saturday-morning/v3.json",
+          "details": "details/saturday-morning/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000

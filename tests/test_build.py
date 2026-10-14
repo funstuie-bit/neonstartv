@@ -327,15 +327,15 @@ class PipelineTests(unittest.TestCase):
             build.DEFAULT_PLATFORM_BUMPERS,
         )
 
-    def test_second_bake_increments_version(self):
+    def test_rebuild_keeps_one_version_pointer(self):
+        """A rebuild of unchanged content leaves a single current version on disk."""
         self.bake()
         self.bake()
         lineup = self.read_json("lineup.json")
         demo = next(c for c in lineup["channels"] if c["id"] == "demo-channel")
-        self.assertEqual(demo["versions"][0]["v"], 2)
-        self.assertEqual(demo["versions"][0]["manifest"], "manifests/demo-channel/v2.json")
-        self.assertEqual(sorted(v["v"] for v in demo["versions"]), [1, 2])
-        self.read_json("manifests", "demo-channel", "v2.json")
+        self.assertEqual(demo["versions"][0]["v"], 1)
+        self.assertEqual(demo["versions"][0]["manifest"], "manifests/demo-channel/v1.json")
+        self.assertEqual([v["v"] for v in demo["versions"]], [1])
         self.read_json("manifests", "demo-channel", "v1.json")
 
     def test_only_flag_bakes_one_channel(self):
@@ -361,6 +361,106 @@ class PipelineTests(unittest.TestCase):
         lineup = self.read_json("lineup.json")
         self.assertEqual(lineup["channels"], [])
         self.assertIn("no cached response", stderr.getvalue())
+
+
+    def test_identical_rebuild_reuses_version_and_prunes_history(self):
+        self.bake()
+        first = self.read_json("lineup.json")["channels"][0]["versions"][0]["v"]
+        self.bake()
+        second = self.read_json("lineup.json")["channels"][0]["versions"][0]["v"]
+        self.assertEqual(first, 1)
+        self.assertEqual(second, first)
+        self.assertEqual(
+            sorted(os.listdir(os.path.join(self.out, "manifests", "demo-channel"))),
+            ["v1.json"],
+        )
+
+    def test_changed_content_bumps_version_and_prunes_the_old_one(self):
+        self.bake()
+        cache_file = archiveorg.cache_path(self.cache, archiveorg.metadata_url("demo-item-a"))
+        with open(cache_file, "r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+        payload["metadata"]["title"] = "Renamed Item"
+        with open(cache_file, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle)
+
+        self.bake()
+        demo = [c for c in self.read_json("lineup.json")["channels"] if c["id"] == "demo-channel"][0]
+        self.assertEqual(demo["versions"][0]["v"], 2)
+        self.assertEqual(
+            sorted(os.listdir(os.path.join(self.out, "manifests", "demo-channel"))),
+            ["v2.json"],
+        )
+
+    def test_keep_versions_retains_history(self):
+        self.bake(["--keep-versions", "2"])
+        cache_file = archiveorg.cache_path(self.cache, archiveorg.metadata_url("demo-item-a"))
+        with open(cache_file, "r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+        payload["metadata"]["title"] = "Renamed Item"
+        with open(cache_file, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle)
+
+        self.bake(["--keep-versions", "2"])
+        demo = [c for c in self.read_json("lineup.json")["channels"] if c["id"] == "demo-channel"][0]
+        self.assertEqual([entry["v"] for entry in demo["versions"]], [2, 1])
+        self.assertEqual(
+            sorted(os.listdir(os.path.join(self.out, "manifests", "demo-channel"))),
+            ["v1.json", "v2.json"],
+        )
+
+
+class TextCleaningTests(unittest.TestCase):
+    """Uploader-supplied HTML must never reach the UI as markup."""
+
+    def test_description_markup_is_stripped(self):
+        raw = '<span style="color:rgb(13,13,13)">Approximately 12 minutes</span>'
+        self.assertEqual(build.clean_text(raw), "Approximately 12 minutes")
+
+    def test_description_script_and_style_blocks_are_dropped(self):
+        raw = "<style>p{color:red}</style><script>var x=1</script>real text"
+        self.assertEqual(build.clean_text(raw), "real text")
+
+    def test_description_escaped_markup_is_stripped(self):
+        self.assertEqual(build.clean_text("&lt;b&gt;bold&lt;/b&gt; &amp; fine"), "bold & fine")
+
+    def test_description_links_leave_their_text(self):
+        raw = '<div>tape from <a href="https://youtube.com/x">dooklarue</a> uploaded</div>'
+        self.assertEqual(build.clean_text(raw), "tape from dooklarue uploaded")
+
+    def test_description_breaks_become_spaces_and_runs_collapse(self):
+        self.assertEqual(build.clean_text("line one<br>line two\n\n  three"), "line one line two three")
+
+    def test_description_is_capped(self):
+        out = build.clean_text("word " * 400, limit=50)
+        self.assertLessEqual(len(out), 51)
+        self.assertTrue(out.endswith("\u2026"))
+
+    def test_title_drops_media_extension(self):
+        self.assertEqual(
+            build.clean_title("JSC-509 Apollo 9-Three To Make Ready.wmv", "jsc509-apollo-9-three"),
+            "JSC-509 Apollo 9-Three To Make Ready",
+        )
+
+    def test_junk_numeric_title_falls_back_to_identifier(self):
+        self.assertEqual(build.clean_title("000625 1", "000625_1_2019"), "Untitled 000625 1 2019")
+
+    def test_title_falling_back_when_absent(self):
+        self.assertEqual(build.clean_title("", "prelinger-demo-2019"), "prelinger demo 2019")
+
+    def test_real_title_is_kept(self):
+        self.assertEqual(build.clean_title("Real Title", "real-title"), "Real Title")
+
+    def test_title_markup_is_stripped(self):
+        self.assertEqual(build.clean_title("<i>Real</i> Title", "real-title"), "Real Title")
+
+    def test_unlabelled_reel_is_labelled_not_left_as_digits(self):
+        # archive.org reels with no metadata carry only the reel number as title
+        self.assertEqual(build.clean_title("000625 1", "0006251"), "Untitled 0006251")
+        self.assertEqual(build.clean_title("000627h", "000627h"), "Untitled 000627h")
+
+    def test_reel_number_with_embedded_letters_is_not_treated_as_junk(self):
+        self.assertEqual(build.clean_title("Medic 123a", "medic-123a"), "Medic 123a")
 
 
 if __name__ == "__main__":

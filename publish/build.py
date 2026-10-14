@@ -15,6 +15,7 @@ Archive.org responses are cached under ``--cache`` (see ``archiveorg.py``);
 
 import argparse
 import glob
+import html
 import json
 import os
 import re
@@ -140,6 +141,63 @@ def next_version(out_dir, channel_id):
 # ------------------------------------------------------------ item records --
 
 
+_SCRIPT_RE = re.compile(r"<(script|style)\b.*?</\1\s*>", re.I | re.S)
+_TAG_RE = re.compile(r"<[^>]+>")
+_BR_RE = re.compile(r"<\s*br\s*/?\s*>|</\s*p\s*>", re.I)
+_WS_RE = re.compile(r"\s+")
+_MEDIA_EXT_RE = re.compile(r"\s*\.(mp4|m4v|mkv|mov|avi|wmv|webm|ogv|mpe?g)\s*$", re.I)
+# a bare reel number, optionally with one trailing letter (e.g. "000627h")
+_JUNK_TITLE_RE = re.compile(r"[\d\s._-]*\d[\d\s._-]*[a-z]?", re.I)
+
+
+def clean_text(value, limit=1200):
+    """Plain text for the UI.
+
+    archive.org descriptions frequently carry uploader-supplied HTML (font tags,
+    inline styles, YouTube boilerplate). Render it as text, never markup.
+    """
+    text = _text(value)
+    if not text:
+        return ""
+    text = _SCRIPT_RE.sub(" ", text)          # drop script/style blocks wholesale
+    text = _BR_RE.sub(" ", text)              # treat breaks as spaces
+    # uploaders escape markup inconsistently, so unescape-then-strip twice:
+    # that catches both `<span>` and `&lt;span&gt;`
+    for _ in range(2):
+        text = html.unescape(text)
+        text = _TAG_RE.sub(" ", text)
+    text = _WS_RE.sub(" ", text).strip()
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0] + "\u2026"
+    return text
+
+
+def clean_title(value, identifier="", limit=140):
+    """A human title: no markup, no file extension, no bare identifier."""
+    title = _text(value)
+    for _ in range(2):
+        title = html.unescape(title)
+        title = _TAG_RE.sub(" ", title)
+    title = _MEDIA_EXT_RE.sub("", title).strip()
+    title = _WS_RE.sub(" ", title).strip()
+    looks_like_id = (
+        not title
+        or (identifier and title.lower() == identifier.lower())
+        or bool(_JUNK_TITLE_RE.fullmatch(title))
+    )
+    if looks_like_id and identifier:
+        title = re.sub(r"_+", " ", identifier)
+        title = re.sub(r"\s*-\s*", " ", title)
+        title = _WS_RE.sub(" ", title).strip()
+        # Some archive.org reels carry no human metadata at all (title, description
+        # and subject are all the reel number). Label them rather than emit bare digits.
+        if _JUNK_TITLE_RE.fullmatch(title):
+            title = "Untitled %s" % title
+    if len(title) > limit:
+        title = title[:limit].rsplit(" ", 1)[0] + "\u2026"
+    return title or identifier
+
+
 def _text(value):
     if value is None:
         return ""
@@ -182,7 +240,7 @@ def build_item(identifier, meta, out_s=None):
         "id": identifier,
         "mp4": name,
         "duration": duration,
-        "title": _text(md.get("title")) or identifier,
+        "title": clean_title(md.get("title"), identifier),
         "year": _year_from(md),
     }
 
@@ -193,7 +251,7 @@ def build_item(identifier, meta, out_s=None):
         except BakeError as exc:
             warning = "dropping outS: %s" % exc
 
-    detail = {"description": _text(md.get("description"))}
+    detail = {"description": clean_text(md.get("description"))}
     licenseurl = _text(md.get("licenseurl"))
     if licenseurl:
         detail["licenseurl"] = licenseurl
@@ -392,6 +450,36 @@ def resolve_identifiers(channel, cache_dir, offline):
 # ------------------------------------------------------------- emission --
 
 
+def read_json(path):
+    """Return parsed JSON, or None when the file is absent or unreadable."""
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return None
+
+
+def body_without_version(doc):
+    """The compared part of a manifest/details document (the version stamp aside)."""
+    if not isinstance(doc, dict):
+        return None
+    return {k: v for k, v in doc.items() if k != "version"}
+
+
+def prune_versions(out_dir, channel_id, keep):
+    """Delete emitted versions outside `keep` (newest first), returning what remains."""
+    existing = existing_versions(out_dir, channel_id)
+    kept = sorted(set(keep) & set(existing), reverse=True)
+    for v in existing:
+        if v in kept:
+            continue
+        for kind in ("manifests", "details"):
+            path = os.path.join(out_dir, kind, channel_id, "v%d.json" % v)
+            if os.path.exists(path):
+                os.remove(path)
+    return kept
+
+
 def write_json(path, payload):
     directory = os.path.dirname(path)
     if directory:
@@ -426,7 +514,7 @@ def platform_bumps(platform_id, copy=None):
     ]
 
 
-def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, warn):
+def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, warn, keep_versions=1):
     """Bake one channel; return its summary dict, or ``None`` if skipped."""
     try:
         identifiers = resolve_identifiers(channel, cache_dir, offline)
@@ -467,9 +555,10 @@ def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, w
         warn("channel %s: %s" % (channel["id"], exc))
         return None
 
-    version = next_version(out_dir, channel["id"])
-    manifest_rel = "manifests/%s/v%d.json" % (channel["id"], version)
-    details_rel = "details/%s/v%d.json" % (channel["id"], version)
+    # Reuse the current version when the bake produced identical content, so a
+    # plain `make publish` does not churn the data tree; otherwise bump.
+    prior = existing_versions(out_dir, channel["id"])
+    version = (prior[-1] + 1) if prior else 1
     platform_rel = "platform/%s.json" % platform_id
 
     manifest = {
@@ -486,11 +575,32 @@ def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, w
         "version": version,
         "items": details,
     }
+
+    if prior:
+        previous = prior[-1]
+        old_manifest = read_json(os.path.join(out_dir, "manifests", channel["id"], "v%d.json" % previous))
+        old_details = read_json(os.path.join(out_dir, "details", channel["id"], "v%d.json" % previous))
+        same = (
+            body_without_version(old_manifest) is not None
+            and body_without_version(old_manifest) == body_without_version(manifest)
+            and body_without_version(old_details) == body_without_version(details_doc)
+        )
+        if same:
+            version = previous
+            manifest["version"] = version
+            details_doc["version"] = version
+
+    manifest_rel = "manifests/%s/v%d.json" % (channel["id"], version)
+    details_rel = "details/%s/v%d.json" % (channel["id"], version)
     write_json(os.path.join(out_dir, manifest_rel), manifest)
     write_json(os.path.join(out_dir, details_rel), details_doc)
 
     # The client reads versions[0] as the active pointer, so newest comes first.
-    versions = sorted(set(existing_versions(out_dir, channel["id"])) | {version}, reverse=True)
+    # Only the current version stays on disk unless --keep-versions asks for more.
+    keep = {version}
+    if keep_versions > 1:
+        keep |= set(prior[-keep_versions:])
+    versions = prune_versions(out_dir, channel["id"], keep)
     version_entries = [
         {
             "v": v,
@@ -566,7 +676,8 @@ def run(args, warn=None):
     lineup_channels = []
     for channel in channels:
         summary = process_channel(
-            channel, out_dir, args.cache, args.offline, args.engine, args.platform_id, warn
+            channel, out_dir, args.cache, args.offline, args.engine, args.platform_id, warn,
+            args.keep_versions,
         )
         if summary is None:
             continue
@@ -607,6 +718,8 @@ def build_parser():
                         help="platform id used for platform/<id>.json")
     parser.add_argument("--engine", type=int, default=DEFAULT_ENGINE,
                         help="engine version stamped into every emitted file")
+    parser.add_argument("--keep-versions", type=int, default=1, metavar="N",
+                        help="versions to retain per channel (default 1: only the current one)")
     return parser
 
 

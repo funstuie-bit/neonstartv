@@ -393,6 +393,9 @@ button{font:inherit;color:inherit}
 .overlay{position:fixed;top:48px;bottom:36px;left:0;right:0;z-index:20;background:var(--bg-base);overflow:auto;display:none}
 .theme-neon .overlay{background:transparent}
 .overlay.open{display:block}
+/* neon skin: fill the viewport and centre the content instead of leaving dead space */
+.theme-neon .overlay.open{display:flex;flex-direction:column;padding:20px}
+.theme-neon .overlay.open>*{margin:auto}
 .theme-neon .overlay::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--epg-dusk)}
 .directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:18px 20px}
 .directory-card{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;background:var(--bg-panel);
@@ -429,6 +432,7 @@ button{font:inherit;color:inherit}
 /* --------------------------------------------------------------- prose */
 
 .prose{max-width:760px;margin:0 auto;padding:32px 24px 64px}
+.theme-neon .prose{padding:30px 34px;background:rgba(21,10,43,.66);box-shadow:var(--epg-ring)}
 .prose h1{font-family:var(--font-sans);font-size:28px;color:var(--gold);margin:0 0 16px}
 .theme-neon .prose h1{font-family:var(--epg-big-f);font-size:var(--epg-big-s);letter-spacing:var(--epg-big-ls);
   color:var(--epg-yellow);text-shadow:var(--epg-ws-l)}
@@ -554,7 +558,11 @@ button{font:inherit;color:inherit}
 /* sliver cells: a box narrower than its own padding would floor to 21px, so drop
    padding/border and let it render at its true (hairline) width */
 .grid-program--sliver{padding:0!important;border-left:0!important;border-right:0}
-.grid-program--sliver .grid-program-title,.grid-program--sliver .grid-program-time{display:none}
+/* graded text suppression: never render a fragment of a title or time */
+.grid-program--sliver .grid-program-title,.grid-program--sliver .grid-program-time,
+.grid-program--micro .grid-program-title,.grid-program--micro .grid-program-time{display:none}
+.grid-program--tight{padding:0 8px}
+.grid-program--tight .grid-program-time{display:none}
 
 /* guide cells for breaks */
 .grid-program--bump{background:#ffffff0a}

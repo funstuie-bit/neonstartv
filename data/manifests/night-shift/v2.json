@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "night-shift",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "AV_055-BIG_D-_FROM_JFK_TO_KKK",
@@ -336,7 +336,7 @@
       "id": "Christmas_Medley_Forest_Park_HS_Varsity_Ensemble_-_1984",
       "mp4": "Christmas_Medley_Forest_Park_HS_Varsity_Ensemble_-_1984.mp4",
       "duration": 121,
-      "title": "Medley - Forest Park HS Varsity Ensemble Christmas  - 1984",
+      "title": "Medley - Forest Park HS Varsity Ensemble Christmas - 1984",
       "year": "1984"
     },
     {

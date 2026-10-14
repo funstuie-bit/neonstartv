@@ -138,11 +138,31 @@ schedule:
 
 ## Versions
 
-The baker assigns each channel a version number `v`, starting at `1` and
-incrementing when a previous output directory already exists for that channel.
-Old versions are kept so the guide can roll forward without invalidating what
-clients have already cached: the lineup lists every version with its epoch and
-effective time, newest last.
+Each channel carries a version number `v`. A fresh channel starts at `1`. A
+re-bake that produces **identical** content reuses the current version, so running
+`make publish` twice does not churn the data tree; a re-bake whose items, bumpers
+or descriptions actually changed bumps to the next version and the superseded files
+are removed.
+
+The lineup lists the versions newest-first, and the client reads `versions[0]` as
+the active pointer. Only the current version is kept on disk by default — pass
+`--keep-versions N` to retain the last N, which is what you want if you plan to
+re-point a channel at an earlier version.
+
+## Item titles and descriptions
+
+Uploader-supplied metadata is cleaned before it reaches the guide:
+
+* **Descriptions** — archive.org descriptions frequently contain HTML (`font`,
+  `span`, inline styles, YouTube boilerplate). Tags are stripped, entities are
+  decoded (twice, since some uploaders double-escape), whitespace is collapsed and
+  the result is capped. The UI therefore only ever shows plain prose.
+* **Titles** — markup is stripped and a trailing media extension (`.mp4`, `.wmv`,
+  …) is dropped, so `JSC-509 Apollo 9-Three To Make Ready.wmv` reads as
+  `JSC-509 Apollo 9-Three To Make Ready`.
+* **Unlabelled reels** — some archive.org items carry no human metadata at all: the
+  title, description and subject are all just the reel number. Those are labelled
+  `Untitled 0006251` rather than being emitted in the guide as bare digits.
 
 ## Before and after
 

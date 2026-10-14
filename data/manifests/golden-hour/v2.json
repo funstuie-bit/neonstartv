@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "golden-hour",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "aStarIsBorn-Premiere09291954",
@@ -364,7 +364,7 @@
       "id": "schoolHouse1949",
       "mp4": "School_house_1949.mp4",
       "duration": 1566,
-      "title": "\"School House\"  (1949)",
+      "title": "\"School House\" (1949)",
       "year": "2008"
     },
     {

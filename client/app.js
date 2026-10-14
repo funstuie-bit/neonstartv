@@ -618,6 +618,9 @@
 
   function renderGrid() {
     const grid = $("#tvGrid");
+    // drop any snapped sizing from the previous pass so we measure the live layout
+    grid.style.flex = "";
+    grid.style.height = "";
     const now = nowMs();
     const from = now - WINDOW_BACK_MS, to = now + WINDOW_FWD_MS;
     const span = to - from;
@@ -645,7 +648,13 @@
     // the programmes column shares the axis geometry — measured once (forced reflow)
     // and reused so cells narrower than their own padding collapse to hairlines
     const progsPx = axis.getBoundingClientRect().width || axis.clientWidth || 1000;
+    // graded thresholds, so a cell only shows the text it can actually fit:
+    //   < PAD_FLOOR -> hairline (no padding, no text)
+    //   < MICRO     -> no text at all
+    //   < TIGHT     -> title only (the time line would clip to a fragment)
     const PAD_FLOOR = 21; // 10px padding each side + 1px border, box-sizing:border-box
+    const MICRO = 44;
+    const TIGHT = 84;
 
     for (const ch of channels) {
       if (ch.hidden) continue;
@@ -676,9 +685,13 @@
         const cell = document.createElement("div");
         const kind = b.seg.type;
         const pctW = ((e - s) / span) * 100;
-        cell.className = "grid-program" + (kind === "video" ? "" : ` grid-program--${kind}`)
-          + (pctW / 100 * progsPx < PAD_FLOOR ? " grid-program--sliver" : "")
-          + (kind === "video" && now >= b.startMs && now < b.endMs ? " current" : "");
+        const px = (pctW / 100) * progsPx;
+        let cls = "grid-program" + (kind === "video" ? "" : ` grid-program--${kind}`);
+        if (px < PAD_FLOOR) cls += " grid-program--sliver";
+        else if (px < MICRO) cls += " grid-program--micro";
+        else if (px < TIGHT) cls += " grid-program--tight";
+        if (kind === "video" && now >= b.startMs && now < b.endMs) cls += " current";
+        cell.className = cls;
         cell.style.left = `${((s - from) / span) * 100}%`;
         cell.style.width = `${pctW}%`;
         if (kind === "video") {
@@ -699,6 +712,23 @@
       row.appendChild(progs);
       row.addEventListener("click", () => tune(ch.id));
       grid.appendChild(row);
+    }
+
+    // Show whole rows: the guide is a scroller, so without this a half-row sits
+    // against the status bar. Snap the height to a multiple of the row height and
+    // hand the remainder to the stage above (the video simply letterboxes a little).
+    const stage = document.querySelector(".stage");
+    if (stage) stage.style.height = "";
+    if (window.innerWidth > 1100) {
+      const ROW_H = 50;
+      const avail = grid.clientHeight;
+      const fits = Math.max(2, Math.floor(avail / ROW_H));
+      const remainder = avail - fits * ROW_H;
+      if (remainder > 0 && stage) {
+        grid.style.flex = "0 0 auto";
+        grid.style.height = `${fits * ROW_H}px`;
+        stage.style.height = `${Math.round(stage.getBoundingClientRect().height + remainder)}px`;
+      }
     }
   }
 
@@ -1000,6 +1030,12 @@
     renderGrid();
     applySkinUI();
     startAutoScroll();
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderGrid, 150);
+    });
 
     let id = location.hash.slice(1);
     if (!id) { try { id = localStorage.getItem(CONFIG.storagePrefix + "channel") || ""; } catch (_) {} }
