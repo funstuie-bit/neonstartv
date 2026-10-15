@@ -1,0 +1,33 @@
+# A channel built from ONE archive.org item that holds many video files.
+# expand_files turns every playable file in the item into its own programme,
+# titled from the file name — which is how a whole series in a single upload
+# becomes a channel.
+id: example-upload
+name: EXAMPLE — ONE UPLOAD
+color: "#FF3B6B"
+family: tv-series
+description: "One item, many recordings: every video file in the upload becomes a programme, promos and adverts included."
+logomark:
+  type: pixel
+  rows:
+    - "........"
+    - ".cc..cc."
+    - ".cccccc."
+    - "c.kcck.c"
+    - "cccccccc"
+    - ".c.cc.c."
+    - ".cc..cc."
+    - "........"
+source:
+  identifiers: [GamesmasterS4E18GamesmasterGoreSpecialRetailVersion]
+  expand_files: true
+  limit: 250              # that upload holds 209 playable files
+  # file_match: 'Gamesmaster \(S\d+ - E\d+\)'   # uncomment for episodes only
+bumpers:
+  copy:
+    - "every file in the upload, in name order."
+    - "promos first, then the programmes, then the adverts."
+    - "[example — one upload]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "identifier": "SomeUploaderCamelCaseTitle",
+    "title": "Real Show Title",
+    "description": "A camel-case identifier with a real title."
+  },
+  "files": [
+    { "name": "SomeUploaderCamelCaseTitle.mp4", "format": "h.264", "length": "120.0" }
+  ]
+}

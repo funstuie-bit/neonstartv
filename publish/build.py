@@ -32,6 +32,27 @@ except ImportError:  # executed directly as a script
 
 DEFAULT_ENGINE = 2
 DEFAULT_PLATFORM_ID = "neon"
+DEFAULT_SITE = {
+    "name": "NeonStarTV",
+    "logo_sub": "PROGRAM GUIDE",
+    "tagline": "Like cable TV, but weirder.",
+    "standby_lede": (
+        "24/7 channels cut from Internet Archive video, all running on one shared "
+        "clock. Tune in and it is always already on air."
+    ),
+    "source_label": "ARCHIVE.ORG",
+    "accent": "#FFE94A",
+    "accent2": "#00E5FF",
+    "skin": "neon",
+    "reactions": [
+        ["laugh", "\U0001f602"], ["skull", "\U0001f480"], ["shocked", "\U0001f631"],
+        ["fire", "\U0001f525"], ["question", "\u2753"], ["poo", "\U0001f4a9"],
+        ["heart", "\u2764\ufe0f"],
+    ],
+}
+
+_HEX_COLOUR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+
 DEFAULT_LIMIT = 100
 SEARCH_PAGE_ROWS = 100
 AUDIO_BASE = "assets/bumpers/music/"
@@ -426,6 +447,59 @@ def load_platform_copy(channels_dir):
 # ----------------------------------------------------------- resolve items --
 
 
+def load_site(site_path="site.yaml"):
+    """Read the instance configuration; anything missing keeps the default.
+
+    This is what makes a fork "yours": name, straplines, colours and reactions all
+    live in site.yaml rather than in the client source.
+    """
+    site = dict(DEFAULT_SITE)
+    if not site_path or not os.path.exists(site_path):
+        return site
+    try:
+        with open(site_path, "r", encoding="utf-8") as handle:
+            data = yamlish.load(handle.read())
+    except Exception as exc:  # noqa: BLE001 - a bad site.yaml must not stop a bake
+        sys.stderr.write("warning: %s: %s; using defaults\n" % (site_path, exc))
+        return site
+    if not isinstance(data, dict):
+        sys.stderr.write("warning: %s: must be a mapping; using defaults\n" % site_path)
+        return site
+
+    for key in ("name", "logo_sub", "tagline", "standby_lede", "source_label"):
+        value = data.get(key)
+        if isinstance(value, str) and value.strip():
+            site[key] = clean_text(value, limit=400)
+
+    for key in ("accent", "accent2"):
+        value = data.get(key)
+        if isinstance(value, str) and _HEX_COLOUR_RE.match(value.strip()):
+            site[key] = value.strip()
+        elif value is not None:
+            sys.stderr.write("warning: %s: %s must be a #RRGGBB colour; ignoring\n" % (site_path, key))
+
+    skin = data.get("skin")
+    if skin in ("neon", "modern"):
+        site["skin"] = skin
+    elif skin is not None:
+        sys.stderr.write("warning: %s: skin must be 'neon' or 'modern'; ignoring\n" % site_path)
+
+    reactions = data.get("reactions")
+    if isinstance(reactions, list) and reactions:
+        pairs = []
+        for entry in reactions:
+            if isinstance(entry, (list, tuple)) and len(entry) == 2:
+                name, emoji = entry
+                if isinstance(name, str) and name.strip() and isinstance(emoji, str) and emoji.strip():
+                    pairs.append([name.strip(), emoji.strip()])
+        if pairs:
+            site["reactions"] = pairs
+        else:
+            sys.stderr.write("warning: %s: reactions must be [name, emoji] pairs; ignoring\n" % site_path)
+
+    return site
+
+
 def resolve_identifiers(channel, cache_dir, offline):
     """Return the ordered identifier list for a channel."""
     if channel["identifiers"]:
@@ -746,6 +820,8 @@ def run(args, warn=None):
         lineup_channels.append(summary["lineup"])
         report(channel["id"], summary)
 
+    write_json(os.path.join(out_dir, "site.json"), load_site(args.site))
+
     lineup = {
         "engine": args.engine,
         "generatedAt": utc_now_iso(),
@@ -782,6 +858,8 @@ def build_parser():
                         help="engine version stamped into every emitted file")
     parser.add_argument("--keep-versions", type=int, default=1, metavar="N",
                         help="versions to retain per channel (default 1: only the current one)")
+    parser.add_argument("--site", default="site.yaml", metavar="PATH",
+                        help="instance configuration file (name, straplines, colours)")
     return parser
 
 

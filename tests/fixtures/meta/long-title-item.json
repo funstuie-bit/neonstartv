@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "identifier": "long-title-item",
+    "title": "The Absolutely Definitive Complete Collection Of Everything Anyone Ever Recorded On This Tape And Then Some More Words To Push It Well Past Sixty Characters For Certain",
+    "description": "An uploader title far too long to use as a channel name."
+  },
+  "files": [
+    { "name": "long-title-item.mp4", "format": "h.264", "length": "90.0" }
+  ]
+}

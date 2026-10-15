@@ -9,6 +9,25 @@ beginning. There is no accounts system, no server-side database and no feed to
 poll — just a directory of generated JSON and a set of channel definition files
 you own.
 
+## Make it yours
+
+Branding and channels are configuration, not source edits. Stand up your own
+network in three commands:
+
+```sh
+make init NAME="My TV"                                 # site.yaml + a starter channel
+make new-channel FROM=https://archive.org/details/<id> # add a channel from an item
+make template TEMPLATE_OUT=../my-tv-template           # export a clean starter tree
+```
+
+`make init` writes `site.yaml` (name, straplines, colours, reactions) and one
+ready-to-watch channel; `make new-channel` writes a channel file from an
+archive.org URL or identifier; `make template` exports this tree without the
+maintainer's `channels/` and `data/`, ready to release or hand to someone else.
+
+See [`docs/quickstart.md`](docs/quickstart.md) for the newcomer walkthrough and
+[`AGENT.md`](AGENT.md) for the command reference an AI agent can follow.
+
 ## Quickstart
 
 ```sh

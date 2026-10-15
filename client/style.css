@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 .theme-neon .epg-header-logo{display:block;flex-shrink:0;padding-left:40px;line-height:20px;
   background:url(assets/brand/mark.svg) left center/32px 32px no-repeat;
   font-family:var(--epg-big-f);font-size:20px;letter-spacing:.5px;color:var(--epg-yellow);text-shadow:var(--epg-ws-m)}
-.theme-neon .epg-header-logo::after{content:"PROGRAM GUIDE";display:block;font-family:var(--epg-nav-f);font-size:var(--epg-nav-s);
+.theme-neon .epg-header-logo::after{content:var(--site-logo-sub,"PROGRAM GUIDE");display:block;font-family:var(--epg-nav-f);font-size:var(--epg-nav-s);
   letter-spacing:.5px;text-transform:uppercase}
 
 .header-nav{display:flex;gap:var(--space-1)}

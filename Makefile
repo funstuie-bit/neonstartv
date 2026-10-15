@@ -8,9 +8,30 @@ CACHE   ?= .cache
 DIST    ?= dist
 PORT    ?= 8899
 
-.PHONY: all publish dist serve check clean
+.PHONY: all publish dist serve check clean init new-channel check-channels template
 
 all: publish dist
+
+# Scaffold a fresh instance: site.yaml (name, colours, straplines) + a starter channel.
+#   make init NAME="My TV"
+init:
+	$(PYTHON) publish/init.py --name "$(NAME)"
+
+# Add a channel from an archive.org URL or identifier:
+#   make new-channel FROM="https://archive.org/details/some-item-id"
+new-channel:
+	$(PYTHON) publish/channel_tool.py --from "$(FROM)"
+
+# Validate every channel file without touching the network.
+check-channels:
+	$(PYTHON) publish/channel_tool.py --check
+
+# Export a clean starter tree to release (your channels stay yours):
+#   make template TEMPLATE_OUT=../mytv-template
+TEMPLATE_OUT ?= ../neonstartv-template
+TEMPLATE_NAME ?= Your TV
+template:
+	$(PYTHON) publish/export_template.py --out "$(TEMPLATE_OUT)" --name "$(TEMPLATE_NAME)"
 
 # Bake every channel into data/ (manifests, details, lineup, platform).
 publish:
