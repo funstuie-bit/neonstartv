@@ -327,6 +327,14 @@ class PipelineTests(unittest.TestCase):
             build.DEFAULT_PLATFORM_BUMPERS,
         )
 
+    def test_site_json_is_emitted_from_the_instance_config(self):
+        self.bake()
+        site = self.read_json("site.json")
+        self.assertEqual(site["name"], build.DEFAULT_SITE["name"])
+        self.assertEqual(site["logo_sub"], build.DEFAULT_SITE["logo_sub"])
+        self.assertEqual(site["skin"], "neon")
+        self.assertTrue(site["reactions"])
+
     def test_rebuild_keeps_one_version_pointer(self):
         """A rebuild of unchanged content leaves a single current version on disk."""
         self.bake()
@@ -485,6 +493,65 @@ class MultiFileTests(unittest.TestCase):
             handle.write(body)
         _, manifest = self.bake()
         self.assertEqual(len(manifest["items"]), 1)
+
+
+class SiteConfigTests(unittest.TestCase):
+    """site.yaml is how a fork makes the app its own."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="neon-site-")
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.path = os.path.join(self.tmp, "site.yaml")
+
+    def write(self, text):
+        with open(self.path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def test_missing_file_keeps_defaults(self):
+        site = build.load_site(os.path.join(self.tmp, "absent.yaml"))
+        self.assertEqual(site["name"], build.DEFAULT_SITE["name"])
+        self.assertEqual(site["skin"], "neon")
+
+    def test_fields_override_defaults(self):
+        self.write('name: "Stu TV"\ntagline: "hello"\naccent: "#39FF14"\nskin: modern\n')
+        site = build.load_site(self.path)
+        self.assertEqual(site["name"], "Stu TV")
+        self.assertEqual(site["tagline"], "hello")
+        self.assertEqual(site["accent"], "#39FF14")
+        self.assertEqual(site["skin"], "modern")
+
+    def test_bad_colour_warns_and_keeps_default(self):
+        self.write('accent: "not-a-colour"\n')
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            site = build.load_site(self.path)
+        self.assertEqual(site["accent"], build.DEFAULT_SITE["accent"])
+        self.assertIn("accent", stderr.getvalue())
+
+    def test_bad_skin_warns_and_keeps_default(self):
+        self.write("skin: neonbutwrong\n")
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            site = build.load_site(self.path)
+        self.assertEqual(site["skin"], build.DEFAULT_SITE["skin"])
+        self.assertIn("skin", stderr.getvalue())
+
+    def test_reactions_keep_only_valid_pairs(self):
+        self.write('reactions:\n  - ["laugh", "😂"]\n  - ["broken"]\n')
+        site = build.load_site(self.path)
+        self.assertEqual(site["reactions"], [["laugh", "😂"]])
+
+    def test_descriptions_cannot_smuggle_markup(self):
+        self.write('tagline: "<b>bold</b> claim"\n')
+        self.assertEqual(build.load_site(self.path)["tagline"], "bold claim")
+
+    def test_unreadable_file_falls_back_to_defaults(self):
+        self.write("name: [unclosed\n")
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            site = build.load_site(self.path)
+        self.assertEqual(site["name"], build.DEFAULT_SITE["name"])
+        self.assertIn("warning", stderr.getvalue())
 
 
 class TextCleaningTests(unittest.TestCase):

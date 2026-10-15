@@ -260,6 +260,8 @@
       catch (_) { return null; }
     };
 
+    applySite(await getJson("site.json"));
+
     const out = [];
     for (let i = 0; i < lineup.channels.length; i++) {
       const ch = lineup.channels[i];
@@ -601,7 +603,7 @@
     stopAudio();
     try { localStorage.setItem(CONFIG.storagePrefix + "channel", ch.id); } catch (_) {}
     history.replaceState(null, "", `#${ch.id}`);
-    document.title = `${CONFIG.name.toUpperCase()} — ${ch.name}`;
+    document.title = `${SITE.name.toUpperCase()} — ${ch.name}`;
     $("#standbyNote").textContent = `selected channel: ${chLabel(ch.num)} ${ch.name}`;
     renderGrid();
     if (mode === "playing") applyPosition(); else renderInfo(positionAt(ch.version, nowMs()));
@@ -804,8 +806,8 @@
 
   /* =============================================================== social */
   // deliberately local-only: no backend, everything in this browser
-  const REACTIONS = [["laugh", "😂"], ["skull", "💀"], ["shocked", "😱"], ["fire", "🔥"],
-                     ["question", "❓"], ["poo", "💩"], ["heart", "❤️"]];
+  let REACTIONS = [["laugh", "😂"], ["skull", "💀"], ["shocked", "😱"], ["fire", "🔥"],
+                   ["question", "❓"], ["poo", "💩"], ["heart", "❤️"]];
   const LS_REACT = "local-archive-tv:reactions";
   const LS_CHAT = "local-archive-tv:chat";
 
@@ -930,17 +932,78 @@
     }
   }
 
+  /* ================================================================== site */
+
+  // Instance branding from data/site.json (see site.yaml). Anything absent keeps
+  // the built-in default, so a build with no site.json behaves exactly as before.
+  const SITE = { name: CONFIG.name, sourceLabel: "ARCHIVE.ORG" };
+
+  function applySite(site) {
+    if (!site || typeof site !== "object") return;
+    const str = (value, fallback) => (typeof value === "string" && value.trim() ? value.trim() : fallback);
+
+    const name = str(site.name, CONFIG.name);
+    SITE.name = name;
+    SITE.sourceLabel = str(site.source_label, "ARCHIVE.ORG");
+
+    const setText = (selector, text) => {
+      if (!text) return;
+      const el = document.querySelector(selector);
+      if (el) el.textContent = text;
+    };
+    setText(".epg-header-logo", name);
+    setText(".guide-ctrl-url", name);
+    setText("#brandName", name);
+    setText("#sbRight", name);
+    setText("#ov-about h1", name);
+
+    const standby = document.querySelector(".standby-logo");
+    if (standby && standby.firstChild && standby.firstChild.nodeType === 3) standby.firstChild.nodeValue = name;
+
+    setText(".standby-lede", str(site.standby_lede, null));
+    setText(".sb-center", str(site.tagline, null));
+
+    const sub = str(site.logo_sub, null);
+    if (sub) {
+      const el = document.querySelector(".standby-logo small");
+      if (el) el.textContent = sub;
+      document.documentElement.style.setProperty("--site-logo-sub", JSON.stringify(sub));
+    }
+
+    const accent = str(site.accent, null);
+    if (accent) document.documentElement.style.setProperty("--epg-yellow", accent);
+    const accent2 = str(site.accent2, null);
+    if (accent2) document.documentElement.style.setProperty("--epg-accent", accent2);
+
+    if (Array.isArray(site.reactions) && site.reactions.length) {
+      const pairs = site.reactions.filter(
+        (r) => Array.isArray(r) && r.length === 2 && typeof r[0] === "string" && typeof r[1] === "string"
+      );
+      if (pairs.length) REACTIONS = pairs;
+    }
+
+    const skin = str(site.skin, null);
+    if (skin === "neon" || skin === "modern") {
+      let stored = null, explicit = false;
+      try { stored = localStorage.getItem(CONFIG.storagePrefix + "skin"); } catch (_) {}
+      explicit = /(^|&)skin(=|&|$)/.test(location.search.replace(/^\?/, ""));
+      if (!stored && !explicit) setSkin(skin, false);
+    }
+
+    document.title = name.toUpperCase();
+  }
+
   /* ================================================================= skin */
 
   function applySkinUI() {
     const skin = document.documentElement.getAttribute("data-skin") || "neon";
     for (const b of document.querySelectorAll(".skin-switch-opt")) b.classList.toggle("on", b.dataset.skin === skin);
   }
-  function setSkin(skin) {
+  function setSkin(skin, persist = true) {
     const root = document.documentElement;
     root.setAttribute("data-skin", skin);
     root.classList.toggle("theme-neon", skin === "neon");
-    try { localStorage.setItem(CONFIG.storagePrefix + "skin", skin); } catch (_) {}
+    if (persist) { try { localStorage.setItem(CONFIG.storagePrefix + "skin", skin); } catch (_) {} }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", skin === "neon" ? "#1C0A57" : "#0a1628");
     applySkinUI();
@@ -1023,7 +1086,7 @@
     await loadData();
     await syncClock();
     const visible = channels.filter((c) => !c.hidden);
-    $("#sbLeft").textContent = `${visible.length} CHANNELS · ARCHIVE.ORG`;
+    $("#sbLeft").textContent = `${visible.length} CHANNELS · ${SITE.sourceLabel}`;
     $("#stChannels").textContent = String(visible.length);
     $("#stHours").textContent = Math.round(visible.reduce((a, c) => a + (c.stats.videoSeconds || 0), 0) / 3600).toLocaleString();
     buildDirectory();

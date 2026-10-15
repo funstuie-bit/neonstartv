@@ -1,64 +1,86 @@
 # Quickstart
 
-## Prerequisites
+NeonStarTV turns Internet Archive videos into a TV guide you can watch: a grid
+of channels that all run off one shared clock, so every screen agrees on what is
+on right now. It is a static site — you bake it once, copy the files to any web
+host, and there is nothing running server-side.
 
-* Python 3.9 or newer (standard library only — no packages to install).
-* Network access to archive.org for the initial bake.
-* A POSIX shell with `make` (macOS ships both).
-
-## Build and run
-
-```sh
-make publish   # bake the channels into data/
-make dist      # assemble the static tree in dist/
-make serve     # serve dist/ at http://127.0.0.1:8899/
-```
-
-Then open <http://127.0.0.1:8899/>.
-
-## What each step does
-
-* **`make publish`** runs `python3 publish/build.py --channels channels
-  --out data --cache .cache`. It queries archive.org for each channel's items,
-  resolves durations and licence URLs, and writes:
-  * `data/lineup.json` — the channel list the guide reads.
-  * `data/manifests/<id>/v<N>.json` — one manifest per channel version.
-  * `data/details/<id>/v<N>.json` — per-item descriptions and licences.
-  * `data/platform/<id>.json` — platform-wide bumpers and audio.
-* **`make dist`** copies `client/`, `assets/` and `data/` into `dist/`, ready
-  to serve or upload.
-* **`make serve`** runs `python3 serve.py --dir dist --port 8899` — a small
-  static server that sends an accurate `Date` header and supports `Range`
-  requests.
-
-## Useful variations
-
-Bake a single channel while iterating:
+## The three commands
 
 ```sh
-python3 publish/build.py --channels channels --out data --cache .cache --only computer-chronicles
+make publish   # gather the videos and write data/
+make dist      # assemble the finished site in dist/
+make serve     # serve it at http://127.0.0.1:8899/
 ```
 
-Re-bake without touching the network (uses only the response cache):
+Open <http://127.0.0.1:8899/> and you are watching. You need Python 3.9+ (nothing
+to install) and network access to archive.org for the first bake.
+
+## Make it yours
+
+The name, straplines and colours are configuration, not code. If you have not
+already, create a starting setup:
 
 ```sh
-python3 publish/build.py --channels channels --out data --cache .cache --offline
+python3 publish/init.py --name "My TV"    # or: make init NAME="My TV"
 ```
 
-Serve on a different port:
+That writes `site.yaml` (your branding) and `channels/first-channel.yaml` (a
+channel that is watchable immediately). Edit `site.yaml` to change the network
+name, tagline, colours, skin and reactions, then re-run `make publish`.
+
+## Add content
+
+Each channel is one file in `channels/`. The easiest way to create one is from an
+archive.org item:
 
 ```sh
-python3 serve.py --dir dist --port 8080
+python3 publish/channel_tool.py --from https://archive.org/details/<identifier>
+# or just the identifier:
+python3 publish/channel_tool.py --from <identifier>
 ```
 
-Run the tests:
+That writes `channels/<id>.yaml`. Then run `make publish` again and the channel
+appears.
+
+To build a channel from a whole collection instead of a single item, use a search
+query:
 
 ```sh
-make check
+python3 publish/channel_tool.py --from-query 'mediatype:movies AND collection:prelinger AND format:MPEG4'
 ```
 
-Remove the build output and the fetch cache:
+Keep the `format:MPEG4` part — without it many archive.org items have no playable
+video and the channel comes out empty.
+
+Ready-made samples live in `examples/channels/`; copy one into `channels/` and
+edit it if you prefer to start from a template. Every field is explained in
+[`authoring-channels.md`](authoring-channels.md).
+
+## Check and deploy
+
+Before baking, you can validate every channel file offline — no network needed:
 
 ```sh
-make clean
+make check-channels
 ```
+
+`dist/` is a plain folder of files. Upload it to any static host (a CDN, object
+storage, or a web server) and point the host at it. The host's own `Date` response
+header is the clock the guide syncs to, so keep it accurate. See
+[`deploy.md`](deploy.md).
+
+## When a channel comes out empty
+
+The baker skips any item without a playable `.mp4`, warning on stderr as it goes.
+If a channel shows nothing:
+
+* **Query channel** — add `format:MPEG4` to the query.
+* **Single item** — pick an upload that actually carries an mp4 file.
+* **One upload, many episodes** — set `source.expand_files: true` so each file
+  becomes its own programme.
+* **Too few programmes** — `source.limit` caps the count; raise it.
+
+For the full field list and the rules the baker enforces, see
+[`authoring-channels.md`](authoring-channels.md). If you are an AI agent setting
+this up, read [`../AGENT.md`](../AGENT.md).

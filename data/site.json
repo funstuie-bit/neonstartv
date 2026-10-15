@@ -1,0 +1,40 @@
+{
+  "name": "NeonStarTV",
+  "logo_sub": "PROGRAM GUIDE",
+  "tagline": "Like cable TV, but weirder.",
+  "standby_lede": "24/7 channels cut from Internet Archive video, all running on one shared clock. Tune in and it is always already on air.",
+  "source_label": "ARCHIVE.ORG",
+  "accent": "#FFE94A",
+  "accent2": "#00E5FF",
+  "skin": "neon",
+  "reactions": [
+    [
+      "laugh",
+      "😂"
+    ],
+    [
+      "skull",
+      "💀"
+    ],
+    [
+      "shocked",
+      "😱"
+    ],
+    [
+      "fire",
+      "🔥"
+    ],
+    [
+      "question",
+      "❓"
+    ],
+    [
+      "poo",
+      "💩"
+    ],
+    [
+      "heart",
+      "❤️"
+    ]
+  ]
+}
