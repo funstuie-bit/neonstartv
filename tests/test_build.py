@@ -410,6 +410,83 @@ class PipelineTests(unittest.TestCase):
         )
 
 
+class MultiFileTests(unittest.TestCase):
+    """One archive.org item holding many recordings becomes many programmes."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="neon-multi-")
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.out = os.path.join(self.tmp, "data")
+        self.cache = os.path.join(self.tmp, "cache")
+        self.channels = os.path.join(self.tmp, "channels")
+        os.makedirs(self.channels)
+        target = archiveorg.cache_path(self.cache, archiveorg.metadata_url("multi-item"))
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copyfile(os.path.join(FIXTURES, "meta", "multi-item.json"), target)
+
+    def write_channel(self, extra_lines=""):
+        body = (
+            "id: multi\n"
+            "name: MULTI\n"
+            'color: "#00E5FF"\n'
+            "source:\n"
+            "  identifiers: [multi-item]\n"
+            "  expand_files: true\n"
+            "  limit: 10\n"
+            "%s"
+            "schedule:\n"
+            "  anchor: 2026-01-01T00:00:00Z\n"
+            "  start_index: 0\n"
+        ) % extra_lines
+        with open(os.path.join(self.channels, "multi.yaml"), "w", encoding="utf-8") as handle:
+            handle.write(body)
+
+    def bake(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            code = build.main([
+                "--channels", self.channels,
+                "--out", self.out,
+                "--cache", self.cache,
+                "--offline",
+            ])
+        self.assertEqual(code, 0, stderr.getvalue())
+        with open(os.path.join(self.out, "lineup.json"), "r", encoding="utf-8") as handle:
+            lineup = json.load(handle)
+        manifest = os.path.join(self.out, lineup["channels"][0]["versions"][0]["manifest"])
+        with open(manifest, "r", encoding="utf-8") as handle:
+            return lineup, json.load(handle)
+
+    def test_every_video_file_becomes_a_programme(self):
+        self.write_channel()
+        _, manifest = self.bake()
+        self.assertEqual(len(manifest["items"]), 2)  # the .ia.mp4 duplicate is folded
+        self.assertEqual([i["title"] for i in manifest["items"]], ["A First Tape", "B Second Tape"])
+        self.assertEqual([i["duration"] for i in manifest["items"]], [61, 120])
+        self.assertEqual({i["id"] for i in manifest["items"]}, {"multi-item"})
+        self.assertEqual([i["mp4"] for i in manifest["items"]], ["A First Tape.mp4", "B Second Tape.mp4"])
+
+    def test_files_are_ordered_by_name(self):
+        self.write_channel()
+        _, manifest = self.bake()
+        names = [i["mp4"] for i in manifest["items"]]
+        self.assertEqual(names, sorted(names, key=str.lower))
+
+    def test_file_match_filters(self):
+        self.write_channel("  file_match: 'Part|First'\n")
+        _, manifest = self.bake()
+        self.assertEqual([i["title"] for i in manifest["items"]], ["A First Tape"])
+
+    def test_limit_caps_total_programmes(self):
+        self.write_channel()
+        with open(os.path.join(self.channels, "multi.yaml"), "r", encoding="utf-8") as handle:
+            body = handle.read().replace("limit: 10", "limit: 1")
+        with open(os.path.join(self.channels, "multi.yaml"), "w", encoding="utf-8") as handle:
+            handle.write(body)
+        _, manifest = self.bake()
+        self.assertEqual(len(manifest["items"]), 1)
+
+
 class TextCleaningTests(unittest.TestCase):
     """Uploader-supplied HTML must never reach the UI as markup."""
 

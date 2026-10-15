@@ -141,6 +141,30 @@ def _is_preferred(entry):
     return "h.264" in fmt or "mpeg4" in fmt
 
 
+def list_videos(files):
+    """Every playable video file in an item, ordered by name.
+
+    Used when a single archive.org item holds many recordings (a whole series in
+    one upload, for instance) and each should become its own programme.
+    """
+    keep = {}
+    for entry in files or []:
+        if not isinstance(entry, dict) or not _is_mp4(entry):
+            continue
+        name = entry.get("name")
+        length = _file_length(entry)
+        if not name or length is None or length <= 0:
+            continue
+        keep[name] = length
+    # archive.org commonly publishes both `film.mp4` and `film.ia.mp4` — keep one
+    for name in list(keep):
+        if name.lower().endswith(".ia.mp4"):
+            twin = name[: -len(".ia.mp4")] + ".mp4"
+            if twin in keep:
+                del keep[name]
+    return sorted(keep.items(), key=lambda pair: pair[0].lower())
+
+
 def pick_video(files):
     """Return ``(name, duration_float)`` for the preferred video file.
 

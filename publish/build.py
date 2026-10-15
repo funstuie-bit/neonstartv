@@ -311,6 +311,18 @@ def normalize_channel(channel_id, data, path):
     if isinstance(exclude, str):
         exclude = [exclude]
 
+    # A single archive.org item can hold many recordings (a whole series in one
+    # upload). With expand_files each playable video file becomes its own programme.
+    expand_files = bool(source.get("expand_files"))
+    file_match = source.get("file_match")
+    if file_match is not None:
+        if not isinstance(file_match, str) or not file_match:
+            raise BakeError("channel %s: source.file_match must be a non-empty string" % channel_id)
+        try:
+            re.compile(file_match)
+        except re.error as exc:
+            raise BakeError("channel %s: source.file_match is not a valid regex: %s" % (channel_id, exc))
+
     schedule = data.get("schedule")
     if not isinstance(schedule, dict):
         raise BakeError("channel %s: 'schedule' must be a mapping" % channel_id)
@@ -348,6 +360,8 @@ def normalize_channel(channel_id, data, path):
         "limit": limit,
         "sort": source.get("sort"),
         "exclude": set(str(e) for e in exclude),
+        "expandFiles": expand_files,
+        "fileMatch": file_match,
         "outS": out_s,
         "bumper_copy": [str(c) for c in copy],
         "epochMs": parse_iso_z(anchor),
@@ -514,6 +528,51 @@ def platform_bumps(platform_id, copy=None):
     ]
 
 
+def entries_for_item(identifier, meta, channel):
+    """Return ``(items, details, warnings)`` for one archive.org item.
+
+    Normally that is a single programme. When the channel asks for
+    ``expand_files``, every playable video file in the item becomes a programme,
+    titled from the file name — which is how a whole-series-in-one-upload becomes
+    a channel.
+    """
+    if not channel["expandFiles"]:
+        item, detail, message = build_item(identifier, meta, out_s=channel["outS"])
+        if item is None:
+            return [], [], [message]
+        return [item], [detail], ([message] if message else [])
+
+    md = meta.get("metadata") or {}
+    files = archiveorg.list_videos(meta.get("files") or [])
+    if channel["fileMatch"]:
+        pattern = re.compile(channel["fileMatch"], re.I)
+        files = [pair for pair in files if pattern.search(pair[0])]
+
+    warnings = []
+    items, details = [], []
+    for name, length in files:
+        stem = re.sub(r"\.[^.]+$", "", name)
+        items.append({
+            "id": identifier,
+            "mp4": name,
+            "duration": int(round(length)),
+            "title": clean_title(stem, identifier),
+        })
+        detail = {"description": clean_text(md.get("description"))}
+        licenseurl = _text(md.get("licenseurl"))
+        if licenseurl:
+            detail["licenseurl"] = licenseurl
+        collection = md.get("collection")
+        if collection:
+            if isinstance(collection, str):
+                collection = [collection]
+            detail["collection"] = [str(c) for c in collection]
+        details.append(detail)
+    if not items:
+        warnings.append("no playable video files matched")
+    return items, details, warnings
+
+
 def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, warn, keep_versions=1):
     """Bake one channel; return its summary dict, or ``None`` if skipped."""
     try:
@@ -535,15 +594,18 @@ def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, w
             warn("channel %s: %s: %s" % (channel["id"], identifier, exc))
             skipped += 1
             continue
-        item, detail, message = build_item(identifier, meta, out_s=channel["outS"])
-        if item is None:
+        new_items, new_details, messages = entries_for_item(identifier, meta, channel)
+        for message in messages:
             warn("channel %s: %s: %s" % (channel["id"], identifier, message))
+        if not new_items:
             skipped += 1
             continue
-        if message:
-            warn("channel %s: %s: %s" % (channel["id"], identifier, message))
-        items.append(item)
-        details.append(detail)
+        items.extend(new_items)
+        details.extend(new_details)
+
+    if len(items) > channel["limit"]:
+        items = items[: channel["limit"]]
+        details = details[: channel["limit"]]
 
     if not items:
         warn("channel %s: no usable items; skipping" % channel["id"])

@@ -31,7 +31,9 @@ not supported.
 | `logomark`            | no       | Mark passed straight through to the client — either a short text mark, or a pixel map (see below).  |
 | `source.query`        | one of   | archive.org advanced-search query selecting the items.                   |
 | `source.identifiers`  | one of   | Explicit list of archive.org identifiers instead of a query.             |
-| `source.limit`        | no       | Maximum number of items to request (defaults are applied by the baker).  |
+| `source.expand_files` | no       | `true` turns every playable video file in each item into its own programme (see below). |
+| `source.file_match`   | no       | Regex; when expanding, only matching file names become programmes.        |
+| `source.limit`        | no       | Maximum programmes the channel emits (also caps items requested from a query). |
 | `source.sort`         | no       | archive.org sort expression, e.g. `'title asc'`.                         |
 | `source.exclude`      | no       | List of identifiers to skip even if the search returns them.             |
 | `skim.outS`           | no       | Whole-second outro point used to trim an item's tail (see bake rules).   |
@@ -79,6 +81,62 @@ bumps:
     - "you are watching NEONSTAR TV."
     - "keep the tape rolling."
 ```
+
+## One item, many recordings
+
+A lot of archive.org uploads are **one item containing many video files** — a whole
+series in a single item, plus promos, adverts and extras. By default a channel takes
+one video file per item (the preferred `.mp4`), which for such an upload means you
+get whichever file happens to come first.
+
+Set `expand_files: true` and every playable video file in the item becomes its own
+programme:
+
+```yaml
+id: gamesmaster
+name: GAMESMASTER
+color: "#B6FF3C"
+source:
+  identifiers: [GamesmasterS4E18GamesmasterGoreSpecialRetailVersion]
+  expand_files: true
+  limit: 250        # 209 playable files live in that upload
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0
+```
+
+That single identifier bakes **209 programmes / ~47 hours**: 37 Channel 4 promos,
+118 Gamesmaster recordings (S1–S7 in order), an ITV Knightmare promo and 53 TV
+adverts.
+
+Rules:
+
+* **Title** comes from the file name with the extension removed, so
+  `Gamesmaster (S1 - E01) John Fashanu.mp4` reads as
+  `Gamesmaster (S1 - E01) John Fashanu`. That is usually better than the item's own
+  title, which tends to be just the series name.
+* **Order** is by file name, case-insensitively — which for this upload gives
+  promos, then episodes in series order, then adverts. It is deterministic, so every
+  viewer sees the same running order.
+* **Duration** comes from each file's own `length`, rounded to whole seconds.
+* **`file_match`** narrows the set with a regex, applied to file names. For an
+  episodes-only channel from the same upload:
+
+  ```yaml
+  source:
+    identifiers: [GamesmasterS4E18GamesmasterGoreSpecialRetailVersion]
+    expand_files: true
+    file_match: 'Gamesmaster \(S\d+ - E\d+\)'
+    limit: 100
+  ```
+
+* **`limit`** caps the total number of programmes the channel emits. Expansion can
+  produce far more programmes than items, so raise it (`limit: 250` above) or the
+  channel will be truncated.
+* `skim.outS` applies to single-file channels; with `expand_files` it is ignored,
+  since each recording would need its own trim point.
+* Files published twice by archive.org (`film.mp4` and `film.ia.mp4`) are counted
+  once.
 
 ## Getting usable items out of a search
 

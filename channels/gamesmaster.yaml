@@ -1,0 +1,33 @@
+id: gamesmaster
+name: GAMESMASTER
+color: "#B6FF3C"
+family: tv-series
+description: "The U.K. video-game show, all seven series from one archive.org upload — celebrity guests, retina-scorching graphics, and the occasional retired wrestler. Promos and adverts included, because that is what the tape has."
+logomark:
+  type: pixel
+  rows:
+    - "........"
+    - ".cc..cc."
+    - ".cccccc."
+    - "c.kcck.c"
+    - "cccccccc"
+    - ".c.cc.c."
+    - ".cc..cc."
+    - "........"
+source:
+  identifiers: [GamesmasterS4E18GamesmasterGoreSpecialRetailVersion]
+  expand_files: true      # every playable video file in the item becomes a programme
+  limit: 250              # the upload holds 209 playable files
+skim:
+  outS: null
+bumpers:
+  copy:
+    - "a man in a cape will judge you shortly."
+    - "this tape contains adverts, and we have kept them."
+    - "the graphics have not aged well. neither have we."
+    - "one more go. always one more go."
+    - "[gamesmaster]"
+    - "the score is being kept by someone who is not you."
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

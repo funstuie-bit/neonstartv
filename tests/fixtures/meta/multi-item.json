@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "identifier": "multi-item",
+    "title": "One Upload, Many Tapes",
+    "description": "<b>a whole series in one item</b>",
+    "collection": ["demo"]
+  },
+  "files": [
+    { "name": "B Second Tape.mp4", "format": "h.264", "length": "120.4" },
+    { "name": "A First Tape.mp4", "format": "MPEG4", "length": "60.9" },
+    { "name": "A First Tape.ia.mp4", "format": "h.264", "length": "60.9" },
+    { "name": "cover.jpg", "format": "JPEG", "length": "0" },
+    { "name": "notes.txt", "format": "Text", "length": "0" }
+  ]
+}
