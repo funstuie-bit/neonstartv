@@ -1,0 +1,13 @@
+# Fixture instance config for the test suite.
+# Tests must not depend on the repo's own site.yaml, or every fork would fail.
+name: "Fixture TV"
+logo_sub: "TEST GUIDE"
+tagline: "a test strapline"
+standby_lede: "a test standby line"
+source_label: "TEST ARCHIVE"
+accent: "#39FF14"
+accent2: "#FF2E97"
+skin: modern
+reactions:
+  - ["laugh", "😂"]
+  - ["heart", "❤️"]

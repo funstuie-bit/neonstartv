@@ -228,6 +228,7 @@ class PipelineTests(unittest.TestCase):
             "--channels", CHANNELS,
             "--out", self.out,
             "--cache", self.cache,
+            "--site", os.path.join(FIXTURES, "site.yaml"),
             "--offline",
         ]
         if extra:
@@ -328,12 +329,15 @@ class PipelineTests(unittest.TestCase):
         )
 
     def test_site_json_is_emitted_from_the_instance_config(self):
+        # values come from the --site file, so a fork's own site.yaml cannot break this
         self.bake()
         site = self.read_json("site.json")
-        self.assertEqual(site["name"], build.DEFAULT_SITE["name"])
-        self.assertEqual(site["logo_sub"], build.DEFAULT_SITE["logo_sub"])
-        self.assertEqual(site["skin"], "neon")
-        self.assertTrue(site["reactions"])
+        self.assertEqual(site["name"], "Fixture TV")
+        self.assertEqual(site["logo_sub"], "TEST GUIDE")
+        self.assertEqual(site["source_label"], "TEST ARCHIVE")
+        self.assertEqual(site["accent"], "#39FF14")
+        self.assertEqual(site["skin"], "modern")
+        self.assertEqual(site["reactions"], [["laugh", "😂"], ["heart", "❤️"]])
 
     def test_rebuild_keeps_one_version_pointer(self):
         """A rebuild of unchanged content leaves a single current version on disk."""
