@@ -73,16 +73,17 @@ wrong local clock still lines up with the schedule.
 | `tests/`             | Test suite.                                                      |
 | `docs/`              | Quickstart, channel authoring, deployment and licensing guides.  |
 | `Makefile`           | `publish`, `dist`, `serve`, `check`, `clean`, `all`.             |
-| `brag-output-2026-10-16-221101/` | Launch video, poster, share copy and its HyperFrames source. |
+| `brag-output-2026-10-16-221101/` | Launch video, GIF, poster, share copy and its HyperFrames source. |
 
 ## Launch video
 
 `brag-output-2026-10-16-221101/brag.mp4` is the 18-second launch film
 (1920×1080, 30 fps) built with HyperFrames from the real guide UI and a real
 GAMESMASTER frame off archive.org. `brag.jpg` is the poster, baked in as frame
-zero so every player grabs the same thumbnail; `share-copy.txt` is the caption
-to post with it. The editable source is `composition/` — `make` targets do not
-touch it.
+zero so every player grabs the same thumbnail; `brag.gif` is the same film as a
+960×540 looping GIF (216 frames, 6.7 MB) for places that will not take a video;
+`share-copy.txt` is the caption to post with it. The editable source is
+`composition/` — `make` targets do not touch it.
 
 ## Authoring your own channel
 
