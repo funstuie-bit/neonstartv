@@ -137,6 +137,10 @@ Rules:
   since each recording would need its own trim point.
 * Files published twice by archive.org (`film.mp4` and `film.ia.mp4`) are counted
   once.
+* Because the title is the file name, a sloppily uploaded item shows up in the
+  guide exactly as it was named — `IMG_2116.mp4` becomes `IMG_2116`. Check the
+  file names of a candidate item (or give it a `file_match` that excludes the
+  junk) before trusting the upload.
 
 ## Getting usable items out of a search
 

@@ -1,8 +1,42 @@
 {
   "engine": 2,
-  "generatedAt": "2026-10-15T07:29:42Z",
+  "generatedAt": "2026-10-18T19:07:03Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
+    {
+      "id": "comedy-club",
+      "name": "COMEDY CLUB",
+      "color": "#FF9E3D",
+      "family": "comedy",
+      "description": "Stand-up comedy off the tapes — 1980s and 90s VHS rips from Britain, Ireland, Scotland and America, adverts and continuity left in. A room, a microphone, and a joke that has not aged well.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "..kkkk..",
+          ".kcccck.",
+          ".kcccck.",
+          "..kcck..",
+          "...cc...",
+          "..kcck..",
+          "..kcck..",
+          "..kkkk.."
+        ]
+      },
+      "stats": {
+        "items": 114,
+        "videoSeconds": 440641
+      },
+      "versions": [
+        {
+          "v": 2,
+          "manifest": "manifests/comedy-club/v2.json",
+          "details": "details/comedy-club/v2.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
     {
       "id": "computer-chronicles",
       "name": "COMPUTER CHRONICLES",
