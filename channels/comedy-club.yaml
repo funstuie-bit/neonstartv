@@ -1,0 +1,134 @@
+id: comedy-club
+name: COMEDY CLUB
+color: "#FF9E3D"
+family: comedy
+description: "Stand-up comedy off the tapes — 1980s and 90s VHS rips from Britain, Ireland, Scotland and America, adverts and continuity left in. A room, a microphone, and a joke that has not aged well."
+logomark:
+  type: pixel
+  rows:
+    - "..kkkk.."
+    - ".kcccck."
+    - ".kcccck."
+    - "..kcck.."
+    - "...cc..."
+    - "..kcck.."
+    - "..kcck.."
+    - "..kkkk.."
+source:
+  # One uploader, George's Retro Channel, carries the bulk of the British VHS
+  # stand-up; everything else was found by title search and checked by hand.
+  identifiers:
+    - 1981-george-carlin-a-place-for-my-stuff        # 1981 US · Carlin
+    - gallagher-two-real-april-19-1982               # 1982 US · Gallagher
+    - richard_pryor_live_on_the_sunset_strip_1982___ # 1982 US · Pryor
+    - 1984-george-carlin-carlin-on-campus            # 1984 US · Carlin
+    - 2025-08-09-09-23-50                            # 1984 US · An Evening at the Improv
+    - bccomicsline                                   # 1986 US · Billy Crystal
+    - beat-the-carrott-1986-uk-vhs                   # 1986 UK · Jasper Carrott
+    - cool-it-with-phil-cool-1986-uk-vhs             # 1986 UK · Phil Cool
+    - saturday-live-1986-01-25                       # 1986 UK · Saturday Live
+    - scotch-and-wry-1986-uk-vhs                     # 1986 UK · Rikki Fulton
+    - BillCosby49WilliamH.CosbyJr.1987               # 1987 US · Bill Cosby
+    - HBO_Comedy_Hour_Whoopi_Goldburg_1988           # 1988 US · Whoopi Goldberg
+    - cool-it-too-with-phil-cool-1988-uk-vhs         # 1988 UK · Phil Cool
+    - hbo-comedy-hour-an-all-star-toast-to-the-improv-01-30-1988  # 1988 US · the Improv
+    - roy-chubby-brown-from-inside-the-helmet-1988-uk-vhs         # 1988 UK · Chubby Brown
+    - phil-cool-cool-n-hot-1989-uk-vhs               # 1989 UK · Phil Cool
+    - saturday-night-live-the-best-of-eddie-murphy-1989           # 1989 US · Eddie Murphy
+    - 2025-09-05-22-39-18                            # 1990 US · An Evening at the Improv
+    - an-audience-with-kenneth-williams-1983-uk-vhs  # 1990 UK · Kenneth Williams
+    - dave-allen-on-life-1990                        # 1990 IE · Dave Allen
+    - sinbad_afrosbellbottoms                        # 1990 US · Sinbad
+    - timallen_menarepigs                            # 1990 US · Tim Allen
+    - triple-scotch-and-wry-1990-uk-vhs              # 1990 UK · Rikki Fulton
+    - jimmy-jones-twice-as-outragous-1991-uk-vhs     # 1991 UK · Jimmy Jones
+    - live-at-perkins-place-1991-uk-vhs              # 1991 UK · club night
+    - the-sunday-comics-s-01-e-01-april-28-1991-host-altman-franklin-ajaye       # 1991 US
+    - the-sunday-comics-s-01-e-04-may-19-1991-host-altman-jeff-dunham-and-peanut # 1991 US
+    - canned-carrott-all-the-best-bits-1992-uk-vhs   # 1992 UK · Jasper Carrott
+    - george-carlin-jammin-in-new-york-doin-it-again-1992  # 1992 US · Carlin, both specials in one file
+    - jack-dee-live-at-the-bohemia-club-london-christmas-1992-channel-4-full-show-hd. # 1992 UK · Jack Dee
+    - jim-davidson-something-old-something-new-1992-uk-vhs       # 1992 UK · Jim Davidson
+    - ned-kelly-red-raw-and-blue-1992-uk-vhs         # 1992 UK · Ned Kelly
+    - scotch-and-wry-4-1992-uk-vhs                   # 1992 UK · Rikki Fulton
+    - sean-hughes-live-and-seriously-funny-1992-uk-vhs           # 1992 IE · Sean Hughes
+    - the-freddie-starr-comedy-express-1992-uk-vhs   # 1992 UK · Freddie Starr
+    - victoria-wood-mens-sana-in-thingummy-doodah-1992-uk-vhs    # 1992 UK · Victoria Wood
+    - a-portion-of-jethro-1993-uk-vhs                # 1993 UK · Jethro
+    - frank-carson-live-1993-uk-vhs                  # 1993 UK · Frank Carson
+    - jim-bowen-live-1993-uk-vhs                     # 1993 UK · Jim Bowen
+    - jim-davidson-the-truth-the-whole-truth-1993-uk-vhs         # 1993 UK · Jim Davidson
+    - mark-russell-comedy-special                    # 1993 US · Mark Russell
+    - the-comedians-uk-vhs                           # 1993 UK · The Comedians
+    - victoria-wood-we-quite-like-to-apologise-1993-uk-vhs       # 1993 UK · Victoria Wood
+    - an-audience-with-victoria-wood-1994-uk-vhs     # 1994 UK · Victoria Wood
+    - billy-connolly-live-1994-1994-uk-vhs           # 1994 UK · Billy Connolly
+    - bob-monkhouse-exposes-himself-1994-uk-vhs      # 1994 UK · Bob Monkhouse
+    - jethro-from-behind-the-bush-live-1994-uk-vhs   # 1994 UK · Jethro
+    - jimmy-jones-barefaced-cheeks-1994-uk-vhs       # 1994 UK · Jimmy Jones
+    - lenny-henry-live-and-loud-1994-uk-vhs          # 1994 UK · Lenny Henry
+    - rowan-atkinsons-guide-to-visual-comedy-1994-uk-vhs         # 1994 UK · Rowan Atkinson
+    - victoria-wood-live-in-your-home-1994-uk-vhs    # 1994 UK · Victoria Wood
+    - bob-monkhouse-live-and-forbidden-1995-uk-vhs   # 1995 UK · Bob Monkhouse
+    - craig-charles-live-on-earth-1995-uk-vhs        # 1995 UK · Craig Charles
+    - freddie-starr-starstruck-1995-uk-vhs           # 1995 UK · Freddie Starr
+    - harry-hill-live-1995-uk-vhs                    # 1995 UK · Harry Hill
+    - jethro-live-what-happened-was-1995-uk-vhs      # 1995 UK · Jethro
+    - jim-davidson-sinderella-live-1995-uk-vhs       # 1995 UK · Jim Davidson
+    - jolly-a-man-for-all-seasons-1995-uk-vhs        # 1995 UK · Jolly
+    - rory-bremner-creased-up-1995-uk-vhs            # 1995 UK · Rory Bremner
+    - an-audience-with-bob-monkhouse-1996-uk-vhs     # 1996 UK · Bob Monkhouse
+    - an-audience-with-freddie-starr-1996-uk-vhs     # 1996 UK · Freddie Starr
+    - an-audience-with-jimmy-tarbuck-1996-uk-vhs     # 1996 UK · Jimmy Tarbuck
+    - eddie-izzard-definite-article-1996-uk-vhs      # 1996 UK · Eddie Izzard
+    - george-carlin-back-in-town-1996-hbo-comedy-hour-full-live-classic-stand-up-routine-special # 1996 US · Carlin
+    - jethro-not-for-the-vicar-1996-uk-vhs           # 1996 UK · Jethro
+    - joe-pasquale-live-and-squeaky-1996-uk-vhs      # 1996 UK · Joe Pasquale
+    - live-and-rampant-les-patterson-has-a-stand-up-1996-uk-vhs  # 1996 AU · Les Patterson
+    - vip-very-important-pennis-1996-uk-vhs          # 1996 UK · Dennis Pennis
+    - dennis-pennis-rip-1997-uk-vhs                  # 1997 UK · Dennis Pennis
+    - full-frontal-comedy                            # 1997 AU · Full Frontal, 13 episodes
+    - have-i-got-news-for-you-the-official-pirate-video-1997-uk-vhs # 1997 UK · HIGNFY
+    - joe-pasquale-twin-squeaks-1997-uk-vhs          # 1997 UK · Joe Pasquale
+    - mark-lamarr-live                              # 1997 UK · Mark Lamarr
+    - roy-chubby-brown-obscene-and-not-heard-1997-uk-vhs         # 1997 UK · Chubby Brown
+    - 100-years-of-comedy-1998-uk-vhs                # 1998 UK · compilation
+    - chubby-goes-down-under-and-other-sticky-regions-1998-uk-vhs # 1998 UK · Chubby Brown
+    - david-baddiel-live-the-too-much-information-tour            # 1998 UK · David Baddiel
+    - jerry-seinfeld-im-telling-you-for-the-last-time_202510       # 1998 US · Jerry Seinfeld
+    - lee-evans-live-in-scotland-1998-uk-vhs         # 1998 UK · Lee Evans
+    - michael-barrymore-live-and-uplifting-back-in-business-1998-uk-vhs # 1998 UK · Michael Barrymore
+    - steve-coogan-live-the-man-who-thinks-hes-it-1998-uk-vhs    # 1998 UK · Steve Coogan
+    - the-world-of-lee-evans-1998-uk-vhs             # 1998 UK · Lee Evans
+    - totally-bill-hicks-vci-channel-4-video-vhs-1998            # 1998 US · Bill Hicks
+    - ali-g-innit-1999-uk-vhs                        # 1999 UK · Ali G
+    - freddie-starr-live-1999-uk-vhs                 # 1999 UK · Freddie Starr
+    - george-carlin-you-are-all-diseased-1999        # 1999 US · Carlin
+    - jethro-ready-for-battle-1999-uk-vhs            # 1999 UK · Jethro
+    - monty-python-live-at-aspen-1999-uk-vhs         # 1999 UK · Monty Python
+    - rikki-fulton-the-time-of-his-life-1999-uk-vhs  # 1999 UK · Rikki Fulton
+    - harry-hill-birdstrike-live-2000-uk-vhs         # 2000 UK · Harry Hill
+    - jethro-says-bullcks-to-europe-2000-uk-vhs      # 2000 UK · Jethro
+    - roy-chubby-brown-thunder-bcks-2000-uk-vhs      # 2000 UK · Chubby Brown
+    - ali-g-bling-bling-2001-uk-vhs                  # 2001 UK · Ali G
+    - jethro-rule-britannia-2001-uk-vhs              # 2001 UK · Jethro
+    - an-audience-with-billy-connolly-2002-uk-vhs    # 2002 UK · Billy Connolly
+    - graham-norton-for-your-pleasure-2002-uk-vhs    # 2002 UK · Graham Norton
+    - RobinWilliamsLiveonBroadwayVHS                 # 2002 US · Robin Williams
+    - DylanMoranMonster                              # 2004 IE · Dylan Moran
+    - Comedy_Central_Presents_Dane_Cook              # US · Comedy Central Presents
+    - rodney-dangerfield-nothin-goes-right           # HBO Comedy Hour: Rodney Dangerfield, Jackie Mason, George Carlin
+  expand_files: true      # each item's playable video becomes a programme
+  limit: 200              # 100 items expand to 113 programmes
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0
+bumpers:
+  copy:
+    - "we have left the adverts in. the adverts are the time machine."
+    - "no canned laughter. that would be dishonest."
+    - "recorded off the telly in 1988 and rewound for you."
+    - "the microphone is live. the room is full."
+    - "mind the language. it is part of the record."
+    - "[comedy club]"
+    - "they do not make them like this any more. that is the point."
