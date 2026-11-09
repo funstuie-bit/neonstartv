@@ -57,6 +57,10 @@
         <div class="stage-video-wrap" id="videoWrap">
           <video class="stage-video" id="video" playsinline preload="none"></video>
 
+          <!-- CRT snow + scanlines: an optional broadcast-flavour overlay (STATIC / S) -->
+          <canvas class="crt-static" id="crtStatic" width="220" height="124" hidden></canvas>
+          <div class="crt-lines" id="crtLines" hidden></div>
+
           <!-- channel-change / rebuffer slate -->
           <div class="tuning-slate" id="tuning" hidden>
             <div class="tuning-slate-scan"></div>
@@ -82,15 +86,57 @@
               <div class="up-next-channel" id="upNextChannel"></div>
             </div>
           </div>
+
+          <!-- cable-box OSD: channel, what is on, what is next, position (I toggles) -->
+          <div class="osd" id="osd" hidden>
+            <div class="osd-row">
+              <span class="osd-ch" id="osdCh">CH 01</span>
+              <span class="osd-name" id="osdName"></span>
+              <span class="osd-live" id="osdLive">● LIVE</span>
+            </div>
+            <div class="osd-title" id="osdTitle"></div>
+            <div class="osd-next" id="osdNext"></div>
+            <div class="osd-bar"><span class="osd-fill" id="osdFill"></span></div>
+          </div>
+
+          <!-- direct channel entry: type digits, or open the pad from the channel number -->
+          <div class="dial-osd" id="dialOsd" hidden>
+            <span class="dial-osd-label">CHANNEL</span>
+            <span class="dial-osd-num" id="dialNum">_</span>
+            <span class="dial-osd-name" id="dialName"></span>
+          </div>
         </div>
 
         <div class="stage-guide-controls">
           <button type="button" class="bbtn bbtn-outline" id="chDown" title="previous channel">◄ CH</button>
-          <span class="guide-ctrl-ch" id="ctrlCh">CH 01</span>
+          <button type="button" class="guide-ctrl-ch" id="ctrlCh" title="type a channel number, or open the pad">CH 01</button>
           <button type="button" class="bbtn bbtn-outline" id="chUp" title="next channel">CH ►</button>
           <button type="button" class="bbtn bbtn-gold" id="playBtn" title="play / pause">PAUSE</button>
           <button type="button" class="bbtn bbtn-outline" id="stopBtn" title="stop and return to standby">STOP</button>
+          <button type="button" class="bbtn bbtn-outline" id="rewBtn" title="rewind 30 seconds (R)">↺ 30</button>
+          <button type="button" class="bbtn bbtn-outline live-btn" id="liveBtn" title="return to the live edge (L)"><span class="live-dot"></span>LIVE</button>
+          <span class="behind" id="behind" hidden>−0:00</span>
+          <button type="button" class="bbtn bbtn-outline fx-btn" id="staticBtn" aria-pressed="false" title="CRT snow overlay (S)">STATIC OFF</button>
+          <button type="button" class="bbtn bbtn-outline fx-btn" id="favFilter" aria-pressed="false" title="show favourite channels only">★ FAVS</button>
           <span class="guide-ctrl-url">NEONSTAR TV</span>
+
+          <!-- on-screen keypad for devices without a keyboard -->
+          <div class="dial-pad" id="dialPad" hidden>
+            <div class="dial-pad-grid">
+              <button type="button" class="dial-key" data-dial="1">1</button>
+              <button type="button" class="dial-key" data-dial="2">2</button>
+              <button type="button" class="dial-key" data-dial="3">3</button>
+              <button type="button" class="dial-key" data-dial="4">4</button>
+              <button type="button" class="dial-key" data-dial="5">5</button>
+              <button type="button" class="dial-key" data-dial="6">6</button>
+              <button type="button" class="dial-key" data-dial="7">7</button>
+              <button type="button" class="dial-key" data-dial="8">8</button>
+              <button type="button" class="dial-key" data-dial="9">9</button>
+              <button type="button" class="dial-key dial-key--alt" data-dial="del">DEL</button>
+              <button type="button" class="dial-key" data-dial="0">0</button>
+              <button type="button" class="dial-key dial-key--go" data-dial="go">GO</button>
+            </div>
+          </div>
         </div>
         <div class="stage-branding"><span class="branding-name" id="brandName">NEONSTAR TV</span></div>
       </div>
@@ -100,6 +146,9 @@
           <span id="infoLogomark"></span>
           <span class="guide-info-channel-name" id="infoName">—</span>
           <span class="btag btag-ghost guide-info-channel-num" id="infoChNum">CH 00</span>
+          <button type="button" class="fav-btn" id="favBtn" aria-pressed="false" title="favourite this channel (F)">
+            <span class="fav-mark">☆</span><span class="fav-label">FAVOURITE</span>
+          </button>
         </div>
         <div class="guide-info-description" id="infoDesc"></div>
 
@@ -179,15 +228,31 @@
       “block” breaks are scheduled deterministically from the clock, so every viewer sees
       the same thing at the same moment.</p>
       <p>Nothing plays until you press <strong>TUNE IN</strong>; <strong>PAUSE</strong>
-      holds the picture and <strong>STOP</strong> returns to standby. Reactions and chat
-      are deliberately local-only in this build — they live in your browser, with no
-      backend.</p>
+      holds the picture and <strong>STOP</strong> returns to standby. <strong>↺ 30</strong>
+      rewinds thirty seconds of the programme that is on air, and <strong>LIVE</strong>
+      drops you back onto the shared clock. <strong>STATIC</strong> layers CRT snow over
+      the picture, and <strong>★ FAVS</strong> filters the guide to the channels you
+      starred.</p>
+      <p>The whole thing has a remote: type a channel number to tune straight to it,
+      arrow keys step, space pauses, <strong>R</strong> rewinds, <strong>L</strong> goes
+      live, <strong>S</strong> toggles the snow, <strong>F</strong> stars the channel,
+      <strong>I</strong> shows the on-screen display and <strong>G</strong> opens the
+      guide. Reactions and chat are deliberately local-only in this build — they live in
+      your browser, with no backend.</p>
     </div>
   </div>
 
   <div class="overlay" id="ov-updates">
     <div class="prose">
       <h1>UPDATES</h1>
+      <p><strong>2026-11-08 — cable box</strong>. A remote: digits dial a channel
+      directly (with an on-screen keypad for touch), <strong>R</strong> rewinds thirty
+      seconds within the programme on air and <strong>L</strong> returns to the live
+      edge, pause now holds the picture instead of jumping forward on resume, a
+      translucent on-screen display shows channel / now / next / position
+      (<strong>I</strong>), <strong>S</strong> adds CRT snow, and channels can be
+      starred into a guide-only favourites filter. Programme credits now link back to
+      the archive.org item, including its licence where one is declared.</p>
       <p><strong>2026-10-13 — v0.1</strong>. First standalone release: unbranded engine,
       own fonts (Orbitron / Rajdhani, OFL), NeonStar skin, bundled publisher that builds
       channels from archive.org queries, no third-party dependencies.</p>
