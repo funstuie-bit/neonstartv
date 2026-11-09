@@ -488,7 +488,7 @@
     if (!seg) { card.hidden = true; upCard.hidden = true; return; }
     if (seg.type === "bump") {
       upCard.hidden = true; card.hidden = false;
-      const tMs = nowMs() - pos.startMs;
+      const tMs = contentMs() - pos.startMs;
       const ph = bumpPhase(seg, tMs);
       const text = $("#bumpText"), credit = $("#bumpCredit");
       if (ph.phase === "intro" || ph.phase === "black" || ph.phase === "tail") {
@@ -513,7 +513,7 @@
   }
 
   function audioForSegment(seg, pos) {
-    const tMs = nowMs() - pos.startMs;
+    const tMs = contentMs() - pos.startMs;
     if (seg.type === "up-next" && seg.sting) {
       playTrack(audioA, seg.sting, (seg.sting.startMs || 0) / 1000, seg.sting.lengthMs || 4000);
       return;
@@ -533,6 +533,11 @@
   let mode = "standby";             // standby | playing | paused
   let currentKey = null;
   let tuningTimer = null;
+  // DVR: everything renders from the content clock, which is the shared clock plus
+  // an offset. Rewinding makes the offset negative; LIVE sets it back to zero.
+  let shiftMs = 0;
+  let heldAtMs = null;              // content time frozen while paused
+  const contentMs = () => (mode === "paused" && heldAtMs != null ? heldAtMs : nowMs() + shiftMs);
 
   const fileUrl = (it) => {
     const name = it.mp4 || it.file;
@@ -551,20 +556,36 @@
     $("#standby").classList.toggle("open", mode === "standby");
     $("#playBtn").textContent = mode === "paused" ? "PLAY" : "PAUSE";
     if (mode === "standby") {
+      shiftMs = 0; heldAtMs = null;
       stopAudio(); video.pause(); video.removeAttribute("src"); video.load();
       currentKey = null; renderBreak(null);
       showTuning(false);
+      hideOsd();
+      updateLiveUI();
     }
     if (mode === "paused") { video.pause(); stopAudio(); }
   }
 
   function applyPosition() {
     if (!tuned) return;
-    const t = nowMs();
+    const t = contentMs();
     const pos = positionAt(tuned.version, t);
     lastPos = pos;
+    updateLiveUI();
 
-    if (mode !== "playing") { renderBreak(null); renderInfo(pos); return; }
+    if (mode === "standby") { renderBreak(null); renderInfo(pos); return; }
+
+    if (mode === "paused") {
+      renderBreak(null);
+      // a frozen picture still follows the held content position (rewind while paused)
+      const paused = pos.seg;
+      if (paused.type === "video" && currentKey === `${tuned.id}/${paused.item.id}` && video.readyState >= 1
+          && Math.abs(video.currentTime - pos.offsetSec) * 1000 > DRIFT_MS) {
+        try { video.currentTime = pos.offsetSec; } catch (_) {}
+      }
+      renderInfo(pos);
+      return;
+    }
 
     const seg = pos.seg;
     if (seg.type === "video") {
@@ -600,13 +621,16 @@
     if (!ch) return;
     tuned = ch;
     currentKey = null;
+    shiftMs = 0; heldAtMs = null;
     stopAudio();
     try { localStorage.setItem(CONFIG.storagePrefix + "channel", ch.id); } catch (_) {}
     history.replaceState(null, "", `#${ch.id}`);
-    document.title = `${SITE.name.toUpperCase()} — ${ch.name}`;
+    document.title = `${chLabel(ch.num)} ${ch.name} — ${SITE.name.toUpperCase()}`;
     $("#standbyNote").textContent = `selected channel: ${chLabel(ch.num)} ${ch.name}`;
     renderGrid();
-    if (mode === "playing") applyPosition(); else renderInfo(positionAt(ch.version, nowMs()));
+    if (mode === "playing") applyPosition(); else renderInfo(positionAt(ch.version, contentMs()));
+    updateFavUI();
+    if (mode !== "standby") showOsd();
   }
 
   function step(delta) {
@@ -658,8 +682,8 @@
     const MICRO = 44;
     const TIGHT = 84;
 
-    for (const ch of channels) {
-      if (ch.hidden) continue;
+    const rows = channels.filter((c) => !c.hidden && (!favOnly || favs.has(c.id)));
+    for (const ch of rows) {
       const row = document.createElement("div");
       row.className = "grid-row" + (tuned && tuned.id === ch.id ? " active" : "");
       row.dataset.channel = ch.id;
@@ -714,6 +738,13 @@
       row.appendChild(progs);
       row.addEventListener("click", () => tune(ch.id));
       grid.appendChild(row);
+    }
+
+    if (!rows.length) {
+      const empty = document.createElement("div");
+      empty.className = "grid-empty";
+      empty.textContent = "NO FAVOURITES YET — STAR A CHANNEL WITH F, OR FROM THE DIRECTORY.";
+      grid.appendChild(empty);
     }
 
     // Show whole rows: the guide is a scroller, so without this a half-row sits
@@ -783,7 +814,22 @@
         a.textContent = d.imdbId;
         credits.appendChild(a);
       }
-      $("#infoNowDesc").textContent = d.description || `via archive.org · ${it.id}`;
+      // provenance: every programme is a real archive.org item, so link it (and its
+      // declared licence, when there is one) rather than leave a bare descriptor
+      const src = document.createElement("a");
+      src.className = "btag btag-cyan guide-info-credit-item";
+      src.href = `https://archive.org/details/${encodeURIComponent(it.id)}`;
+      src.target = "_blank"; src.rel = "noopener";
+      src.textContent = `via ${SITE.sourceLabel.toLowerCase()} ↗`;
+      credits.appendChild(src);
+      if (typeof d.licenseurl === "string" && /^https?:\/\//.test(d.licenseurl)) {
+        const lic = document.createElement("a");
+        lic.className = "btag btag-ghost guide-info-credit-item";
+        lic.href = d.licenseurl; lic.target = "_blank"; lic.rel = "noopener";
+        lic.textContent = "LICENCE ↗";
+        credits.appendChild(lic);
+      }
+      $("#infoNowDesc").textContent = d.description || "No description on the archive record.";
     }
 
     $("#vcrElapsed").textContent = mmss(pos.offsetSec);
@@ -802,6 +848,7 @@
       box.appendChild(row);
     }
     renderSocial(pos, it);
+    renderOsd(pos);
   }
 
   /* =============================================================== social */
@@ -920,6 +967,16 @@
       const lm = logomarkSVG(ch.logomark, ch.color, 32);
       if (lm) head.appendChild(lm);
       head.insertAdjacentHTML("beforeend", `<span class="directory-card-name">${esc(ch.name)}</span>`);
+      const star = document.createElement("button");
+      star.type = "button";
+      star.className = "directory-card-fav";
+      star.dataset.channel = ch.id;
+      star.textContent = favs.has(ch.id) ? "★" : "☆";
+      star.classList.toggle("on", favs.has(ch.id));
+      star.setAttribute("aria-pressed", String(favs.has(ch.id)));
+      star.title = favs.has(ch.id) ? "remove from favourites" : "add to favourites";
+      star.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(ch.id); });
+      head.appendChild(star);
       card.appendChild(head);
       card.insertAdjacentHTML("beforeend",
         `<span class="directory-card-family">${esc(ch.family || "")}</span>` +
@@ -1040,29 +1097,289 @@
     }, 90);
   }
 
+  /* =========================================================== DVR + OSD */
+
+  // How far the picture sits behind the shared clock. While paused that is the gap
+  // between "now" and the frame being held, which is what the badge should report.
+  const behindNow = () => Math.max(0, mode === "paused" && heldAtMs != null ? nowMs() - heldAtMs : -shiftMs);
+
+  function updateLiveUI() {
+    const secs = Math.round(behindNow() / 1000);
+    const badge = $("#behind");
+    badge.hidden = secs <= 0;
+    if (secs > 0) badge.textContent = `−${hms(secs)}`;
+    $("#liveBtn").classList.toggle("behind", secs > 0);
+    const live = $("#osdLive");
+    if (live) {
+      live.textContent = secs > 0 ? `◂ ${hms(secs)}` : "● LIVE";
+      live.classList.toggle("behind", secs > 0);
+    }
+  }
+
+  // Seek backwards within the programme that is on air. The schedule itself never
+  // moves: only the content clock does, so the guide keeps showing live positions.
+  function rewind(sec = 30) {
+    if (mode === "standby") return;
+    if (mode === "paused") heldAtMs = (heldAtMs != null ? heldAtMs : nowMs() + shiftMs) - sec * 1000;
+    else shiftMs -= sec * 1000;
+    applyPosition();
+    showOsd();
+  }
+
+  function goLive() {
+    if (mode === "standby") return;
+    if (mode === "paused") { heldAtMs = null; setMode("playing"); }
+    shiftMs = 0;
+    applyPosition();
+    showOsd();
+  }
+
+  let osdTimer = null;
+  let osdSticky = false;
+
+  function showOsd(sticky = false) {
+    if (!tuned) return;
+    const osd = $("#osd");
+    osdSticky = sticky;
+    osd.hidden = false;
+    requestAnimationFrame(() => osd.classList.add("on"));
+    clearTimeout(osdTimer);
+    if (!sticky) osdTimer = setTimeout(hideOsd, 6000);
+  }
+
+  function hideOsd() {
+    clearTimeout(osdTimer);
+    osdSticky = false;
+    const osd = $("#osd");
+    osd.classList.remove("on");
+    setTimeout(() => { if (osdSticky || osd.classList.contains("on")) return; osd.hidden = true; }, 200);
+  }
+
+  function toggleOsd() {
+    const osd = $("#osd");
+    if (osd.hidden || !osd.classList.contains("on")) showOsd(true);
+    else hideOsd();
+  }
+
+  function renderOsd(pos) {
+    if (!tuned || !pos) return;
+    $("#osdCh").textContent = chLabel(tuned.num);
+    $("#osdName").textContent = tuned.name;
+    const title = pos.seg.type === "video" ? pos.seg.item.title
+      : pos.seg.type === "bump" ? "STATION IDENT" : "COMING UP";
+    $("#osdTitle").textContent = title;
+    const up = upcomingVideos(pos, 1)[0];
+    $("#osdNext").textContent = up ? `NEXT ${clock12(up.startMs)} · ${up.item.title}` : "";
+    const total = pos.seg.durationMs || 1;
+    $("#osdFill").style.width = `${Math.min(100, (pos.offsetSec * 1000 / total) * 100).toFixed(1)}%`;
+    updateLiveUI();
+  }
+
+  /* ========================================================= direct dial */
+
+  let dialBuf = "";
+  let dialTimer = null;
+
+  function showDial() {
+    const box = $("#dialOsd");
+    box.hidden = false;
+    $("#dialNum").textContent = dialBuf || "_";
+    const n = parseInt(dialBuf || "", 10);
+    const ch = dialBuf ? channels.find((c) => c.num === n) : null;
+    const nameEl = $("#dialName");
+    nameEl.textContent = ch ? ch.name : dialBuf.length >= 2 ? "NO CHANNEL" : "";
+    nameEl.classList.toggle("bad", !ch && dialBuf.length >= 2);
+    clearTimeout(dialTimer);
+    dialTimer = setTimeout(closeDial, 4000);
+  }
+
+  function closeDial() {
+    clearTimeout(dialTimer);
+    dialBuf = "";
+    $("#dialOsd").hidden = true;
+  }
+
+  function dialCommit() {
+    const n = parseInt(dialBuf || "", 10);
+    const ch = dialBuf ? channels.find((c) => c.num === n) : null;
+    if (ch) {
+      closeDial();
+      if (!$("#dialPad").hidden) toggleDialPad(false);
+      tune(ch.id);
+      return;
+    }
+    const nameEl = $("#dialName");
+    nameEl.textContent = "NO CHANNEL";
+    nameEl.classList.add("bad");
+    clearTimeout(dialTimer);
+    dialTimer = setTimeout(closeDial, 1200);
+  }
+
+  function dialPush(key) {
+    if (key === "del") dialBuf = dialBuf.slice(0, -1);
+    else if (key === "go") return dialCommit();
+    else if (dialBuf.length < 3) dialBuf += key;
+    showDial();
+    if (dialBuf.length >= 1) {
+      // once the digits match a channel, give the user a beat to type a longer one
+      clearTimeout(dialTimer);
+      dialTimer = setTimeout(() => {
+        if (channels.some((c) => c.num === parseInt(dialBuf || "", 10))) dialCommit();
+        else closeDial();
+      }, 1200);
+    }
+  }
+
+  function toggleDialPad(force) {
+    const pad = $("#dialPad");
+    const open = typeof force === "boolean" ? force : pad.hidden;
+    pad.hidden = !open;
+    $("#ctrlCh").setAttribute("aria-expanded", String(open));
+    if (open) { dialBuf = ""; hideOsd(); showDial(); } else closeDial();
+  }
+
+  /* ========================================================= CRT flavour */
+
+  let staticOn = false;
+  let staticTimer = null;
+
+  function paintStatic() {
+    const cv = $("#crtStatic");
+    const ctx = cv.getContext("2d");
+    const img = ctx.createImageData(cv.width, cv.height);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = 110 + Math.random() * 145;
+      d[i] = d[i + 1] = d[i + 2] = v;
+      d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function setStatic(on) {
+    staticOn = on;
+    $("#crtStatic").hidden = !on;
+    $("#crtLines").hidden = !on;
+    const b = $("#staticBtn");
+    b.setAttribute("aria-pressed", String(on));
+    b.classList.toggle("on", on);
+    b.textContent = on ? "STATIC ON" : "STATIC OFF";
+    clearInterval(staticTimer);
+    if (on) { paintStatic(); staticTimer = setInterval(paintStatic, 90); }
+  }
+
+  /* ========================================================== favourites */
+
+  const FAVS_KEY = CONFIG.storagePrefix + "favourites";
+  const favs = new Set();
+  let favOnly = false;
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAVS_KEY) || "[]");
+    if (Array.isArray(raw)) for (const id of raw) if (typeof id === "string") favs.add(id);
+  } catch (_) {}
+
+  function saveFavs() {
+    try { localStorage.setItem(FAVS_KEY, JSON.stringify([...favs])); } catch (_) {}
+  }
+
+  function updateFavUI() {
+    const on = !!tuned && favs.has(tuned.id);
+    const b = $("#favBtn");
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.title = on ? "remove from favourites (F)" : "add to favourites (F)";
+    b.querySelector(".fav-mark").textContent = on ? "★" : "☆";
+    const f = $("#favFilter");
+    f.classList.toggle("on", favOnly);
+    f.setAttribute("aria-pressed", String(favOnly));
+    for (const star of document.querySelectorAll(".directory-card-fav")) {
+      const isFav = favs.has(star.dataset.channel);
+      star.textContent = isFav ? "★" : "☆";
+      star.classList.toggle("on", isFav);
+      star.setAttribute("aria-pressed", String(isFav));
+      star.title = isFav ? "remove from favourites" : "add to favourites";
+    }
+  }
+
+  function toggleFav(id) {
+    if (!id) return;
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    saveFavs();
+    updateFavUI();
+    renderGrid();
+  }
+
+  function toggleFavFilter() {
+    favOnly = !favOnly;
+    updateFavUI();
+    renderGrid();
+  }
+
   /* ================================================================= boot */
 
   function tuneIn() {
+    shiftMs = 0; heldAtMs = null;
     setMode("playing");
     applyPosition();
+    showOsd();
+  }
+
+  // Pause holds the frame. Resuming continues from the held point (now behind live),
+  // which is what a cable box does; LIVE jumps back to the shared clock.
+  function togglePlay() {
+    if (mode === "playing") {
+      heldAtMs = nowMs() + shiftMs;
+      setMode("paused");
+      applyPosition();
+      showOsd();
+    } else if (mode === "paused") {
+      const resumeAt = heldAtMs;
+      heldAtMs = null;
+      shiftMs = resumeAt != null ? resumeAt - nowMs() : shiftMs;
+      setMode("playing");
+      applyPosition();
+    } else tuneIn();
   }
 
   $("#chUp").addEventListener("click", () => step(1));
   $("#chDown").addEventListener("click", () => step(-1));
   $("#stopBtn").addEventListener("click", () => setMode("standby"));
-  $("#playBtn").addEventListener("click", () => {
-    if (mode === "playing") setMode("paused");
-    else if (mode === "paused") { setMode("playing"); applyPosition(); }
-    else tuneIn();
+  $("#playBtn").addEventListener("click", togglePlay);
+  $("#rewBtn").addEventListener("click", () => rewind(30));
+  $("#liveBtn").addEventListener("click", goLive);
+  $("#staticBtn").addEventListener("click", () => setStatic(!staticOn));
+  $("#favFilter").addEventListener("click", toggleFavFilter);
+  $("#favBtn").addEventListener("click", () => { if (tuned) toggleFav(tuned.id); });
+  $("#ctrlCh").addEventListener("click", () => toggleDialPad());
+  $("#dialPad").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-dial]");
+    if (b) dialPush(b.dataset.dial);
+  });
+  document.addEventListener("click", (e) => {
+    const pad = $("#dialPad");
+    if (pad.hidden || pad.contains(e.target) || e.target.closest("#ctrlCh")) return;
+    toggleDialPad(false);
   });
   $("#tuneBtn").addEventListener("click", tuneIn);
   $("#videoWrap").addEventListener("click", () => { if (mode === "standby") tuneIn(); });
   document.addEventListener("keydown", (e) => {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (/^[0-9]$/.test(k)) { e.preventDefault(); dialPush(k); return; }
+    if ((k === "Backspace" || k === "Delete") && dialBuf) { e.preventDefault(); dialPush("del"); return; }
+    if (k === "Enter" && dialBuf) { e.preventDefault(); dialCommit(); return; }
+    if (k === "Escape") { if (dialBuf) closeDial(); else openOverlay("guide"); return; }
+    if (k === "i" || k === "I") { toggleOsd(); return; }
+    if (k === "s" || k === "S") { setStatic(!staticOn); return; }
+    if (k === "f" || k === "F") { if (tuned) toggleFav(tuned.id); return; }
+    if (k === "/") { e.preventDefault(); toggleFavFilter(); return; }
+    if (k === "g" || k === "G") { openOverlay("guide"); return; }
+    if (k === "r" || k === "R") { rewind(30); return; }
+    if (k === "l" || k === "L") { goLive(); return; }
     if (mode === "standby") { tuneIn(); return; }
-    if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step(e.key === "ArrowUp" ? 1 : -1); }
-    if (e.key === "Escape") openOverlay("guide");
-    if (e.key === " ") { e.preventDefault(); $("#playBtn").click(); }
+    if (k === "ArrowUp" || k === "ArrowDown") { e.preventDefault(); step(k === "ArrowUp" ? 1 : -1); }
+    if (k === " ") { e.preventDefault(); togglePlay(); }
   });
   $("#videoWrap").addEventListener("dblclick", () => {
     const el = $("#videoWrap");
@@ -1092,6 +1409,8 @@
     buildDirectory();
     renderGrid();
     applySkinUI();
+    updateFavUI();
+    setStatic(false);
     startAutoScroll();
 
     let resizeTimer = null;
@@ -1114,6 +1433,15 @@
         nowMs, positionAt, cycleOf, segmentsInWindow, bumpPhase, pickBump, expand,
         get mode() { return mode; },
         setMode, tune,
+        get shiftMs() { return shiftMs; },
+        get contentMs() { return contentMs(); },
+        get behindMs() { return behindNow(); },
+        get staticOn() { return staticOn; },
+        get favs() { return [...favs]; },
+        get favOnly() { return favOnly; },
+        get osd() { const o = $("#osd"); return { shown: !o.hidden, sticky: osdSticky, live: $("#osdLive").textContent, title: $("#osdTitle").textContent, next: $("#osdNext").textContent }; },
+        get dial() { return { buf: dialBuf, shown: !$("#dialOsd").hidden, pad: !$("#dialPad").hidden, name: $("#dialName").textContent }; },
+        rewind, goLive, togglePlay, dialPush, dialCommit, setStatic, toggleFav, toggleFavFilter, showOsd, hideOsd,
         setOffset(sec) { offsetSec = sec; applyPosition(); renderGrid(); },
         setNow(targetMs) { offsetSec = targetMs / 1000 - Date.now() / 1000; applyPosition(); renderGrid(); },
         nextBreakMs(chId, type) {

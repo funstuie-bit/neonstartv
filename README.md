@@ -60,6 +60,27 @@ answer for what every channel is playing and how far into that item it is. The
 client syncs its clock to the `Date` header it receives, so a browser with a
 wrong local clock still lines up with the schedule.
 
+## Watching
+
+The guide is the interface, and the player behaves like a cable box rather than a
+media player. Tune in, then:
+
+| Input | Effect |
+| ----- | ------ |
+| digits (keyboard or on-screen keypad) | dial a channel number directly |
+| `↑` / `↓`, `◄ CH` / `CH ►` | step through the line-up |
+| `Space`, `PAUSE` | freeze the picture; resuming continues from the held frame |
+| `R`, `↺ 30` | rewind thirty seconds within the programme that is on air |
+| `L`, `LIVE` | jump back to the live edge of the shared clock |
+| `I` | on-screen display: channel, now, next, position |
+| `S`, `STATIC` | CRT snow and scanlines over the picture |
+| `F`, `☆` | favourite the channel; `★ FAVS` filters the guide to favourites |
+| `G` / `Esc` | open the guide overlay |
+
+Pause and rewind are client-side time-shift, not server-side DVR: the schedule
+keeps running on the shared clock, and the badge next to `LIVE` reports how far
+behind it you are. Favourites and the snow toggle are stored in `localStorage`.
+
 ## Repo layout
 
 | Path                 | Contents                                                        |
