@@ -1,0 +1,50 @@
+id: shok
+name: SHOK
+color: "#FF3355"
+family: horror
+description: "Horror television anthologies - Lights Out, One Step Beyond, The Veil, Tales of Tomorrow - where the twist is the whole budget."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cccccc."
+    - "cc.cc.cc"
+    - "cccccccc"
+    - "cc.cc.cc"
+    - "cccccccc"
+    - ".cccccc."
+    - "..c..c.."
+source:
+  # Ported from latefeetv SHOK playlist(s); order preserved.
+  identifiers:
+    - lights-out-tv-series
+    - LightsOut-AnotherCountry
+    - LightsOut-DeadMansCoat
+    - LightsOut-JustWhatHappened
+    - LightsOut-MartianEyes
+    - LightsOut-StrangeLegacy
+    - one-step-beyond-collection
+    - OSB-77_The_Last_Round
+    - OneStepBeyondEarthquake
+    - OneStepBeyondTheDream
+    - OneStepBeyondTheRiddle
+    - S1E3EMERGENCYONLY
+    - TheVeil-BorisKarloff
+    - TheVeil-BorisKarloff_294
+    - TheVeil-BorisKarloff_474
+    - TheVeil-BorisKarloff_769
+    - TheVeil-BorisKarloff_783
+    - TheVeil-BorisKarloff_919
+    - tales-of-tomorrow
+    - TalesOfTomorrow-IceFromSpace
+  expand_files: true
+  limit: 56
+bumpers:
+  copy:
+    - "the door was already open. it is still open."
+    - "the effects are practical and the scream is a real one."
+    - "keep the lights as they are. it works better."
+    - "[horror]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

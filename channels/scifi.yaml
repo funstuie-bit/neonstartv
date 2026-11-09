@@ -1,0 +1,33 @@
+id: scifi
+name: SCIFI
+color: "#00C2FF"
+family: scifi
+description: "Retro science-fiction serials and films: plywood rockets, theremins and a future that never arrived."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cccccc."
+    - "cc.c..cc"
+    - "c..cc..c"
+    - "c..cc..c"
+    - "cc.c..cc"
+    - ".cccccc."
+    - "..cccc.."
+source:
+  # Ported from latefeetv SCIFI playlist(s); order preserved.
+  identifiers:
+    - RadarMenFromTheMoon
+    - le-voyage-dans-la-lune-1902-georges-melies
+    - tales-of-tomorrow
+  expand_files: true
+  limit: 9
+bumpers:
+  copy:
+    - "the future is 1970s plywood and it looks better than ours."
+    - "the rocket is a model. the fear is real."
+    - "somewhere a theremin plays, for no reason."
+    - "[scifi]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

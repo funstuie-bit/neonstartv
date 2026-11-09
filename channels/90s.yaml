@@ -1,0 +1,36 @@
+id: 90s
+name: 90S
+color: "#C6FF00"
+family: mtv
+description: "Films and television from the 1990s, with the tape artefacts left in."
+logomark:
+  type: pixel
+  rows:
+    - "cccccc.."
+    - "c....cc."
+    - "c.....cc"
+    - "c.....cc"
+    - "c.....cc"
+    - "c....cc."
+    - "cccccc.."
+    - "........"
+source:
+  # Ported from latefeetv 90S playlist(s); order preserved.
+  identifiers:
+    - celebrity_deathmatch_season1
+    - Vintage_Commercials_Advertisements_80s
+    - gov.ntis.ava18245vnb1
+    - gov.dod.dimoc.504496
+    - Windows4
+    - Storages98
+  expand_files: true
+  limit: 10
+bumpers:
+  copy:
+    - "the decade is a font choice and a colour grade."
+    - "the video has aged. the song has not."
+    - "somebody left this on a tape and labelled it."
+    - "[decade]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

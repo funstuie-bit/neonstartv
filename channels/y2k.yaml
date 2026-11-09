@@ -1,0 +1,40 @@
+id: y2k
+name: Y2K
+color: "#00FFD0"
+family: mtv
+description: "Turn-of-the-millennium films and television: the future, as imagined with a font."
+logomark:
+  type: pixel
+  rows:
+    - "cccccc.."
+    - "c....cc."
+    - "c.....cc"
+    - "c.....cc"
+    - "c.....cc"
+    - "c....cc."
+    - "cccccc.."
+    - "........"
+source:
+  # Ported from latefeetv Y2K playlist(s); order preserved.
+  identifiers:
+    - double-dare-2000-february-7-2000-hot-spots-vs.-polyester-monkeys
+    - Internet99
+    - gov.dhs.usfa.fwc-602-03-dvd.3
+    - NASA_360_program1_HD
+    - NASA_360_program2_HD
+    - NASA_360_program3_HD
+    - NASA_360_program4_HD
+    - gov.dhs.fema.usfa.e202
+    - gov.dod.dimoc.806721
+    - Computer2001_2
+  expand_files: false
+  limit: 10
+bumpers:
+  copy:
+    - "the decade is a font choice and a colour grade."
+    - "the video has aged. the song has not."
+    - "somebody left this on a tape and labelled it."
+    - "[decade]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

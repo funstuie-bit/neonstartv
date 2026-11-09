@@ -1,0 +1,43 @@
+id: pba
+name: PBA
+color: "#A0E7A0"
+family: access
+description: "Public access and independent educational film - shot by somebody who wanted you to know one specific thing."
+logomark:
+  type: pixel
+  rows:
+    - "...cc..."
+    - "...cc..."
+    - ".c.cc.c."
+    - "c..cc..c"
+    - "...cc..."
+    - "...cc..."
+    - "..cccc.."
+    - "........"
+source:
+  # Ported from latefeetv PBA playlist(s); order preserved.
+  identifiers:
+    - THS_112_TheHappinessCoachingInfomercial_500kb_wmv
+    - syr-pub-access
+    - DuckandC1951
+    - Designfo1956
+    - kerry06
+    - atom_and_biological_science
+    - Practici1953
+    - Maintain1947
+    - safety_in_offices
+    - WhyStudy1955_2
+    - Communic1927
+    - HowtoUse1963
+    - Choosing1963
+  expand_files: false
+  limit: 13
+bumpers:
+  copy:
+    - "public access. the access was the point."
+    - "shot on a camcorder in a room above a shop."
+    - "no budget, no notes, no committee."
+    - "[access]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

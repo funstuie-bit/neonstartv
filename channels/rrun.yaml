@@ -1,0 +1,37 @@
+id: rrun
+name: RRUN
+color: "#7FFFD4"
+family: tv
+description: "Classic television reruns: the shows that filled a schedule and never got a finale."
+logomark:
+  type: pixel
+  rows:
+    - "cccccccc"
+    - "c......c"
+    - "c.cccc.c"
+    - "c.c..c.c"
+    - "c.cccc.c"
+    - "c......c"
+    - "cccccccc"
+    - "...cc..."
+source:
+  # Ported from latefeetv RRUN playlist(s); order preserved.
+  identifiers:
+    - s02e03_Grannys_Garden
+    - Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil
+    - Beverly_Hillbillies_Ep13_Home_For_Christmas
+    - Beverly_Hillbillies_Ep07_The_Servants
+    - Beverly_Hillbillies_Ep06_Trick_Or_Treat
+    - celebrity_deathmatch_season1
+    - Beverly_Hillbillies_Ep02_Getting_Settled
+  expand_files: true
+  limit: 11
+bumpers:
+  copy:
+    - "we now return you to the programme already in progress."
+    - "this one was recorded off air, adverts included, tape wobble intact."
+    - "the schedule was a promise. this is the promise."
+    - "[tv]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

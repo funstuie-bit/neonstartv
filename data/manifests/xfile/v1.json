@@ -1,0 +1,119 @@
+{
+  "engine": 2,
+  "channel": "xfile",
+  "version": 1,
+  "items": [
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E01 - Warnings from the Future.mp4",
+      "duration": 1586,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E01 - Warnings from the Future"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E02 - Things that go Bump in the Night.mp4",
+      "duration": 1569,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E02 - Things that go Bump in the Night"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E03 - From Mind to Mind.mp4",
+      "duration": 1583,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E03 - From Mind to Mind"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E04 - Stigmata - The Wounds of Christ.mp4",
+      "duration": 1586,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E04 - Stigmata - The Wounds of Christ"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E05  - Ghosts Apparitions and Haunted Houses.mp4",
+      "duration": 1576,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E05 - Ghosts Apparitions and Haunted Houses"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E06 - Fairies Phantoms and Fantastic Photographs.mp4",
+      "duration": 1583,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E06 - Fairies Phantoms and Fantastic Photographs"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E07 - Have we Lived Before.mp4",
+      "duration": 1579,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E07 - Have we Lived Before"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E08 - An Element of the Divine.mp4",
+      "duration": 1575,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E08 - An Element of the Divine"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E09 - Walking on Fire.mp4",
+      "duration": 1584,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E09 - Walking on Fire"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E10 - Messages from the Dead.mp4",
+      "duration": 1587,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E10 - Messages from the Dead"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E11 - The Roots of Evil.mp4",
+      "duration": 1568,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E11 - The Roots of Evil"
+    },
+    {
+      "id": "arthur-c-clarkes-world-of-strange-powers-complete-series-1985",
+      "mp4": "Arthur C Clarkes - World of Strange Powers S01E12 - Metal Bending - Magic and Mind Over Matter.mp4",
+      "duration": 1582,
+      "title": "Arthur C Clarkes - World of Strange Powers S01E12 - Metal Bending - Magic and Mind Over Matter"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "xfile-bumper-0",
+      "slides": [
+        {
+          "text": "the future is 1970s plywood and it looks better than ours."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "xfile-bumper-1",
+      "slides": [
+        {
+          "text": "the rocket is a model. the fear is real."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "xfile-bumper-2",
+      "slides": [
+        {
+          "text": "somewhere a theremin plays, for no reason."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "xfile-bumper-3",
+      "slides": [
+        {
+          "text": "[scifi]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

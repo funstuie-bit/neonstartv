@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "news",
-  "version": 1,
+  "version": 3,
   "items": [
     {
       "id": "1937-12-12_Bombing_of_USS_Panay",
@@ -2494,6 +2494,1434 @@
       "duration": 93,
       "title": "Politics and Food. U.S. Feeds Dominicans, Power Struggle On, 1965/05/10",
       "year": "1965"
+    },
+    {
+      "id": "1932-02-22_Sudden_Gale_Akron_at_Lakehurst_NJ",
+      "mp4": "1932-02-22_Sudden_Gale_Akron_at_Lakehurst_NJ_512kb.mp4",
+      "duration": 65,
+      "title": "Sudden Gale Akron at Lakehurst NJ 1932/02/22",
+      "year": "1932"
+    },
+    {
+      "id": "1933-03-09_President_Roosevelts_Emergency_Bank_Bill",
+      "mp4": "1933-03-09_President_Roosevelts_Emergency_Bank_Bill.mp4",
+      "duration": 76,
+      "title": "President Roosevelt's Emergency Bank Bill Passed By Congress 1933/03/09",
+      "year": "1933"
+    },
+    {
+      "id": "1933-03-16_Hitlerites_Parade_In_Rain",
+      "mp4": "1933-03-16_Hitlerites_Parade_In_Rain.mp4",
+      "duration": 55,
+      "title": "Hitlerites Parade In Rain To Demonstrate Great Nazi Strength 1933/03/16",
+      "year": "1933"
+    },
+    {
+      "id": "1933-03-20_Money_Stream_Flow_From_Treasury",
+      "mp4": "1933-03-20_Money_Stream_Flow_From_Treasury.mp4",
+      "duration": 73,
+      "title": "Money Stream Flow From Treasury 1933/03/20",
+      "year": "1933"
+    },
+    {
+      "id": "1933-04-24_Akron_Hulk_Salvage",
+      "mp4": "1933-04-24_Akron_Hulk_Salvage.mp4",
+      "duration": 42,
+      "title": "Akron Hulk Salvage 1933/04/24",
+      "year": "1933"
+    },
+    {
+      "id": "1933-04-24_New_Dirigible_on_Trial_Flights",
+      "mp4": "1933-04-24_New_Dirigible_on_Trial_Flights.mp4",
+      "duration": 86,
+      "title": "New Dirigible on Trial Flights 1933/04/24",
+      "year": "1933"
+    },
+    {
+      "id": "1933-07-10_Lindberghs_Fly_North",
+      "mp4": "1933-07-10_Lindberghs_Fly_North_512kb.mp4",
+      "duration": 64,
+      "title": "Lindberghs Fly North On Epic Ocean Trip To Blaze New Air Route, 1933/07/10",
+      "year": "1933"
+    },
+    {
+      "id": "1933-07-17_Track_heroes_given_medals",
+      "mp4": "1933-07-17_Track_heroes_given_medals.mp4",
+      "duration": 83,
+      "title": "Track heroes given medals, 1933/07/17",
+      "year": "1933"
+    },
+    {
+      "id": "1933-08-14_President_Visits_Foresters",
+      "mp4": "1933-08-14_President_Visits_Foresters.mp4",
+      "duration": 70,
+      "title": "President Visits Foresters, 1933/08/14",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-02_Legionnaires_Cheer_Roosevelt",
+      "mp4": "1933-10-02_Legionnaires_Cheer_Roosevelt.mp4",
+      "duration": 46,
+      "title": "Legionnaires Cheer Roosevelt As He Issues New 'Call To Colors', 1933/10/02",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-04_President_Asks_Church_Leaders",
+      "mp4": "1933-10-04_President_Asks_Church_Leaders.mp4",
+      "duration": 86,
+      "title": "President Asks Church Leaders, 1933/10/04",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-16_Gigantic_Cattle_Drive_Starts",
+      "mp4": "1933-10-16_Gigantic_Cattle_Drive_Starts_512kb.mp4",
+      "duration": 47,
+      "title": "Gigantic Cattle Drive Starts, 1933/10/16",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-16_Navy_Planes_End_Distance_Hop",
+      "mp4": "1933-10-16_Navy_Planes_End_Distance_Hop_512kb.mp4",
+      "duration": 52,
+      "title": "Navy Planes End Distance Hop, 1933/10/16",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-18_Cameraman_Risks_Life_in_Sub",
+      "mp4": "1933-10-18_Cameraman_Risks_Life_in_Sub.mp4",
+      "duration": 61,
+      "title": "Cameraman Risks Life To Film 'Sub' In Striking Speed Tests, 1933/10/18",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-23_Russian_Recognition_Nears",
+      "mp4": "1933-10-23_Russian_Recognition_Nears_512kb.mp4",
+      "duration": 59,
+      "title": "Russian Recognition Nears, 1933/10/23",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-25_Carl_Laemmle_Arrives_Home",
+      "mp4": "1933-10-25_Carl_Laemmle_Arrives_Home.mp4",
+      "duration": 51,
+      "title": "Carl Laemmle Arrives Home, 1933/10/25",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-25_Lindberghs_in_Russia",
+      "mp4": "1933-10-25_Lindberghs_in_Russia.mp4",
+      "duration": 43,
+      "title": "Lindberghs in Russia, 1933/10/25",
+      "year": "1933"
+    },
+    {
+      "id": "1933-10-25_State_Theatre_in_Richmond",
+      "mp4": "1933-10-25_State_Theatre_in_Richmond.mp4",
+      "duration": 67,
+      "title": "State Theatre in Richmond, 1933/10/25",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-01_Help_Needy_Says_First_Lady",
+      "mp4": "1933-11-01_Help_Needy_Says_First_Lady.mp4",
+      "duration": 61,
+      "title": "Help Needy Says First Lady, 1933/11/01",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-06_Ancient_Mexican_Dances_for_President",
+      "mp4": "1933-11-06_Ancient_Mexican_Dances_for_President.mp4",
+      "duration": 41,
+      "title": "Ancient Mexican Dances for President, 1933/11/06",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-06_Czechs_Celebrate_Republics_Birth",
+      "mp4": "1933-11-06_Czechs_Celebrate_Republics_Birth.mp4",
+      "duration": 50,
+      "title": "Czechs Celebrate Republic's Birth, 1933/11/06",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-06_Highlights_In_the_News",
+      "mp4": "1933-11-06_Highlights_In_the_News.mp4",
+      "duration": 86,
+      "title": "Highlights In the News, 1933/11/06",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-06_Hunters_Open_Season",
+      "mp4": "1933-11-06_Hunters_Open_Season.mp4",
+      "duration": 51,
+      "title": "Hunters Open Season, 1933/11/06",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-06_Veterans_Parade_in_Hoboken",
+      "mp4": "1933-11-06_Veterans_Parade_in_Hoboken.mp4",
+      "duration": 77,
+      "title": "Veterans Parade in Hoboken, NJ, 1933/11/06",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-13_Al_Smith_Hails_End_of_Dry_Law",
+      "mp4": "1933-11-13_Al_Smith_Hails_End_of_Dry_Law_512kb.mp4",
+      "duration": 44,
+      "title": "Al Smith Hails End of Dry Law, 1933/11/13",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-15_Hairdresser_Wins_Lottery",
+      "mp4": "1933-11-15_Hairdresser_Wins_Lottery.mp4",
+      "duration": 41,
+      "title": "Hairdresser Wins Lottery, 1933/11/15",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-15_King_Dedicates_Memorial",
+      "mp4": "1933-11-15_King_Dedicates_Memorial.mp4",
+      "duration": 42,
+      "title": "King Dedicates Memorial, 1933/11/15",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11-20_US_Recognizes_Soviet_Russia",
+      "mp4": "1933-11-20_US_Recognizes_Soviet_Russia.mp4",
+      "duration": 82,
+      "title": "U.S. Recognizes Soviet Russia, 1933/11/20",
+      "year": "1933"
+    },
+    {
+      "id": "1933-11_Ancient_Chinese_Field_Games",
+      "mp4": "1933-11_Ancient_Chinese_Field_Games.mp4",
+      "duration": 52,
+      "title": "Ancient Chinese Field Games, ca. 1933",
+      "year": "1933"
+    },
+    {
+      "id": "1934-06-27_Armored_car",
+      "mp4": "1934-06-27_Armored_car_512kb.mp4",
+      "duration": 43,
+      "title": "Highlights In the News, 1934/06/27",
+      "year": "1934"
+    },
+    {
+      "id": "1934-10-01_NJ_seeks_Hauptmann_for_Murder",
+      "mp4": "1934-10-01_NJ_seeks_Hauptmann_for_Murder.mp4",
+      "duration": 61,
+      "title": "Hauptmann Weapon Found As High Bail Is Set By Court, 1934/10/01",
+      "year": "1934"
+    },
+    {
+      "id": "1934-11-28_Five_and_Ten_Princess_Home_Again",
+      "mp4": "1934-11-28_Five_and_Ten_Princess_Home_Again.mp4",
+      "duration": 47,
+      "title": "\"Five and Ten\" Princess Home Again, 1934/11/28",
+      "year": "1934"
+    },
+    {
+      "id": "1935-01-28_Wilenz_Sure_Of_Convicting_Hauptmann",
+      "mp4": "1935-01-28_Wilenz_Sure_Of_Convicting_Hauptmann.mp4",
+      "duration": 44,
+      "title": "Wilenz Sure Of Convicting Hauptmann, 1935/01/28",
+      "year": "1935"
+    },
+    {
+      "id": "1935-03-04_FDR_Buys_First_Baby_Bond",
+      "mp4": "1935-03-04_FDR_Buys_First_Baby_Bond.mp4",
+      "duration": 65,
+      "title": "FDR Buys First Baby Bond, 1935/03/04",
+      "year": "1935"
+    },
+    {
+      "id": "1935-04-24_2200_Men_Out_On_Strike",
+      "mp4": "1935-04-24_2200_Men_Out_On_Strike.mp4",
+      "duration": 65,
+      "title": "2200 Men Out On Strike At Motor Plant, 1935/04/24",
+      "year": "1935"
+    },
+    {
+      "id": "1935-04-24_Town_Crier_On_Job_Again",
+      "mp4": "1935-04-24_Town_Crier_On_Job_Again.mp4",
+      "duration": 59,
+      "title": "Old-Fashioned Town Crier On Job Again, 1935/04/24",
+      "year": "1935"
+    },
+    {
+      "id": "1936-09-09_Terrified_Civilians_Flee_Air_Raid",
+      "mp4": "1936-09-09_Terrified_Civilians_Flee_Air_Raid.mp4",
+      "duration": 85,
+      "title": "Terrified Civilians Flee Air Raid, 1936/09/09",
+      "year": "1936"
+    },
+    {
+      "id": "1936-11-09_Automobile_for_Cross-Country_Travel_Devised",
+      "mp4": "1936-11-09_Automobile_for_Cross-Country_Travel_Devised.mp4",
+      "duration": 41,
+      "title": "Automobile for Cross-Country Travel Devised, 1936/11/09",
+      "year": "1936"
+    },
+    {
+      "id": "1936-11-09_Roosevelt_Welcomed_Back",
+      "mp4": "1936-11-09_Roosevelt_Welcomed_Back.mp4",
+      "duration": 87,
+      "title": "Roosevelt Welcomed Back At Capital, 1936/11/09",
+      "year": "1936"
+    },
+    {
+      "id": "1938-04-04_World-Wide_News_Events",
+      "mp4": "1938-04-04_World-Wide_News_Events.mp4",
+      "duration": 51,
+      "title": "World-Wide News Events, 1938/04/04",
+      "year": "1938"
+    },
+    {
+      "id": "1938-04-20_World-Wide_News_Events",
+      "mp4": "1938-04-20_World-Wide_News_Events.mp4",
+      "duration": 82,
+      "title": "World-Wide News Events, 1938/04/20",
+      "year": "1938"
+    },
+    {
+      "id": "1938-06-22_World_of_Sports",
+      "mp4": "1938-06-22_World_of_Sports_512kb.mp4",
+      "duration": 50,
+      "title": "World of Sports, 1938/06/22",
+      "year": "1938"
+    },
+    {
+      "id": "1938-06-27_World-Wide_News_Events",
+      "mp4": "1938-06-27_World-Wide_News_Events_512kb.mp4",
+      "duration": 65,
+      "title": "World-Wide News Events, 1938/06/27",
+      "year": "1938"
+    },
+    {
+      "id": "1938-07-06_World-Wide_News_Events",
+      "mp4": "1938-07-06_World-Wide_News_Events.mp4",
+      "duration": 40,
+      "title": "World-Wide News Events, 1938/07/06",
+      "year": "1938"
+    },
+    {
+      "id": "1938-10-31_Attack_By_Mars_Panics_Thousands",
+      "mp4": "1938-10-31_Attack_By_Mars_Panics_Thousands_512kb.mp4",
+      "duration": 89,
+      "title": "Radio Station's 'Attack By Mars' Panics Thousands, 1938/10/31",
+      "year": "1938"
+    },
+    {
+      "id": "1938-11-07_Roosevelt_Urges_National_Unity",
+      "mp4": "1938-11-07_Roosevelt_Urges_National_Unity.mp4",
+      "duration": 53,
+      "title": "Pres. Roosevelt Urges National Unity, 1938/11/07",
+      "year": "1938"
+    },
+    {
+      "id": "1938-11-09_Mayor_La_Guardia_opens_Red_Cross_drive",
+      "mp4": "1938-11-09_Mayor_La_Guardia_opens_Red_Cross_drive.mp4",
+      "duration": 79,
+      "title": "Mayor La Guardia opens Red Cross drive, 1938/11/09",
+      "year": "1938"
+    },
+    {
+      "id": "1938-11-16_FDR_Leads_Nation_Against_Nazi_Persecutions",
+      "mp4": "1938-11-16_FDR_Leads_Nation_Against_Nazi_Persecutions.mp4",
+      "duration": 139,
+      "title": "FDR Leads Nation In Protest Against Nazi Persecutions, 1938/11/16",
+      "year": "1938"
+    },
+    {
+      "id": "1939-09-18_Welles_Off_To_Panama",
+      "mp4": "1939-09-18_Welles_Off_To_Panama.mp4",
+      "duration": 57,
+      "title": "Welles Off To Panama, 1939/09/18",
+      "year": "1939"
+    },
+    {
+      "id": "1940-05-15_America_Not_Secure",
+      "mp4": "1940-05-15_America_Not_Secure.mp4",
+      "duration": 44,
+      "title": "America Not Secure Against Brute Force Says Cordell Hull, 1940/05/15",
+      "year": "1940"
+    },
+    {
+      "id": "1940-05-20_FDR_Asks_Billion_For_Defense",
+      "mp4": "1940-05-20_FDR_Asks_Billion_For_Defense.mp4",
+      "duration": 88,
+      "title": "FDR Asks Billion For Nat'l Defense And 50,000 Planes, 1940/05/20",
+      "year": "1940"
+    },
+    {
+      "id": "1940-05-22_Mrs_Roosevelt_In_Red_Cross_Appeal",
+      "mp4": "1940-05-22_Mrs_Roosevelt_In_Red_Cross_Appeal.mp4",
+      "duration": 41,
+      "title": "Mrs. F.D.R. In Red Cross Appeal, 1940/05/22",
+      "year": "1940"
+    },
+    {
+      "id": "1940-05-27_FDR_Warns_of_Fifth_Column",
+      "mp4": "1940-05-27_FDR_Warns_of_Fifth_Column.mp4",
+      "duration": 66,
+      "title": "F.D.R. Warns of Fifth Column, 1940/05/27",
+      "year": "1940"
+    },
+    {
+      "id": "1940-06-10_Pershing_Urges_For_Arms_For_The_Allies",
+      "mp4": "1940-06-10_Pershing_Urges_For_Arms_For_The_Allies.mp4",
+      "duration": 84,
+      "title": "Gen. Pershing Urges U.S. Rush Planes, Arms To The Allies, 1940/06/10",
+      "year": "1940"
+    },
+    {
+      "id": "1940-06-19_Queen_Lauds_Soldierettes",
+      "mp4": "1940-06-19_Queen_Lauds_Soldierettes.mp4",
+      "duration": 45,
+      "title": "Queen Lauds 'Soldierettes', 1940/06/19",
+      "year": "1940"
+    },
+    {
+      "id": "1940-12-31_Roosevelt_Warns_Of_Danger_If_Nazis_Win_War",
+      "mp4": "1940-12-31_Roosevelt_Warns_Of_Danger_If_Nazis_Win_War.mp4",
+      "duration": 270,
+      "title": "Roosevelt Warns Of Danger To U.S. If Nazis Win War, 1940/12/31",
+      "year": "1940"
+    },
+    {
+      "id": "1941-03-06_Big_Da-Dit-Da_Class_Graduated",
+      "mp4": "1941-03-06_Big_Da-Dit-Da_Class_Graduated_512kb.mp4",
+      "duration": 75,
+      "title": "Big Da-Dit-Da Class Graduated At New Naval Radio School (exclusive), 1941/03/06",
+      "year": "1941"
+    },
+    {
+      "id": "1941-03-11_Lend-Lease_Bill_Passed",
+      "mp4": "1941-03-11_Lend-Lease_Bill_Passed.mp4",
+      "duration": 61,
+      "title": "Lend-Lease Bill Passed, 1941/03/11",
+      "year": "1941"
+    },
+    {
+      "id": "1941-04-17_Baby_Bonds_For_Defense",
+      "mp4": "1941-04-17_Baby_Bonds_For_Defense_512kb.mp4",
+      "duration": 89,
+      "title": "Baby Bonds For Defense, 1941/04/17",
+      "year": "1941"
+    },
+    {
+      "id": "1941-05-01_President_Buys_First_Bond",
+      "mp4": "1941-05-01_President_Buys_First_Bond.mp4",
+      "duration": 54,
+      "title": "President Buys First Bond, 1941/05/01",
+      "year": "1941"
+    },
+    {
+      "id": "1941-08-29_Churchill_Homecoming",
+      "mp4": "1941-08-29_Churchill_Homecoming.mp4",
+      "duration": 47,
+      "title": "Churchill Home-Coming, 1941/08/29",
+      "year": "1941"
+    },
+    {
+      "id": "1941-11-03_President_Proclaims_Natl_Defense_Week",
+      "mp4": "1941-11-03_President_Proclaims_Natl_Defense_Week.mp4",
+      "duration": 79,
+      "title": "President Proclaims Nat'l Defense Week For All Americans, 1941/11/03",
+      "year": "1941"
+    },
+    {
+      "id": "1942-02-04_Soldiers_Stage_Girlie_Show",
+      "mp4": "1942-02-04_Soldiers_Stage_Girlie_Show.mp4",
+      "duration": 74,
+      "title": "Soldiers Stage 'Girlie' Show, 1942/02/04",
+      "year": "1942"
+    },
+    {
+      "id": "1942-10-19_Big_Convoy_To_Russia",
+      "mp4": "1942-10-19_Big_Convoy_To_Russia.mp4",
+      "duration": 354,
+      "title": "Big Convoy To Russia Beats Off Nazis, 1942/10/19",
+      "year": "1942"
+    },
+    {
+      "id": "1942-11-23_Loretta_Young_Trailer",
+      "mp4": "1942-11-23_Loretta_Young_Trailer_512kb.mp4",
+      "duration": 142,
+      "title": "Loretta Young Trailer, 1942/11/23",
+      "year": "1942"
+    },
+    {
+      "id": "1942-11-30_FDR_Starts_V_Loan_Drive",
+      "mp4": "1942-11-30_FDR_Starts_V_Loan_Drive.mp4",
+      "duration": 57,
+      "title": "F.D.R. Starts $9,000,000,000 'V' Loan Drive,1942/11/30",
+      "year": "1942"
+    },
+    {
+      "id": "1943-09-02_Reds_Rout_Nazis",
+      "mp4": "1943-09-02_Reds_Rout_Nazis.mp4",
+      "duration": 130,
+      "title": "Reds Rout Nazis, 1943/09/02",
+      "year": "1943"
+    },
+    {
+      "id": "1943-09-30_Mrs_FDR_Tells_One",
+      "mp4": "1943-09-30_Mrs_FDR_Tells_One.mp4",
+      "duration": 79,
+      "title": "Mrs. FDR Tells One, 1943/09/30",
+      "year": "1943"
+    },
+    {
+      "id": "1944-03-16_Preview_To_Invasion",
+      "mp4": "1944-03-16_Preview_To_Invasion.mp4",
+      "duration": 72,
+      "title": "Preview To Invasion, 1944/03/16",
+      "year": "1944"
+    },
+    {
+      "id": "1944-06-01_Allies_Close_On_Rome",
+      "mp4": "1944-06-01_Allies_Close_On_Rome.mp4",
+      "duration": 86,
+      "title": "Allies Close On Rome, 1944/06/01",
+      "year": "1944"
+    },
+    {
+      "id": "1944-06-22_Aviation_In_The_News",
+      "mp4": "1944-06-22_Aviation_In_The_News.mp4",
+      "duration": 65,
+      "title": "Aviation In The News, 1944/06/22",
+      "year": "1944"
+    },
+    {
+      "id": "1944-06-29_German_Rocket_Bomb",
+      "mp4": "1944-06-29_German_Rocket_Bomb.mp4",
+      "duration": 136,
+      "title": "German Rocket Bomb, 1944/06/29",
+      "year": "1944"
+    },
+    {
+      "id": "1944-09-28_Battle_Rages_Along_Nazi_Wall",
+      "mp4": "1944-09-28_Battle_Rages_Along_Nazi_Wall.mp4",
+      "duration": 350,
+      "title": "Battle Rages Along Nazi Wall, 1944/09/28",
+      "year": "1944"
+    },
+    {
+      "id": "1944-12-04_Nazi_Border_Pierced_By_Allied_Might",
+      "mp4": "1944-12-04_Nazi_Border_Pierced_By_Allied_Might_512kb.mp4",
+      "duration": 441,
+      "title": "Nazi Border Pierced By Allied Might , 1944/12/04",
+      "year": "1944"
+    },
+    {
+      "id": "1944-12-14_Winter_Push_To_Knock_Out_German_Reich",
+      "mp4": "1944-12-14_Winter_Push_To_Knock_Out_German_Reich.mp4",
+      "duration": 244,
+      "title": "Winter Push To Knock Out German Reich,1944/12/14",
+      "year": "1944"
+    },
+    {
+      "id": "1944-12-20_Allies_Fight_Fierce_Nazi_Counter-Blow",
+      "mp4": "1944-12-20_Allies_Fight_Fierce_Nazi_Counter-Blow.mp4",
+      "duration": 447,
+      "title": "Allies Fight Fierce Nazi Counter-Blow,1944/12/20",
+      "year": "1944"
+    },
+    {
+      "id": "1944-12-27_Yanks_Clear_Greenland_of_Nazis",
+      "mp4": "1944-12-27_Yanks_Clear_Greenland_of_Nazis.mp4",
+      "duration": 617,
+      "title": "Yanks Clear Greenland of Nazis,1944/12/27",
+      "year": "1944"
+    },
+    {
+      "id": "1945-01-11_German_Drive_Rolled_Back_By_Allies",
+      "mp4": "1945-01-11_German_Drive_Rolled_Back_By_Allies.mp4",
+      "duration": 258,
+      "title": "German Drive Rolled Back By Allies, 1945/01/11",
+      "year": "1945"
+    },
+    {
+      "id": "1945-03-12_Air_Smashes_Devastate_Germany",
+      "mp4": "1945-03-12_Air_Smashes_Devastate_Germany.mp4",
+      "duration": 113,
+      "title": "Air Smashes Devastate Germany, 1945/03/12",
+      "year": "1945"
+    },
+    {
+      "id": "1945-03-15_Allies_Open_Final_Drive_In_Germany",
+      "mp4": "1945-03-15_Allies_Open_Final_Drive_In_Germany.mp4",
+      "duration": 449,
+      "title": "Allies Open Final Drive In Germany, 1945/03/15",
+      "year": "1945"
+    },
+    {
+      "id": "1945-03-22_Manila_Free_of_Japanese_Domination",
+      "mp4": "1945-03-22_Manila_Free_of_Japanese_Domination.mp4",
+      "duration": 331,
+      "title": "Manila Free of Japanese Domination, 1945/03/22",
+      "year": "1945"
+    },
+    {
+      "id": "1945-03-29_Reds_Roll_On_In_Germany",
+      "mp4": "1945-03-29_Reds_Roll_On_In_Germany.mp4",
+      "duration": 443,
+      "title": "Reds Roll On In Germany, 1945/03/29",
+      "year": "1945"
+    },
+    {
+      "id": "1945-04-05_Air_Army_Invades_Germany",
+      "mp4": "1945-04-05_Air_Army_Invades_Germany.mp4",
+      "duration": 412,
+      "title": "Air Army Invades Germany, 1945/04/05",
+      "year": "1945"
+    },
+    {
+      "id": "1945-05-08_Germany_Gives_Up",
+      "mp4": "1945-05-08_Germany_Gives_Up.mp4",
+      "duration": 410,
+      "title": "Germany Gives Up, 1945/05/08",
+      "year": "1945"
+    },
+    {
+      "id": "1945-05-10_Funeral_Pyres_of_Nazidom",
+      "mp4": "1945-05-10_Funeral_Pyres_of_Nazidom.mp4",
+      "duration": 522,
+      "title": "Funeral Pyres of Nazidom, 1945/05/10",
+      "year": "1945"
+    },
+    {
+      "id": "1945-05-14_Beaten_Nazis_Sign_Historic_Surrender",
+      "mp4": "1945-05-14_Beaten_Nazis_Sign_Historic_Surrender.mp4",
+      "duration": 444,
+      "title": "Beaten Nazis Sign Historic Surrender, 1945/05/14",
+      "year": "1945"
+    },
+    {
+      "id": "1945-06-04_Allies_Sieze_German_Loot_and_Criminals",
+      "mp4": "1945-06-04_Allies_Sieze_German_Loot_and_Criminals.mp4",
+      "duration": 378,
+      "title": "Allies Seize German Loot and Criminals,1945/06/04",
+      "year": "1945"
+    },
+    {
+      "id": "1945-06-14_Allies_Sign_Control_Law_For_Germany",
+      "mp4": "1945-06-14_Allies_Sign_Control_Law_For_Germany.mp4",
+      "duration": 445,
+      "title": "Allies Sign Control Law For Germany,1945/06/14",
+      "year": "1945"
+    },
+    {
+      "id": "1945-07-16_Jet_Planes_in_Action",
+      "mp4": "1945-07-16_Jet_Planes_in_Action.mp4",
+      "duration": 48,
+      "title": "Jet Planes in Action, 1945/07/16",
+      "year": "1945"
+    },
+    {
+      "id": "1945-08-23_Japanese_Surrender",
+      "mp4": "1945-08-23_Japanese_Surrender.mp4",
+      "duration": 445,
+      "title": "Japanese Surrender, 1945/08/23",
+      "year": "1945"
+    },
+    {
+      "id": "1945-10-22_Nazi_War_Criminal_Sentenced",
+      "mp4": "1945-10-22_Nazi_War_Criminal_Sentenced.mp4",
+      "duration": 209,
+      "title": "Nazi War Criminal Sentenced, 1945/10/22",
+      "year": "1945"
+    },
+    {
+      "id": "1945-12-03_Senate_Probes_Atomics",
+      "mp4": "1945-12-03_Senate_Probes_Atomics.mp4",
+      "duration": 68,
+      "title": "Senate Probes Atomics, 1945/12/031",
+      "year": "1945"
+    },
+    {
+      "id": "1946-05-02_Nazi_Film_Shows_V-2_Rocket_Test",
+      "mp4": "1946-05-02_Nazi_Film_Shows_V-2_Rocket_Test_512kb.mp4",
+      "duration": 75,
+      "title": "Nazi Film Shows V-2 Rocket Test, 1946/05/02",
+      "year": "1946"
+    },
+    {
+      "id": "1946-05-13_1st_Pictures_Nazi_Rocket_Bomb_in_US",
+      "mp4": "1946-05-13_1st_Pictures_Nazi_Rocket_Bomb_in_US.mp4",
+      "duration": 83,
+      "title": "First Pictures Nazi Rocket Bomb in U.S, 1946/05/13",
+      "year": "1946"
+    },
+    {
+      "id": "1946-06-03_Eisenhower_Says_We_Must_Back_Victory",
+      "mp4": "1946-06-03_Eisenhower_Says_We_Must_Back_Victory.mp4",
+      "duration": 67,
+      "title": "Eisenhower Says We Must Back Victory, 1946/06/03",
+      "year": "1946"
+    },
+    {
+      "id": "1946-08-23_Navys_Biggest_Airplane",
+      "mp4": "1946-08-23_Navys_Biggest_Airplane_512kb.mp4",
+      "duration": 41,
+      "title": "Navy's Biggest Airplane, 1946/08/23",
+      "year": "1946"
+    },
+    {
+      "id": "1946-08-30_UN_Starts_Session_At_New_Home",
+      "mp4": "1946-08-30_UN_Starts_Session_At_New_Home.mp4",
+      "duration": 60,
+      "title": "UN Starts Session At New Home, 1946/08/30",
+      "year": "1946"
+    },
+    {
+      "id": "1946-09-10_Byrnes_Sets_US_Policy_for_Germany",
+      "mp4": "1946-09-10_Byrnes_Sets_US_Policy_for_Germany.mp4",
+      "duration": 269,
+      "title": "Byrnes Sets U.S. Policy for Germany, 1946/09/10",
+      "year": "1946"
+    },
+    {
+      "id": "1946-09-23_Gen_Clark_Honored_at_Salerno",
+      "mp4": "1946-09-23_Gen_Clark_Honored_at_Salerno.mp4",
+      "duration": 54,
+      "title": "Gen. Clark Honored at Salerno, 1946/09/23",
+      "year": "1946"
+    },
+    {
+      "id": "1946-10-08_21_Nazi_Chiefs_Guilty",
+      "mp4": "1946-10-08_21_Nazi_Chiefs_Guilty.mp4",
+      "duration": 287,
+      "title": "Twenty-one Nazi Chiefs Guilty, 1946/10/08",
+      "year": "1946"
+    },
+    {
+      "id": "1946-11-04_Big_4_Resume_Peace_Talks",
+      "mp4": "1946-11-04_Big_4_Resume_Peace_Talks.mp4",
+      "duration": 57,
+      "title": "Big 4 Resume Peace Talks, 1946/11/04",
+      "year": "1946"
+    },
+    {
+      "id": "1946-11-21_White_Sands_NM_V-2_rocket",
+      "mp4": "1946-11-21_White_Sands_NM_V-2_rocket.mp4",
+      "duration": 80,
+      "title": "White Sands NM V-2 rocket, 1946/11/21",
+      "year": "1946"
+    },
+    {
+      "id": "1946-11-28_Britains_Roosevelt_Memorial_at_Grosvenor_Square",
+      "mp4": "1946-11-28_Britains_Roosevelt_Memorial_at_Grosvenor_Square.mp4",
+      "duration": 44,
+      "title": "Britain's Roosevelt Memorial at Grosvenor Square, 1946/11/28",
+      "year": "1946"
+    },
+    {
+      "id": "1948-11-22_Navy_Tests_Twin_Jet_Fighter",
+      "mp4": "1948-11-22_Navy_Tests_Twin_Jet_Fighter.mp4",
+      "duration": 42,
+      "title": "Navy Tests Twin Jet Fighter, 1948/11/22",
+      "year": "1948"
+    },
+    {
+      "id": "1948-12-06_Red_Spy_Films",
+      "mp4": "1948-12-06_Red_Spy_Films.mp4",
+      "duration": 52,
+      "title": "Red Spy Films. Chambers Farm Yields Top Secret Documents, 1948/12/06",
+      "year": "1948"
+    },
+    {
+      "id": "1952-08-07_Korea",
+      "mp4": "1952-08-07_Korea.mp4",
+      "duration": 53,
+      "title": "Korea See-Saw Battle For 'Baldy' Ridge Rages, 1952/08/07",
+      "year": "1952"
+    },
+    {
+      "id": "1953_anniversary_of_1953_East_Berlin_uprising",
+      "mp4": "1953_anniversary_of_1953_East_Berlin_uprising.mp4",
+      "duration": 68,
+      "title": "1953 anniversary of 1953 East Berlin uprising",
+      "year": "1959"
+    },
+    {
+      "id": "1955-09-12_Moscow_Parley",
+      "mp4": "1955-09-12_Moscow_Parley_512kb.mp4",
+      "duration": 227,
+      "title": "Moscow Parley. P.O.W. issue Stalls Russo-German Talks, 1955/09/12",
+      "year": "1955"
+    },
+    {
+      "id": "1956-05-03_Sea_Sentinel",
+      "mp4": "1956-05-03_Sea_Sentinel_512kb.mp4",
+      "duration": 77,
+      "title": "ea Sentinel. Navy Demonstrates Offshore Radar, 1956/05/03",
+      "year": "1956"
+    },
+    {
+      "id": "1956-06-07_Red_Carpet_for_Tito",
+      "mp4": "1956-06-07_Red_Carpet_for_Tito.mp4",
+      "duration": 53,
+      "title": "Red Carpet for Tito in Moscow, 1956/06/07",
+      "year": "1956"
+    },
+    {
+      "id": "1956-06-18_New_York",
+      "mp4": "1956-06-18_New_York.mp4",
+      "duration": 45,
+      "title": "New York, 1956/06/18",
+      "year": "1956"
+    },
+    {
+      "id": "1956-06-25_Reds_Withdraw",
+      "mp4": "1956-06-25_Reds_Withdraw.mp4",
+      "duration": 362,
+      "title": "Reds Withdraw. Cut Down Troops in East Germany, 1956/06/25",
+      "year": "1956"
+    },
+    {
+      "id": "1956-07-16_Freedom_Flight",
+      "mp4": "1956-07-16_Freedom_Flight.mp4",
+      "duration": 182,
+      "title": "Freedom Flight. Hungarians Seize Plane to Germany, 1956/07/16",
+      "year": "1956"
+    },
+    {
+      "id": "1956-07-30_Suez_Canal_Seized",
+      "mp4": "1956-07-30_Suez_Canal_Seized.mp4",
+      "duration": 41,
+      "title": "Suez Canal Seized By Egyptians, 1956/07/30",
+      "year": "1956"
+    },
+    {
+      "id": "1957-02-11_2nd_Atom_Sub",
+      "mp4": "1957-02-11_2nd_Atom_Sub.mp4",
+      "duration": 87,
+      "title": "2nd Atom Sub Sea Wolf Undergoes First Sea Trials, 1957/02/11",
+      "year": "1957"
+    },
+    {
+      "id": "1957-02-14_Redstone_Missile",
+      "mp4": "1957-02-14_Redstone_Missile.mp4",
+      "duration": 61,
+      "title": "Redstone Missile In production, 1957/02/14",
+      "year": "1957"
+    },
+    {
+      "id": "1957-02-14_Tel_Aviv_Israel",
+      "mp4": "1957-02-14_Tel_Aviv_Israel.mp4",
+      "duration": 75,
+      "title": "Tel Aviv Israel, 1957-02-14",
+      "year": "1957"
+    },
+    {
+      "id": "1957-04-08_New_Aerial_Work_Horse",
+      "mp4": "1957-04-08_New_Aerial_Work_Horse_512kb.mp4",
+      "duration": 47,
+      "title": "New Aerial Work Horse Wears Skiis, 1957/04/08",
+      "year": "1957"
+    },
+    {
+      "id": "1957-04-08_Spanish_Revolution_Anniversary",
+      "mp4": "1957-04-08_Spanish_Revolution_Anniversary.mp4",
+      "duration": 88,
+      "title": "Spanish Revolution Anniversary, 1957/04/08",
+      "year": "1957"
+    },
+    {
+      "id": "1957-05-30_Atom_Fallout",
+      "mp4": "1957-05-30_Atom_Fallout.mp4",
+      "duration": 72,
+      "title": "Atom Fallout. New Tests Begin As Safety Debate Rages, 1957/05/30",
+      "year": "1957"
+    },
+    {
+      "id": "1957-06-06_French_Air_Show",
+      "mp4": "1957-06-06_French_Air_Show_512kb.mp4",
+      "duration": 63,
+      "title": "French Air Show, 1957/06/06",
+      "year": "1957"
+    },
+    {
+      "id": "1957-07-08_Dedication",
+      "mp4": "1957-07-08_Dedication_512kb.mp4",
+      "duration": 81,
+      "title": "Dedication. Warren, Hoover, Hail New Truman Library, 1957/07/08",
+      "year": "1957"
+    },
+    {
+      "id": "1957-12-09_Air_Force_Gets_A_New_Theme_Song",
+      "mp4": "1957-12-09_Air_Force_Gets_A_New_Theme_Song.mp4",
+      "duration": 77,
+      "title": "Air Force Gets A New Theme Song, 1957/12/09",
+      "year": "1957"
+    },
+    {
+      "id": "1958-03-10_Reds_Back_Down",
+      "mp4": "1958-03-10_Reds_Back_Down.mp4",
+      "duration": 74,
+      "title": "Reds Back Down Release 26 From Hijacked Airlines, 1958/03/10",
+      "year": "1958"
+    },
+    {
+      "id": "1958-03-17_Brussels_Worlds_Fair",
+      "mp4": "1958-03-17_Brussels_Worlds_Fair.mp4",
+      "duration": 52,
+      "title": "Brussels World's Fair, 1958/03/17",
+      "year": "1958"
+    },
+    {
+      "id": "1958-06-09_Russian_exhibit_of_Sputnik",
+      "mp4": "1958-06-09_Russian_exhibit_of_Sputnik.mp4",
+      "duration": 45,
+      "title": "Russian exhibit of Sputnik, 1958/06/09",
+      "year": "1958"
+    },
+    {
+      "id": "1958-08-11_A-Sub_Epic",
+      "mp4": "1958-08-11_A-Sub_Epic.mp4",
+      "duration": 68,
+      "title": "A-Sub Epic. Nautilus Pioneers North Pole Seaway, 1958/08/11",
+      "year": "1958"
+    },
+    {
+      "id": "1959-01-05_49th_Star_Alaska_Statehood",
+      "mp4": "1959-01-05_49th_Star_Alaska_Statehood_512kb.mp4",
+      "duration": 62,
+      "title": "49th Star. Alaska Statehood, New Flag, Official, 1959/01/05",
+      "year": "1959"
+    },
+    {
+      "id": "1959-01-05_New_Delhi_India",
+      "mp4": "1959-01-05_New_Delhi_India.mp4",
+      "duration": 55,
+      "title": "New Delhi, India, 1959/01/08",
+      "year": "1959"
+    },
+    {
+      "id": "1959-01-12_5th_Republic",
+      "mp4": "1959-01-12_5th_Republic.mp4",
+      "duration": 73,
+      "title": "5th Republic, New Era Dawns As De Gaulle Invested, 1959/01/12",
+      "year": "1959"
+    },
+    {
+      "id": "1959-02-19_Weather_Eye",
+      "mp4": "1959-02-19_Weather_Eye_512kb.mp4",
+      "duration": 86,
+      "title": "Weather Eye. Vanguard II Satellite Scans Sky From Space, 1959/02/19",
+      "year": "1959"
+    },
+    {
+      "id": "1959-02-26_Crisis_Ends",
+      "mp4": "1959-02-26_Crisis_Ends.mp4",
+      "duration": 50,
+      "title": "Crisis Ends. 3 Nations Rejoice At Cyprus Settlement, 1959/02/26",
+      "year": "1959"
+    },
+    {
+      "id": "1959-02-26_Kremlin_Visit",
+      "mp4": "1959-02-26_Kremlin_Visit.mp4",
+      "duration": 56,
+      "title": "Kremlin Visit. Macmillan Talks With Khrushchev - A Fizzle, 1959/02/26",
+      "year": "1959"
+    },
+    {
+      "id": "1959-03-09_Junior_Missilemen",
+      "mp4": "1959-03-09_Junior_Missilemen_512kb.mp4",
+      "duration": 76,
+      "title": "Junior Missilemen. Army Aids Teen Agers In Mass Rocket Shoot, 1959/03/09",
+      "year": "1959"
+    },
+    {
+      "id": "1959-03-09_Philippines",
+      "mp4": "1959-03-09_Philippines.mp4",
+      "duration": 86,
+      "title": "Philippines, 1959/03/09",
+      "year": "1959"
+    },
+    {
+      "id": "1959-03-16_Aloha_Hawaii",
+      "mp4": "1959-03-16_Aloha_Hawaii.mp4",
+      "duration": 54,
+      "title": "Aloha Hawaii. islanders Celebrate Long-Sought Statehood, 1959/03/16",
+      "year": "1959"
+    },
+    {
+      "id": "1959-04-13_At_Sea",
+      "mp4": "1959-04-13_At_Sea_512kb.mp4",
+      "duration": 57,
+      "title": "At Sea, 1959/04/13",
+      "year": "1959"
+    },
+    {
+      "id": "1959-04-30_Virginia",
+      "mp4": "1959-04-30_Virginia.mp4",
+      "duration": 56,
+      "title": "Virginia, 1959/04/30",
+      "year": "1959"
+    },
+    {
+      "id": "1959-06-01_Khrushchevs_Mystery_Trip",
+      "mp4": "1959-06-01_Khrushchevs_Mystery_Trip.mp4",
+      "duration": 47,
+      "title": "Khrushchev's Mystery Trip To Albania, 1959/06/01",
+      "year": "1959"
+    },
+    {
+      "id": "1959-06-11_Connecticut",
+      "mp4": "1959-06-11_Connecticut.mp4",
+      "duration": 40,
+      "title": "Connecticut, 1959/06/11",
+      "year": "1959"
+    },
+    {
+      "id": "1959-07-02_Ikes_Calendar",
+      "mp4": "1959-07-02_Ikes_Calendar.mp4",
+      "duration": 51,
+      "title": "Ike's Calendar. honors Gen. Taylor, Welcomes Kozlov, 1959/07/02",
+      "year": "1959"
+    },
+    {
+      "id": "1959-07-20_Castro_Resigns_Mass_Demonstrations",
+      "mp4": "1959-07-20_Castro_Resigns_Mass_Demonstrations.mp4",
+      "duration": 69,
+      "title": "Castro 'Resigns' Mass Demonstrations Show His Power Secure, 1959/07/20",
+      "year": "1959"
+    },
+    {
+      "id": "1959-07-27_Havana_Rally",
+      "mp4": "1959-07-27_Havana_Rally.mp4",
+      "duration": 52,
+      "title": "Havana Rally. Peasants Mass To Support Castro, 1959/07/27",
+      "year": "1959"
+    },
+    {
+      "id": "1959-08-10_Explorer_VI",
+      "mp4": "1959-08-10_Explorer_VI.mp4",
+      "duration": 71,
+      "title": "Explorer VI Paddle-Wheel Moon Puts Eye In The Sky, 1959/08/10",
+      "year": "1959"
+    },
+    {
+      "id": "1959-08-27_Denver",
+      "mp4": "1959-08-27_Denver.mp4",
+      "duration": 45,
+      "title": "Denver, 1959/08/27",
+      "year": "1959"
+    },
+    {
+      "id": "1959-08-27_New_York_City",
+      "mp4": "1959-08-27_New_York_City_512kb.mp4",
+      "duration": 69,
+      "title": "New York City, 1959/08/27",
+      "year": "1959"
+    },
+    {
+      "id": "1959-09-10_Harbor_Blaze",
+      "mp4": "1959-09-10_Harbor_Blaze.mp4",
+      "duration": 68,
+      "title": "Harbor Blaze. Chemical Blasts Rock Port of N.Y, 1959/09/10",
+      "year": "1959"
+    },
+    {
+      "id": "1959-09-14_Reds_Lunik_Hits_The_Moon",
+      "mp4": "1959-09-14_Reds_Lunik_Hits_The_Moon.mp4",
+      "duration": 66,
+      "title": "Red's 'Lunik' Hits The Moon, 1959/09/14",
+      "year": "1959"
+    },
+    {
+      "id": "1959-10-05_Free_China",
+      "mp4": "1959-10-05_Free_China.mp4",
+      "duration": 80,
+      "title": "Free China. 10 years On Formosa, 1959/10/05",
+      "year": "1959"
+    },
+    {
+      "id": "1959-11-02_Iran",
+      "mp4": "1959-11-02_Iran.mp4",
+      "duration": 41,
+      "title": "Iran, 1959/11/02",
+      "year": "1959"
+    },
+    {
+      "id": "1960-05-05_russia",
+      "mp4": "1960-05-05_russia.mp4",
+      "duration": 50,
+      "title": "Russia, 1960/05/05",
+      "year": "1960"
+    },
+    {
+      "id": "1960-05-09_spy_story_of_the_year",
+      "mp4": "1960-05-09_spy_story_of_the_year.mp4",
+      "duration": 59,
+      "title": "Spy Story of The Year, 1960/05/09",
+      "year": "1960"
+    },
+    {
+      "id": "1960-05-12_triton_submarine_circles_world",
+      "mp4": "1960-05-12_triton_submarine_circles_world_512kb.mp4",
+      "duration": 72,
+      "title": "New Magellan. 'Triton' Circles World Submerged, 1960/05/12",
+      "year": "1960"
+    },
+    {
+      "id": "1960-05-23_florida",
+      "mp4": "1960-05-23_florida.mp4",
+      "duration": 48,
+      "title": "Florida, 1960/05/23",
+      "year": "1960"
+    },
+    {
+      "id": "1960-05-27_un_spy_debate",
+      "mp4": "1960-05-27_un_spy_debate.mp4",
+      "duration": 85,
+      "title": "U.N. Spy Debate. Reds 'Bugged' American Embassy Lodge Claims, 1960/05/27",
+      "year": "1960"
+    },
+    {
+      "id": "1960-07-21_congo",
+      "mp4": "1960-07-21_congo.mp4",
+      "duration": 64,
+      "title": "Congo, 1960-07-21",
+      "year": "1960"
+    },
+    {
+      "id": "1960-08-22_space_race",
+      "mp4": "1960-08-22_space_race.mp4",
+      "duration": 54,
+      "title": "Space Race. A. F. Snares Satellite Capsule In Mid-Air, 1960/08/22",
+      "year": "1960"
+    },
+    {
+      "id": "1960-10-06_Florida",
+      "mp4": "1960-10-06_Florida.mp4",
+      "duration": 59,
+      "title": "Florida, 1960/10/06",
+      "year": "1960"
+    },
+    {
+      "id": "1960-10-31_Invasion_Scare",
+      "mp4": "1960-10-31_Invasion_Scare_512kb.mp4",
+      "duration": 67,
+      "title": "Invasion Scare. Castro Masses Troops, Claims U.S. 'Aggression', 1960/10/31",
+      "year": "1960"
+    },
+    {
+      "id": "1960-10-31_Satchmo_Swings_In_Congo",
+      "mp4": "1960-10-31_Satchmo_Swings_In_Congo.mp4",
+      "duration": 47,
+      "title": "Satchmo Swings In Congo, 1960/10/31",
+      "year": "1960"
+    },
+    {
+      "id": "1960-11-17_Algeria",
+      "mp4": "1960-11-17_Algeria.mp4",
+      "duration": 52,
+      "title": "Algeria, 1960/11/17",
+      "year": "1960"
+    },
+    {
+      "id": "1960-12-22_Strategy_Talks",
+      "mp4": "1960-12-22_Strategy_Talks.mp4",
+      "duration": 42,
+      "title": "Strategy Talks. Kennedy Confers With His Congress leaders, 1960/12/22",
+      "year": "1960"
+    },
+    {
+      "id": "1961-02-09_NATO_War_Games",
+      "mp4": "1961-02-09_NATO_War_Games.mp4",
+      "duration": 77,
+      "title": "NATO War Games. Germany Is Stage For Big Winter Maneuvers, 1961/02/09",
+      "year": "1961"
+    },
+    {
+      "id": "1961-03-20_Kasavubu_Hailed",
+      "mp4": "1961-03-20_Kasavubu_Hailed_512kb.mp4",
+      "duration": 80,
+      "title": "Kasavubu Hailed. Congo Federation Plan Target Of Controversy, 1961/03/20",
+      "year": "1961"
+    },
+    {
+      "id": "1961-05-11_Russia",
+      "mp4": "1961-05-11_Russia.mp4",
+      "duration": 52,
+      "title": "Russia, 1961/05/11",
+      "year": "1961"
+    },
+    {
+      "id": "1961-08-07_Cosmonaut",
+      "mp4": "1961-08-07_Cosmonaut.mp4",
+      "duration": 74,
+      "title": "Cosmonaut. Russian Orbits Globe17 Times, 1961/08/07",
+      "year": "1961"
+    },
+    {
+      "id": "1961-08-31_World_Shocked",
+      "mp4": "1961-08-31_World_Shocked.mp4",
+      "duration": 76,
+      "title": "World Shocked. Reds Threaten H-Bomb Tests, 1961/08/31",
+      "year": "1961"
+    },
+    {
+      "id": "1961-10-16_Civil_Planes_Grounded",
+      "mp4": "1961-10-16_Civil_Planes_Grounded.mp4",
+      "duration": 57,
+      "title": "Civil Planes Grounded in Defense Alert, 1961/10/16",
+      "year": "1961"
+    },
+    {
+      "id": "1961-10-16_Formosa",
+      "mp4": "1961-10-16_Formosa.mp4",
+      "duration": 55,
+      "title": "Formosa, 1961/10/16",
+      "year": "1961"
+    },
+    {
+      "id": "1961-10-16_France",
+      "mp4": "1961-10-16_France.mp4",
+      "duration": 50,
+      "title": "France, 1961/10/16",
+      "year": "1961"
+    },
+    {
+      "id": "1962-07-23_Kennedy_on_Telstar",
+      "mp4": "1962-07-23_Kennedy_on_Telstar.mp4",
+      "duration": 77,
+      "title": "Kennedy on Telstar. Europe /sees News Conference, 1962/07/23",
+      "year": "1962"
+    },
+    {
+      "id": "1962-11-01_Missile_Bases",
+      "mp4": "1962-11-01_Missile_Bases.mp4",
+      "duration": 88,
+      "title": "Missile Bases. Castro Balks At U.N. Team, 1962/11/01",
+      "year": "1962"
+    },
+    {
+      "id": "1963-11-18_Washington",
+      "mp4": "1963-11-18_Washington.mp4",
+      "duration": 89,
+      "title": "Reds Free Professor. Home After 16 Days In Soviet Prison, 1963/11/18",
+      "year": "1963"
+    },
+    {
+      "id": "1965-06-21_Twins_in_Paris",
+      "mp4": "1965-06-21_Twins_in_Paris.mp4",
+      "duration": 64,
+      "title": "Twins in Paris, 1965/06/21",
+      "year": "1965"
+    },
+    {
+      "id": "1965-08-26_Report_on_Vietnam",
+      "mp4": "1965-08-26_Report_on_Vietnam_512kb.mp4",
+      "duration": 83,
+      "title": "Report on Vietnam, 1965/08/26",
+      "year": "1965"
+    },
+    {
+      "id": "1965-08-30_Enterprise_in_War",
+      "mp4": "1965-08-30_Enterprise_in_War_512kb.mp4",
+      "duration": 63,
+      "title": "Enterprise in War. Nuclear Carrier Joins 7th Fleet, 1965/08/30",
+      "year": "1965"
+    },
+    {
+      "id": "1965-08-30_LBJ_Hears_Graham",
+      "mp4": "1965-08-30_LBJ_Hears_Graham_512kb.mp4",
+      "duration": 65,
+      "title": "LBJ Hears Graham, 1965/08/30",
+      "year": "1965"
+    },
+    {
+      "id": "1967-03-03_Airbase_Shelled",
+      "mp4": "1967-03-03_Airbase_Shelled.mp4",
+      "duration": 69,
+      "title": "Airbase Shelled. Soviet Rockets Used In Attack, 1967/03/03",
+      "year": "1967"
+    },
+    {
+      "id": "1967-04-04_Vietnam",
+      "mp4": "1967-04-04_Vietnam.mp4",
+      "duration": 76,
+      "title": "Vietnam. Big Enemy force Repulsed by G.I.'s, 1967/04/04",
+      "year": "1967"
+    },
+    {
+      "id": "1967-11-03_Inauguration",
+      "mp4": "1967-11-03_Inauguration.mp4",
+      "duration": 42,
+      "title": "Inauguration. Thieu Sworn In, Stresses Peace, 1967/11/03",
+      "year": "1967"
+    },
+    {
+      "id": "State_Speeds_Case_Against_Hauptmann",
+      "mp4": "State_Speeds_Case_Against_Hauptmann.mp4",
+      "duration": 83,
+      "title": "tate Speeds Case Against Hauptmann, 1935/01/23",
+      "year": "1935"
+    },
+    {
+      "id": "Suspense_Story_sync",
+      "mp4": "suspense_story_synced.mp4",
+      "duration": 100,
+      "title": "Suspense Story. Nat'l Press Club Hears Hitchcock, 1963/03/18",
+      "year": "1963"
+    },
+    {
+      "id": "UniversalNewsreelVolume35Release3905-10-1962",
+      "mp4": "Universal Newsreel Volume 35 Release 39 05-10-1962.mp4",
+      "duration": 370,
+      "title": "Universal Newsreel Volume 35, Release 39, 05/10/1962",
+      "year": "1962"
+    },
+    {
+      "id": "Universal_Newsreel_Mexican_Labor",
+      "mp4": "Universal_Newsreel_Mexican_Labor.mp4",
+      "duration": 74,
+      "title": "Good Neighbor Labor Supply",
+      "year": "1950"
+    },
+    {
+      "id": "Newscast19870415",
+      "mp4": "Newscast 1987-04-15.mp4",
+      "duration": 1514,
+      "title": "Newscast 1987 04 15",
+      "year": "1987"
+    },
+    {
+      "id": "tmp_05001",
+      "mp4": "tmp_05001.mp4",
+      "duration": 372,
+      "title": "Universal-International Newsreel",
+      "year": "1964"
+    },
+    {
+      "id": "1958-02-03_First_US_Satellite_Launched",
+      "mp4": "1958-02-03_First_US_Satellite_Launched.mp4",
+      "duration": 170,
+      "title": "First U.S. Satellite Launched! 1958/02/03",
+      "year": "1958"
+    },
+    {
+      "id": "1963-11-14_Space_Movie",
+      "mp4": "1963-11-14_Space_Movie.mp4",
+      "duration": 59,
+      "title": "Space Movie. Camera Records Missile In Flight, 1963/11/14",
+      "year": "1963"
+    },
+    {
+      "id": "1964-10-26_Fashions",
+      "mp4": "1964-10-26_Fashions.mp4",
+      "duration": 128,
+      "title": "Fashions, 1964/10/26",
+      "year": "1964"
+    },
+    {
+      "id": "1957-10-07_New_Moon",
+      "mp4": "1957-10-07_New_Moon.mp4",
+      "duration": 45,
+      "title": "New Moon. Reds Launch First Space Satellite, 1957/10/07",
+      "year": "1957"
+    },
+    {
+      "id": "1962-02-22_Space_Triumph",
+      "mp4": "1962-02-22_Space_Triumph_512kb.mp4",
+      "duration": 372,
+      "title": "Space Triumph! Glenn Flight Thrills World, 1962/02/22",
+      "year": "1962"
+    },
+    {
+      "id": "1961-11-30_Chimp_into_space",
+      "mp4": "1961-11-30_Chimp_into_space_512kb.mp4",
+      "duration": 100,
+      "title": "Chimp into space (no title), 1961/11/30",
+      "year": "1961"
+    },
+    {
+      "id": "1964-10-26_Olympics_End",
+      "mp4": "1964-10-26_Olympics_End.mp4",
+      "duration": 204,
+      "title": "Olympics End. U.S. Teams Win Medal Honors, 1964/10/26",
+      "year": "1964"
+    },
+    {
+      "id": "1959-06-11_X-15_Aloft",
+      "mp4": "1959-06-11_X-15_Aloft.mp4",
+      "duration": 57,
+      "title": "X-15 Aloft. First Free Flight Of Manned Space Plane, 1959/06/11",
+      "year": "1959"
+    },
+    {
+      "id": "1961-04-19_First_Pictures",
+      "mp4": "1961-04-19_First_Pictures.mp4",
+      "duration": 103,
+      "title": "First Pictures. Soviets Hail Space hero , 1961/04/19",
+      "year": "1961"
+    },
+    {
+      "id": "1957-12-09_Satellite_A_Bust",
+      "mp4": "1957-12-09_Satellite_A_Bust.mp4",
+      "duration": 240,
+      "title": "Satellite A Bust. Rocket Blows Up In First U.S, 1957/12/09",
+      "year": "1957"
+    },
+    {
+      "id": "1964-10-15_US_Dominates_Tokyo_Games",
+      "mp4": "1964-10-15_US_Dominates_Tokyo_Games.mp4",
+      "duration": 130,
+      "title": "The Olympics. U.S. Dominates Tokyo Games, 1964/10/15",
+      "year": "1964"
+    },
+    {
+      "id": "1959-06-01_Space_Monkeys",
+      "mp4": "1959-06-01_Space_Monkeys.mp4",
+      "duration": 128,
+      "title": "Space Monkeys Meet Press After Missile Mission, 1959/06/01",
+      "year": "1959"
+    },
+    {
+      "id": "1962-09-13_Kennedy_Tour",
+      "mp4": "1962-09-13_Kennedy_Tour.mp4",
+      "duration": 225,
+      "title": "Kennedy Tour. Calls For U.S. lead In Space, 1962/09/13",
+      "year": "1962"
+    },
+    {
+      "id": "1963-11-18_Space_Tour",
+      "mp4": "1963-11-18_Space_Tour_512kb.mp4",
+      "duration": 174,
+      "title": "Space Tour. Kennedy Inspects Missile Center, 1963/11/18",
+      "year": "1963"
+    },
+    {
+      "id": "1959-03-19_Project_Argus",
+      "mp4": "1959-03-19_Project_Argus.mp4",
+      "duration": 62,
+      "title": "Project Argus 'Greatest Experiment': 3 A-Blasts In Space, 1959/03/19",
+      "year": "1959"
+    },
+    {
+      "id": "1965-05-27_Space_Policeman",
+      "mp4": "1965-05-27_Space_Policeman.mp4",
+      "duration": 346,
+      "title": "Space Policeman. Pegasus Measures Action Of Meteoroids, 1965/05/27",
+      "year": "1965"
+    },
+    {
+      "id": "1964-10-19_The_Olympics",
+      "mp4": "1964-10-19_The_Olympics.mp4",
+      "duration": 136,
+      "title": "The Olympics. U.S. Widens Tokyo Lead, 1964/10/19",
+      "year": "1964"
+    },
+    {
+      "id": "1958-02-06_Navys_Satellite",
+      "mp4": "1958-02-06_Navys_Satellite.mp4",
+      "duration": 382,
+      "title": "Navy's Satellite. Vanguard Fails in Second Launching, 1958/02/06",
+      "year": "1958"
     }
   ],
   "bumps": [

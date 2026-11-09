@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "soap",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "general-hospital-days-of-our-lives-ossie-ostrich-video-show-partial-qtq-9-04-10-85-fixed",
@@ -3602,6 +3602,72 @@
       "mp4": "0390-Dark Shadows.mp4",
       "duration": 1332,
       "title": "0390-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0391-Dark Shadows.mp4",
+      "duration": 1334,
+      "title": "0391-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0392-Dark Shadows.mp4",
+      "duration": 1335,
+      "title": "0392-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0393-Dark Shadows.mp4",
+      "duration": 1325,
+      "title": "0393-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0394-Dark Shadows.mp4",
+      "duration": 1302,
+      "title": "0394-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0395-Dark Shadows.mp4",
+      "duration": 1298,
+      "title": "0395-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0396-Dark Shadows.mp4",
+      "duration": 1319,
+      "title": "0396-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0397-Dark Shadows.mp4",
+      "duration": 1307,
+      "title": "0397-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0398-Dark Shadows.mp4",
+      "duration": 1340,
+      "title": "0398-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0399-Dark Shadows.mp4",
+      "duration": 1298,
+      "title": "0399-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0400-Dark Shadows.mp4",
+      "duration": 1276,
+      "title": "0400-Dark Shadows"
+    },
+    {
+      "id": "dark-shadows_202210",
+      "mp4": "0401-Dark Shadows.mp4",
+      "duration": 1308,
+      "title": "0401-Dark Shadows"
     }
   ],
   "bumps": [

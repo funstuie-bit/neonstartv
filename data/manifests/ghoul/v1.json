@@ -1,0 +1,96 @@
+{
+  "engine": 2,
+  "channel": "ghoul",
+  "version": 1,
+  "items": [
+    {
+      "id": "TheBrainFromPlanetArous",
+      "mp4": "The Brain from Planet Arous.mp4",
+      "duration": 4263,
+      "title": "The Brain From Planet Arous",
+      "year": "1957"
+    },
+    {
+      "id": "HowItConqueredTheWorld",
+      "mp4": "IT_Conquered_The_World_1956.mp4",
+      "duration": 4141,
+      "title": "It Conquered the World",
+      "year": "1956"
+    },
+    {
+      "id": "DevilGirlFromMars",
+      "mp4": "DevilGirlFromMars1954.mp4",
+      "duration": 4577,
+      "title": "Devil Girl from Mars",
+      "year": "1954"
+    },
+    {
+      "id": "CosmoMan59",
+      "mp4": "Cosmic_Man_1959.mp4",
+      "duration": 4372,
+      "title": "The Cosmic Man",
+      "year": "1959"
+    },
+    {
+      "id": "TheCreepingTerror",
+      "mp4": "TheCreepingTerror.mp4",
+      "duration": 4593,
+      "title": "The Creeping Terror",
+      "year": "2015"
+    },
+    {
+      "id": "the-city-of-the-dead-1960",
+      "mp4": "The City of the Dead (1960).mp4",
+      "duration": 4679,
+      "title": "The City of the Dead (1960)",
+      "year": "1960"
+    },
+    {
+      "id": "ManosTheHandsOfFateFullMovie1080p",
+      "mp4": "Manos The Hands of Fate Full Movie 1080p.mp4",
+      "duration": 4423,
+      "title": "\"Manos\" The Hands Of Fate - Remastered",
+      "year": "1966"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "ghoul-bumper-0",
+      "slides": [
+        {
+          "text": "the door was already open. it is still open."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "ghoul-bumper-1",
+      "slides": [
+        {
+          "text": "the effects are practical and the scream is a real one."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "ghoul-bumper-2",
+      "slides": [
+        {
+          "text": "keep the lights as they are. it works better."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "ghoul-bumper-3",
+      "slides": [
+        {
+          "text": "[horror]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

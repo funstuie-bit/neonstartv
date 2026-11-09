@@ -1,0 +1,37 @@
+id: sci
+name: SCI
+color: "#63D2FF"
+family: science
+description: "Science and space-race films: Apollo press conferences, NASA 16mm, classroom reels and the odd confident diagram."
+logomark:
+  type: pixel
+  rows:
+    - "..c..c.."
+    - "c.c..c.c"
+    - "..cccc.."
+    - ".cccccc."
+    - ".cccccc."
+    - "..cccc.."
+    - "c.c..c.c"
+    - "..c..c.."
+source:
+  # Ported from latefeetv SCI + SPCE playlist(s); order preserved.
+  identifiers:
+    - gov.ntis.ava18245vnb1
+    - NASA_360_program1_HD
+    - NASA_360_program2_HD
+    - NASA_360_program3_HD
+    - NASA_360_program4_HD
+    - 0808_Computer_Calculator_for_Math_and_Science_05_28_16_00
+    - gov.archives.arc.45017
+  expand_files: false
+  limit: 12
+bumpers:
+  copy:
+    - "an experiment you can repeat. the film is the record."
+    - "the narration is confident and one of the numbers is wrong."
+    - "the model in the diagram works. the real machine did later."
+    - "[science]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

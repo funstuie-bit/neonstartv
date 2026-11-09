@@ -1,0 +1,33 @@
+id: nite
+name: NITE
+color: "#8A7CFF"
+family: access
+description: "Late-night shorts and oddities: the things that used to run after the news and before the test card."
+logomark:
+  type: pixel
+  rows:
+    - "...cc..."
+    - "...cc..."
+    - ".c.cc.c."
+    - "c..cc..c"
+    - "...cc..."
+    - "...cc..."
+    - "..cccc.."
+    - "........"
+source:
+  # Ported from latefeetv NITE playlist(s); order preserved.
+  identifiers:
+    - OutofThi1954
+    - celebrity_deathmatch_season1
+    - RadarMenFromTheMoon
+  expand_files: true
+  limit: 7
+bumpers:
+  copy:
+    - "public access. the access was the point."
+    - "shot on a camcorder in a room above a shop."
+    - "no budget, no notes, no committee."
+    - "[access]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

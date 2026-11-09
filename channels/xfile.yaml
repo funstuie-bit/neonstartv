@@ -1,0 +1,32 @@
+id: xfile
+name: XFILE
+color: "#A6B3FF"
+family: scifi
+description: "Mystery documentaries from the 1970s to the 1990s. Historical material, presented as it was, not as fact."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cccccc."
+    - "cc.c..cc"
+    - "c..cc..c"
+    - "c..cc..c"
+    - "cc.c..cc"
+    - ".cccccc."
+    - "..cccc.."
+source:
+  # Ported from latefeetv XFILE playlist(s); order preserved.
+  identifiers:
+    - arthur-c-clarkes-world-of-strange-powers-complete-series-1985
+    - arthur-c-clarkes-mysterious-universe-complete-series-1994
+  expand_files: true
+  limit: 12
+bumpers:
+  copy:
+    - "the future is 1970s plywood and it looks better than ours."
+    - "the rocket is a model. the fear is real."
+    - "somewhere a theremin plays, for no reason."
+    - "[scifi]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

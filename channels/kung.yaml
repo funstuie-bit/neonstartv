@@ -1,0 +1,34 @@
+id: kung
+name: KUNG
+color: "#FF8A3D"
+family: cinema
+description: "Four martial-arts features from the drive-in end of the aisle. Dubbed, scratched and better for it."
+logomark:
+  type: pixel
+  rows:
+    - "........"
+    - "........"
+    - "cccccccc"
+    - ".c.c.c.c"
+    - "cccccccc"
+    - ".c.c.c.c"
+    - "cccccccc"
+    - "........"
+source:
+  # Ported from latefeetv KUNG playlist(s); order preserved.
+  identifiers:
+    - ReturnOfTheKungFuDragon
+    - The_Blazing_Ninja
+    - theotherdragon
+    - kemtic_orginis_of_martialArts
+  expand_files: false
+  limit: 4
+bumpers:
+  copy:
+    - "the print is what it is. we did not touch the grain."
+    - "one feature. no adverts. no restoration notes."
+    - "reel change. do not adjust your set."
+    - "[cinema]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

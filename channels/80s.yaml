@@ -1,0 +1,39 @@
+id: 80s
+name: 80S
+color: "#FF4FD8"
+family: mtv
+description: "Films and television from the 1980s, back when everything was lit for a VHS dub."
+logomark:
+  type: pixel
+  rows:
+    - "cccccc.."
+    - "c....cc."
+    - "c.....cc"
+    - "c.....cc"
+    - "c.....cc"
+    - "c....cc."
+    - "cccccc.."
+    - "........"
+source:
+  # Ported from latefeetv 80S playlist(s); order preserved.
+  identifiers:
+    - DeniseAustinHipsThighsAndButtocks
+    - gov.ntis.A18047VNB1
+    - gov.dot.fhwa.ttp.vh-48i
+    - gov.dot.fhwa.ttp.vh-48k
+    - gov.dot.fhwa.ttp.vh-48b
+    - gov.ntis.ava19313vnb1
+    - gov.dot.fhwa.ttp.vh-48e
+    - gov.dot.fhwa.ttp.vh-48a
+    - Parallel1986
+  expand_files: false
+  limit: 9
+bumpers:
+  copy:
+    - "the decade is a font choice and a colour grade."
+    - "the video has aged. the song has not."
+    - "somebody left this on a tape and labelled it."
+    - "[decade]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

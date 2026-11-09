@@ -1,0 +1,78 @@
+id: sprt
+name: SPRT
+color: "#4DFFB8"
+family: sport
+description: "Classic sport: old-time boxing, newsreel athletics and vintage games shot from a single fixed camera."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cccccc."
+    - "cc.cc.cc"
+    - "cccccccc"
+    - "cccccccc"
+    - "cc.cc.cc"
+    - ".cccccc."
+    - "..cccc.."
+source:
+  # Ported from latefeetv SPRT playlist(s); order preserved.
+  identifiers:
+    - GeneTunneyVersusJackDempsey
+    - JackDempseyVsGeneTunney
+    - HarryGrebNewsreel
+    - JackDempseyNewsreel1920s
+    - JackDempseyVTommyGibbons
+    - JackDempseyVsBillBrennan
+    - JackDempseyVsGeorgesCarpentier
+    - JackDempseyVsJackSharkey
+    - JackDempseyVsJessWillard
+    - JackDempseyVsLuisFirpo
+    - JackJohnsonVsFrankMoran
+    - JackJohnsonVsJamesJJeffries
+    - JackJohnsonVsJessWillard
+    - JackJohnsonVsJimFlynn
+    - JackJohnsonVsStanleyKetchel
+    - JackJohnsonVsTommyBurns
+    - mundial-uruguay-final-1930-official-film-of-the-1930-world-cup
+    - fc-fc-40
+    - 0935ASportsCalendar1926
+    - LetsGoBo1955
+    - LetsGoBo1955_2
+    - Makingof1946
+    - Magicint1955
+    - StuntCom1918
+    - AutoLite1940
+    - GoldenYe1960
+    - childrenandsportsreel1
+    - childrenandsportsreel2
+    - itsamilefromheretoglory
+    - jimfixxonrunning
+    - theblackathlete
+    - womeninsportsaninformalhistory
+    - silverintogold_201705
+    - survivalrun_201609
+    - buzkashi
+    - fallline_20170601
+    - pathofthepaddlesolobasic
+    - physicaleducationforprimarygrades
+    - learningthroughmovement_201611
+    - UniversalNewsreelVolume35Release3905-10-1962
+    - SteveOleOlsonMOStateCupKCPacevsScottGallagherU18final
+    - SteveOleOlsonCatholicvsKickapoo2005Apr01_0
+    - WestBranchvsCanfieldsoccergame
+    - The_Summer_Sessions_2005
+    - XcorpsBaronaDrags-hd
+    - XcorpsSweetridesChristiEdelbrock
+    - HomeMoviesCan11303DetroitMichiganHighSchoolFootballGameAndYoung
+    - 010067_202005
+  expand_files: true
+  limit: 50
+bumpers:
+  copy:
+    - "the tape has been rewound more times than the match lasted."
+    - "no replay. the camera had one angle and it kept it."
+    - "the crowd does the commentary."
+    - "[sport]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

@@ -1,0 +1,39 @@
+{
+  "channel": "kung",
+  "version": 1,
+  "items": [
+    {
+      "description": "The deadly martial arts mercenary, Takuma Tsurugi, must once again battle against the Yakuza because of a deal gone wrong. Lingfeng Shangguan, Chung Chien Li. - IMDB 1976 ACTION",
+      "collection": [
+        "feature_films_unsorted",
+        "feature_films",
+        "moviesandfilms"
+      ]
+    },
+    {
+      "description": "The infamous ninja movie director Godfrey Ho makes his directorial debut with this 1973 movie about a martial artist named Chang-tung, who leads a militia against the invading Japanese army in 1945 China.",
+      "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "collection": [
+        "opensource_movies",
+        "community"
+      ]
+    },
+    {
+      "description": "A black and white german existential sci-fi action movie. \"Der Andere Drache\" is in german with english subtitles.",
+      "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "collection": [
+        "film_scifi",
+        "feature_films",
+        "moviesandfilms"
+      ]
+    },
+    {
+      "description": "This informative video details the Kemetic (Egyptian/African) origins of Martial Arts. Pointing to such examples of, Egyptian hieroglyphics epiction of Judo grappling techniques as well as other pictorial instruction preserved over the centuries that shows the origins of the martial arts. Practitioners such as the Kung family of western African who started Kung-fu in the Kungo as well as Capoira of Angola and present day Brazil, b-boying/breakdancing of the hip hop movement. Presentation is given by Lord Tawfyq, a martial artist lectures of Harlem New York, USA.",
+      "licenseurl": "http://creativecommons.org/licenses/by-nc-sa/2.5/",
+      "collection": [
+        "opensource_movies",
+        "community"
+      ]
+    }
+  ]
+}
