@@ -1,0 +1,45 @@
+id: west
+name: WEST
+color: "#E8B04B"
+family: western
+description: "Western features and classic television, one item expanded into its episodes: 182 slots of frontier, saloon and telegraph line."
+logomark:
+  type: pixel
+  rows:
+    - "........"
+    - "..cccc.."
+    - ".cccccc."
+    - "cccccccc"
+    - "cccccccc"
+    - ".c.cc.c."
+    - ".c....c."
+    - "........"
+source:
+  # Ported from latefeetv WEST playlist(s); order preserved.
+  identifiers:
+    - Bonanza_pd
+    - TheCiscoKidpublicdomain
+    - theroyrogersshow
+    - annieoakleys01
+    - StarPacker
+    - DawnRider35
+    - the-desert-trail-1935_202209
+    - angel_and_the_badman_iPod
+    - thebrandofhatefulllengthwesternmoviesstarringbobsteeleyoutube360p
+    - Jackslade
+    - StoriesOfTheCentury-BillyTheKid
+    - StoriesOfTheCentury-DocHolliday
+    - StoriesOfTheCentury-BelleStarr
+    - Stories_of_the_Century_CattleKate
+    - the-range-rider
+  expand_files: true
+  limit: 182
+bumpers:
+  copy:
+    - "the horizon is a painted wall and we are not going to mention it."
+    - "somebody rides in. somebody rides out. the theme tune does the rest."
+    - "the horses are real, the town is not."
+    - "[western]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

@@ -1,0 +1,110 @@
+{
+  "engine": 2,
+  "channel": "80s",
+  "version": 1,
+  "items": [
+    {
+      "id": "DeniseAustinHipsThighsAndButtocks",
+      "mp4": "Denise Austin - Hips, Thighs and Buttocks.mp4",
+      "duration": 1988,
+      "title": "Denise Austin Hips, Thighs And Buttocks (VHS)",
+      "year": "1987"
+    },
+    {
+      "id": "gov.ntis.A18047VNB1",
+      "mp4": "gov.ntis.a18047vnb1_512kb.mp4",
+      "duration": 1525,
+      "title": "Safety Restoration During Snow Removal",
+      "year": "1989"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48i",
+      "mp4": "gov.dot.fhwa.ttp.vh-48i_512kb.mp4",
+      "duration": 1461,
+      "title": "Highway Safety: Roadside Cross Sections",
+      "year": "1989"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48k",
+      "mp4": "gov.dot.fhwa.ttp.vh-48k_512kb.mp4",
+      "duration": 1454,
+      "title": "Highway Safety: Markings",
+      "year": "1989"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48b",
+      "mp4": "gov.dot.fhwa.ttp.vh-48b_512kb.mp4",
+      "duration": 1720,
+      "title": "Highway Safety: Clear Zone Concept",
+      "year": "1989"
+    },
+    {
+      "id": "gov.ntis.ava19313vnb1",
+      "mp4": "ava19313vnb1_512kb.mp4",
+      "duration": 1675,
+      "title": "Neighborhood Safety",
+      "year": "1985"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48e",
+      "mp4": "gov.dot.fhwa.ttp.vh-48e_512kb.mp4",
+      "duration": 2002,
+      "title": "Highway Safety: Pavements and Shoulders",
+      "year": "1989"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48a",
+      "mp4": "gov.dot.fhwa.ttp.vh-48a_512kb.mp4",
+      "duration": 1469,
+      "title": "Highway Safety: Functional Requirements",
+      "year": "1989"
+    },
+    {
+      "id": "Parallel1986",
+      "mp4": "Parallel1986.mp4",
+      "duration": 1765,
+      "title": "Parallel Processing",
+      "year": "1986"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "80s-bumper-0",
+      "slides": [
+        {
+          "text": "the decade is a font choice and a colour grade."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "80s-bumper-1",
+      "slides": [
+        {
+          "text": "the video has aged. the song has not."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "80s-bumper-2",
+      "slides": [
+        {
+          "text": "somebody left this on a tape and labelled it."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "80s-bumper-3",
+      "slides": [
+        {
+          "text": "[decade]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

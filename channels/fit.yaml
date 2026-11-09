@@ -1,0 +1,37 @@
+id: fit
+name: FIT
+color: "#7CFFB2"
+family: fitness
+description: "Exercise and fitness instruction, counted out in real time by somebody with a whistle."
+logomark:
+  type: pixel
+  rows:
+    - "........"
+    - "cc....cc"
+    - "cc....cc"
+    - "cccccccc"
+    - "cccccccc"
+    - "cc....cc"
+    - "cc....cc"
+    - "........"
+source:
+  # Ported from latefeetv FIT playlist(s); order preserved.
+  identifiers:
+    - DeniseAustinHipsThighsAndButtocks
+    - DeniseAusten30MinuteFatBurningWorkout
+    - TheWellnessWorkout
+    - WalkAerobics
+    - gov.ntis.a09529vnb1
+    - LeslieSansonesWalkAerobicsForSeniors
+    - gov.archives.arc.36837
+  expand_files: false
+  limit: 7
+bumpers:
+  copy:
+    - "count along if you like. nobody is watching."
+    - "the instructor is unreasonably cheerful. the music is not."
+    - "twelve minutes of movement, recorded once, forever."
+    - "[fitness]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

@@ -1,0 +1,96 @@
+{
+  "engine": 2,
+  "channel": "fit",
+  "version": 1,
+  "items": [
+    {
+      "id": "DeniseAustinHipsThighsAndButtocks",
+      "mp4": "Denise Austin - Hips, Thighs and Buttocks.mp4",
+      "duration": 1988,
+      "title": "Denise Austin Hips, Thighs And Buttocks (VHS)",
+      "year": "1987"
+    },
+    {
+      "id": "DeniseAusten30MinuteFatBurningWorkout",
+      "mp4": "Denise Austen 30 Minute Fat Burning Workout.mp4",
+      "duration": 1962,
+      "title": "Denise Austin 30 Minute Fat Burning Workout (VHS)",
+      "year": "1988"
+    },
+    {
+      "id": "TheWellnessWorkout",
+      "mp4": "Denise Austin The Wellness Workout.mp4",
+      "duration": 1588,
+      "title": "Denise Austin The Wellness Workout",
+      "year": "2003"
+    },
+    {
+      "id": "WalkAerobics",
+      "mp4": "Walk Aerobics.mp4",
+      "duration": 1931,
+      "title": "Walk Aerobics (VHS)",
+      "year": "1987"
+    },
+    {
+      "id": "gov.ntis.a09529vnb1",
+      "mp4": "a09529vnb1_512kb.mp4",
+      "duration": 1712,
+      "title": "Inside/Outside: The Story of Food and Fitness",
+      "year": "1983"
+    },
+    {
+      "id": "LeslieSansonesWalkAerobicsForSeniors",
+      "mp4": "Leslie Sansone's Walk Aerobics for Seniors.mp4",
+      "duration": 1942,
+      "title": "Leslie Sansone's Walk Aerobics For Seniors (VHS)",
+      "year": "1991"
+    },
+    {
+      "id": "gov.archives.arc.36837",
+      "mp4": "gov.archives.arc.36837_512kb.mp4",
+      "duration": 1755,
+      "title": "PHYSICAL FITNESS - U.S. ARMY",
+      "year": "2010"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "fit-bumper-0",
+      "slides": [
+        {
+          "text": "count along if you like. nobody is watching."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "fit-bumper-1",
+      "slides": [
+        {
+          "text": "the instructor is unreasonably cheerful. the music is not."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "fit-bumper-2",
+      "slides": [
+        {
+          "text": "twelve minutes of movement, recorded once, forever."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "fit-bumper-3",
+      "slides": [
+        {
+          "text": "[fitness]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

@@ -1,0 +1,43 @@
+id: toys
+name: TOYS
+color: "#FF9ECF"
+family: ads
+description: "Vintage toy commercials: the toy in the advert and the toy in your hands were never the same toy."
+logomark:
+  type: pixel
+  rows:
+    - "...cc..."
+    - "..cccc.."
+    - "cccccccc"
+    - ".cccccc."
+    - "..cccc.."
+    - ".c.cc.c."
+    - "cc....cc"
+    - "........"
+source:
+  # Ported from latefeetv TOYS playlist(s); order preserved.
+  identifiers:
+    - Vintage_Commercials_Advertisements_80s
+    - E3_2006_United_Games
+    - Television_Commercials_Toy_Reel
+    - ideal_dolls_3
+    - swing_wing
+    - ideal_dolls
+    - loop_a_lot
+    - post_grape-nuts_flakes
+    - monkeys_uncle
+    - penneys_toys
+    - parker_brothers_funny_bone
+    - ideal_dolls_4
+    - ideal_dolls_2
+  expand_files: true
+  limit: 25
+bumpers:
+  copy:
+    - "this break is the programme."
+    - "thirty seconds of a company that no longer exists."
+    - "the jingle will outlive the product."
+    - "[ads]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

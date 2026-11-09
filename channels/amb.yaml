@@ -1,0 +1,35 @@
+id: amb
+name: AMB
+color: "#FFB86B"
+family: horror
+description: "A late-night mixed bag: horror and anthology scares, dating television, Disney stories and a few classics, all with an early-2000s tape feel."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cccccc."
+    - "cc.cc.cc"
+    - "cccccccc"
+    - "cc.cc.cc"
+    - "cccccccc"
+    - ".cccccc."
+    - "..c..c.."
+source:
+  # Ported from latefeetv AMB playlist(s); order preserved.
+  identifiers:
+    - blind-date-chris-brenda-2000
+    - elimidate-fabulous-over-fifty-2004
+    - theallnewdatinggamewithjeffmacgregor
+    - mtv-ne-xt.-stephanie-evan.-season-2
+    - disneychanneljuly252002
+  expand_files: true
+  limit: 9
+bumpers:
+  copy:
+    - "the door was already open. it is still open."
+    - "the effects are practical and the scream is a real one."
+    - "keep the lights as they are. it works better."
+    - "[horror]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

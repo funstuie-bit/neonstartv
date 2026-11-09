@@ -1,0 +1,55 @@
+id: wild
+name: WILD
+color: "#8DFF6A"
+family: nature
+description: "Wildlife, wild places and nature documentaries from the 1980s to the 2000s, when the score was still orchestral."
+logomark:
+  type: pixel
+  rows:
+    - "......cc"
+    - "....cccc"
+    - "..cccccc"
+    - ".ccccccc"
+    - ".ccccccc"
+    - "..cccccc"
+    - "...c..c."
+    - "........"
+source:
+  # Ported from latefeetv WILD playlist(s); order preserved.
+  identifiers:
+    - wild-america-backyard-wildlife-1996
+    - smoky-mountain-magic-1987
+    - gov.fws.aws.2.9
+    - gov.fws.aws.3.4
+    - gov.fws.aws.3.5
+    - gov.fws.aws.3.6
+    - gov.fws.aws.4.5
+    - gov.archives.arc.2569874
+    - InsectsAstray
+    - SpiritOfTheArctic
+    - animalimpostors
+    - animalolympians
+    - animalsofthesouthamericanjungle
+    - arcticwindow
+    - australiasanimalmysteriesreel1
+    - howanimalsspeak
+    - primates_201511
+    - rainforestreel2
+    - silentforest
+    - thegreatmojavedesert
+    - thegrizzlybearacasestudyinfieldresearch
+    - 201053_The_Great_Blue_Heron_Story
+    - PrivateL1947
+    - NyalaWE-MaanyeletiLionOnBuffaloKill
+    - konradlorenzanintimateportrait
+  expand_files: true
+  limit: 31
+bumpers:
+  copy:
+    - "the animals were not told to do that. somebody waited a long time."
+    - "shot on film, in a place that is harder to reach now."
+    - "the narration is calm. the animal is not."
+    - "[nature]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

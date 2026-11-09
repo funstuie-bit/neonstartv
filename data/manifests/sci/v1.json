@@ -1,0 +1,96 @@
+{
+  "engine": 2,
+  "channel": "sci",
+  "version": 1,
+  "items": [
+    {
+      "id": "gov.ntis.ava18245vnb1",
+      "mp4": "ava18245vnb1_512kb.mp4",
+      "duration": 2163,
+      "title": "Space Flight: Application of Orbital Mechanics",
+      "year": "1994"
+    },
+    {
+      "id": "NASA_360_program1_HD",
+      "mp4": "NASA_360_program1_HD.mp4",
+      "duration": 1469,
+      "title": "NASA 360 Episode 1",
+      "year": "2008"
+    },
+    {
+      "id": "NASA_360_program2_HD",
+      "mp4": "NASA_360_program2_HD.mp4",
+      "duration": 1472,
+      "title": "NASA 360 Episode 2",
+      "year": "2008"
+    },
+    {
+      "id": "NASA_360_program3_HD",
+      "mp4": "NASA_360_program3_HD.mp4",
+      "duration": 1472,
+      "title": "NASA 360 Episode 3",
+      "year": "2008"
+    },
+    {
+      "id": "NASA_360_program4_HD",
+      "mp4": "NASA_360_program4_HD.mp4",
+      "duration": 1472,
+      "title": "NASA 360 Episode 4",
+      "year": "2008"
+    },
+    {
+      "id": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00",
+      "mp4": "0808_Computer_Calculator_for_Math_and_Science_05_28_16_00_3mb.mp4",
+      "duration": 1250,
+      "title": "Computer Calculator for Math and Science",
+      "year": "1970"
+    },
+    {
+      "id": "gov.archives.arc.45017",
+      "mp4": "gov.archives.arc.45017_512kb.mp4",
+      "duration": 1706,
+      "title": "The Eagle Has Landed: The Flight of Apollo 11",
+      "year": "1969"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "sci-bumper-0",
+      "slides": [
+        {
+          "text": "an experiment you can repeat. the film is the record."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "sci-bumper-1",
+      "slides": [
+        {
+          "text": "the narration is confident and one of the numbers is wrong."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "sci-bumper-2",
+      "slides": [
+        {
+          "text": "the model in the diagram works. the real machine did later."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "sci-bumper-3",
+      "slides": [
+        {
+          "text": "[science]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

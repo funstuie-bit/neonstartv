@@ -1,0 +1,36 @@
+id: musc
+name: MUSC
+color: "#D96BFF"
+family: music
+description: "Historical music performances and lounge sets: one take, a real audience, house lights up."
+logomark:
+  type: pixel
+  rows:
+    - "...cccc."
+    - "...cc..."
+    - "...cc..."
+    - "..cccc.."
+    - ".cccccc."
+    - ".cccccc."
+    - "..cccc.."
+    - "........"
+source:
+  # Ported from latefeetv MUSC + LNGE playlist(s); order preserved.
+  identifiers:
+    - 0751_Soundies_Black_Music_15_01_07_00
+    - one-on-one-w-john-tesh
+    - 540117TheJackBennyProgramS04e07LiberaceShow
+    - The_Liberace_Show_1955
+    - Liberace-MusicOfTheDances
+    - theLiberaceShow-GreatPersonalities
+  expand_files: true
+  limit: 7
+bumpers:
+  copy:
+    - "the audience is right there. you can hear them."
+    - "one take, house lights up, no overdubs to speak of."
+    - "the sound drops out. the performance does not."
+    - "[music]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

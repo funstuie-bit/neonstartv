@@ -1,0 +1,68 @@
+{
+  "engine": 2,
+  "channel": "sk8",
+  "version": 1,
+  "items": [
+    {
+      "id": "EditedToHellSkateboardFilm",
+      "mp4": "Edited_to_Hell_Skateboard_Film.ia.mp4",
+      "duration": 1280,
+      "title": "Edited To Hell Skateboard Film",
+      "year": "1992"
+    },
+    {
+      "id": "toogoodskatevid",
+      "mp4": "toogoodskatevid_512kb.mp4",
+      "duration": 1292,
+      "title": "Too Good Skate Video",
+      "year": "2005"
+    },
+    {
+      "id": "Jart_Skateboards-NowOrNever-2007",
+      "mp4": "JART-Skateboards_NowOrNever_2007_512kb.mp4",
+      "duration": 2717,
+      "title": "JART Skateboards \"Now or Never\" 2007.",
+      "year": "2007"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "sk8-bumper-0",
+      "slides": [
+        {
+          "text": "the tape has been rewound more times than the match lasted."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "sk8-bumper-1",
+      "slides": [
+        {
+          "text": "no replay. the camera had one angle and it kept it."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "sk8-bumper-2",
+      "slides": [
+        {
+          "text": "the crowd does the commentary."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "sk8-bumper-3",
+      "slides": [
+        {
+          "text": "[sport]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

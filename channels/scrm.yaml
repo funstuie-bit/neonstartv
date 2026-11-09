@@ -1,0 +1,48 @@
+id: scrm
+name: SCRM
+color: "#FF3B6B"
+family: horror
+description: "Classic horror and drive-in features in one channel: silent monsters, mad scientists, atomic mutants and public-domain midnight movies. Three thin film channels were one channel all along."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cccccc."
+    - "cc.cc.cc"
+    - "cccccccc"
+    - "cc.cc.cc"
+    - "cccccccc"
+    - ".cccccc."
+    - "..c..c.."
+source:
+  # Ported from latefeetv SCRM + CLSC + DRVIN playlist(s); order preserved.
+  identifiers:
+    - thedevilbat
+    - TheVampireBat19331
+    - voodoo-man-1944
+    - mad-scientist-were-wolf-horror-movie-the-mad-monster-1942-
+    - TheCreepingTerror
+    - the-city-of-the-dead-1960
+    - ManosTheHandsOfFateFullMovie1080p
+    - DoomedtoDie1940
+    - TheNakedWitch
+    - boweryatmidnight1942_201910
+    - my-movie_202208
+    - my-movie_202111
+    - DriveInIntermission19
+    - Drive-inIntermission3
+    - Drive-inIntermission4
+    - DriveInIntermission20
+    - DriveInIntermission7
+    - DriveInIntermission13
+  expand_files: false
+  limit: 30
+bumpers:
+  copy:
+    - "the door was already open. it is still open."
+    - "the effects are practical and the scream is a real one."
+    - "keep the lights as they are. it works better."
+    - "[horror]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

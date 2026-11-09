@@ -1,0 +1,32 @@
+id: dtec
+name: DTEC
+color: "#63E6BE"
+family: tv
+description: "Detective television, expanded into episodes: rain, office, cigarette, case."
+logomark:
+  type: pixel
+  rows:
+    - "cccccccc"
+    - "c......c"
+    - "c.cccc.c"
+    - "c.c..c.c"
+    - "c.cccc.c"
+    - "c......c"
+    - "cccccccc"
+    - "...cc..."
+source:
+  # Ported from latefeetv DTEC playlist(s); order preserved.
+  identifiers:
+    - SherlockHolmes1954
+    - Dragnet1951
+  expand_files: true
+  limit: 24
+bumpers:
+  copy:
+    - "we now return you to the programme already in progress."
+    - "this one was recorded off air, adverts included, tape wobble intact."
+    - "the schedule was a promise. this is the promise."
+    - "[tv]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

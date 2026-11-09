@@ -28,8 +28,19 @@ source:
     - AllMyChildren1985Jan-Jun
     - AllMyChildren1988JanThruMay10gb
     - dark-shadows_202210
+    - ATWT03291962
+    - AsTheWorldTurns
+    - AsTheWorldTurns-21stApril1961
+    - AsTheWorldTurns-March311961
+    - AsTheWorldTurns1961
+    - AsTheWorldTurns22August1960
+    - asTheWorldTurns-April101957
+    - loveoflife22August1960
+    - TheEdgeOfNight15August1960
+    - dmbb11601
+    - theEdgeOfNight-October161958
   expand_files: true
-  limit: 600
+  limit: 611
 schedule:
   anchor: 2026-01-01T00:00:00Z
   start_index: 0

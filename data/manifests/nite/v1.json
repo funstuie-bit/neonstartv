@@ -1,0 +1,89 @@
+{
+  "engine": 2,
+  "channel": "nite",
+  "version": 1,
+  "items": [
+    {
+      "id": "OutofThi1954",
+      "mp4": "OutofThi1954.mp4",
+      "duration": 1350,
+      "title": "OutofThi1954"
+    },
+    {
+      "id": "OutofThi1954",
+      "mp4": "OutofThi1954_512kb.mp4",
+      "duration": 1350,
+      "title": "OutofThi1954_512kb"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E00 - Pilot Episodes [dummy].mp4",
+      "duration": 1112,
+      "title": "S01E00 - Pilot Episodes [dummy]"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E01 - Episode 01 [dummy].mp4",
+      "duration": 1278,
+      "title": "S01E01 - Episode 01 [dummy]"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E02 - Episode 02 [dummy].mp4",
+      "duration": 1276,
+      "title": "S01E02 - Episode 02 [dummy]"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E03 - Episode 03 [dummy].mp4",
+      "duration": 1293,
+      "title": "S01E03 - Episode 03 [dummy]"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E04 - Episode 04.mp4",
+      "duration": 1255,
+      "title": "S01E04 - Episode 04"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "nite-bumper-0",
+      "slides": [
+        {
+          "text": "public access. the access was the point."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "nite-bumper-1",
+      "slides": [
+        {
+          "text": "shot on a camcorder in a room above a shop."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "nite-bumper-2",
+      "slides": [
+        {
+          "text": "no budget, no notes, no committee."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "nite-bumper-3",
+      "slides": [
+        {
+          "text": "[access]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

@@ -1,0 +1,39 @@
+id: train
+name: TRAIN
+color: "#FFB3A7"
+family: industrial
+description: "Corporate, workplace and safety training films, screened once at 9am and then filed forever."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cc..cc."
+    - "cc....cc"
+    - "cc.cc.cc"
+    - "cc....cc"
+    - ".cc..cc."
+    - "..cccc.."
+    - "...cc..."
+source:
+  # Ported from latefeetv TRAIN playlist(s); order preserved.
+  identifiers:
+    - gov.ntis.A18047VNB1
+    - gov.dot.fhwa.ttp.vh-48i
+    - gov.ntis.ava18245vnb1
+    - gov.dot.fhwa.ttp.vh-48k
+    - gov.dhs.usfa.fwc-602-03-dvd.3
+    - gov.dot.fhwa.ttp.vh-48b
+    - gov.ntis.ava19313vnb1
+    - gov.dod.dimoc.504496
+    - gov.dot.fhwa.ttp.vh-48e
+  expand_files: false
+  limit: 9
+bumpers:
+  copy:
+    - "this film was shown to staff at 9am and then never again."
+    - "the machine is the star. the man is the safety warning."
+    - "do not do what the man in the film is about to do."
+    - "[industrial]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

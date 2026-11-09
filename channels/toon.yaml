@@ -1,0 +1,101 @@
+id: toon
+name: TOON
+color: "#FFC53D"
+family: kids
+description: "Cartoons from the archive, silent to sixties: one short after another, station id in between, no adverts."
+logomark:
+  type: pixel
+  rows:
+    - "..c..c.."
+    - ".cc..cc."
+    - "cccccccc"
+    - "cccccccc"
+    - "cccccccc"
+    - ".cccccc."
+    - "..cccc.."
+    - "...cc..."
+source:
+  # Ported from latefeetv TOON playlist(s); order preserved.
+  identifiers:
+    - thetownsantaforgot_201912
+    - woody_woodpecker_pantry_panic
+    - Betty_Boop_Is_My_Palm_Read_1932
+    - bb_betty_in_blunderland
+    - Betty_Boop_Baby_Be_Good_1935
+    - bb_stop_that_noise
+    - bb_swat_the_fly
+    - ALittleSoapAndWater
+    - Betty_Boop_a_Language_All_My_Own_1935
+    - bb_and_grampy
+    - Betty_Boop_Judge_For_a_Day_1935
+    - BettyBoopIinMakingStars
+    - Betty_Boop_with_Henry_1935
+    - bb_and_the_little_king
+    - bb_not_now
+    - Betty_Boop_and_Little_Jimmy_1936
+    - Betty_Boop_A_Song_a_Day_1936
+    - Betty_Boop_More_Pep_1936
+    - bb_happy_you
+    - Betty_Boop_Training_Pigeons_1936
+    - bb_be_human
+    - bb_house_cleaning_blues
+    - betty-boop-the-hot-air-salesman-soogbuggjec
+    - pudgy-picks-a-fight-1937-betty-boop-animation-twvmqcprnfw
+    - bb_the_impractical_joker
+    - Betty_Boop_The_Candid_Candidate_1937_944
+    - BuzzyBoop1938
+    - betty-boop-in-on-with-the-new-1938-recreated-titles-480p-wi6o1ugr_k0
+    - SoDoesAnAutomobile
+    - bb_musical_mountaineers
+    - Betty_Boop_The_Scared_Crows_1939
+    - little_sweepea
+    - PopeyeTheSailorMeetsSindbadTheSailor_540
+    - popeyepanelesswindowwasher
+    - PopeyeINeverChangesMyAltitude
+    - PopeyeTheSailor67ADateToSkate
+    - customers_wanted
+    - Popeye_the_Sailor_Meets_Aladdin_and_His_Wonderful_Lamp
+    - popeye_shuteye_popeye
+    - popeye-big-bad-sindbad-1952
+    - popeye_the_sailor_ancient_fantasy
+    - Popeye_Floor_Flusher_1954
+    - popeye_taxi-turvey
+    - Popeye_BrideandGloom
+    - Popeye_Greek_Mirthology_1954
+    - popeye_fright_to_the_finish
+    - popeye_private_eye_popeye
+    - Popeye_Gopher_Spinach_1954_871
+    - PopeyeCookinWithGags_201605
+    - Popeye_forPresident
+    - Popeye_Out_of_the_Punch_1956
+    - Popeye_Assault_and_Flattery_1956
+    - insect_to_injury
+    - Popeye_Parlez_Vous_Woo_1956
+    - haul_in_one
+    - Popeye_Nearlyweds
+    - popeye-the-crystal-brawl-1957_202605
+    - popeye_patriotic_popeye
+    - spree_lunch
+    - SpookySwabs
+    - Fiddlesticks1930UbIwerks
+    - FlyingFists1930UbIwerks
+    - TheVillageBarber1930UbIwerks
+    - LittleOrphanWillie1930FlipTheFrogSoundCartoon
+    - TheCuckooMurderCase1930UbIwerks
+    - PuddlePranks1930UbIwerks
+    - BettyBoopDizzyDishes1930
+    - BettyBoopBarnacleBill1930
+    - BettyBoopMysteriousMose1930
+    - doubledare-vhs
+    - double-dare-2000-february-7-2000-hot-spots-vs.-polyester-monkeys
+  expand_files: true
+  limit: 73
+bumpers:
+  copy:
+    - "after these messages we will be right back with the good one."
+    - "no adverts. the cartoons were only ever twenty minutes long."
+    - "this tape was labelled saturday. nobody wrote the year."
+    - "[kids]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0
