@@ -1,0 +1,198 @@
+{
+  "engine": 2,
+  "channel": "films",
+  "version": 1,
+  "items": [
+    {
+      "id": "salems-lot-1979_202411",
+      "mp4": "Salems Lot 1979.mp4",
+      "duration": 10983,
+      "title": "Salems Lot 1979",
+      "year": "1979"
+    },
+    {
+      "id": "dawn-of-the-dead-1978_202512",
+      "mp4": "Dawn Of The Dead 1978.ia.mp4",
+      "duration": 9294,
+      "title": "Dawn Of The Dead 1978",
+      "year": "1978"
+    },
+    {
+      "id": "utopia",
+      "mp4": "Utopia.mp4",
+      "duration": 8519,
+      "title": "utopia",
+      "year": "1951"
+    },
+    {
+      "id": "ThiefOfBagdad1924",
+      "mp4": "ThiefofBagdad1924_512kb.mp4",
+      "duration": 8374,
+      "title": "Thief of Bagdad",
+      "year": "1924"
+    },
+    {
+      "id": "rosemarys-baby_202105",
+      "mp4": "Rosemary's Baby.mp4",
+      "duration": 8233,
+      "title": "Rosemary's Baby",
+      "year": "1968"
+    },
+    {
+      "id": "ptp_the-ten-commandments_cecil-b-demille_blu-ray_x264_mkv_720p_180770",
+      "mp4": "The.Ten.Commandments.1923.720p.BluRay.x264-GABE.mp4",
+      "duration": 8172,
+      "title": "The Ten Commandments / Blu-ray / x264 / MKV / 720p / Commentary",
+      "year": "1923"
+    },
+    {
+      "id": "till_the_clouds_roll_by",
+      "mp4": "till_the_clouds_roll_by.mp4",
+      "duration": 8108,
+      "title": "Till The Clouds Roll By",
+      "year": "1946"
+    },
+    {
+      "id": "FairbanksRobinHood1922",
+      "mp4": "FairbanksRobinHood1922/FairbanksRobinHood1922_256kb.mp4",
+      "duration": 7966,
+      "title": "Robin Hood",
+      "year": "1922"
+    },
+    {
+      "id": "the-grapes-of-wrath-1940",
+      "mp4": "The Grapes Of Wrath (1940).mp4",
+      "duration": 7785,
+      "title": "The Grapes Of Wrath ( 1940)",
+      "year": "1940"
+    },
+    {
+      "id": "Breaking_With_Old_Ideas",
+      "mp4": "Breaking_With_Old_Ideas.mp4",
+      "duration": 7661,
+      "title": "Breaking with Old Ideas",
+      "year": "1975"
+    },
+    {
+      "id": "mclintok_widescreen",
+      "mp4": "McLintock.mp4",
+      "duration": 7607,
+      "title": "McLintock!",
+      "year": "1963"
+    },
+    {
+      "id": "meet_john_doe",
+      "mp4": "meet_john_doe.mp4",
+      "duration": 7371,
+      "title": "Meet John Doe",
+      "year": "1941"
+    },
+    {
+      "id": "spirits-of-the-dead-1968",
+      "mp4": "Spirits of the Dead 1968.mp4",
+      "duration": 7285,
+      "title": "Spirits Of The Dead 1968",
+      "year": "1968"
+    },
+    {
+      "id": "penny_serenade",
+      "mp4": "penny_serenade.mp4",
+      "duration": 7147,
+      "title": "Penny Serenade",
+      "year": "1941"
+    },
+    {
+      "id": "song_at_midnight",
+      "mp4": "song_at_midnight.mp4",
+      "duration": 7087,
+      "title": "Song at Midnight (夜半歌聲)",
+      "year": "1937"
+    },
+    {
+      "id": "cco_swordoflancelot",
+      "mp4": "ccoPublicDomainSword_of_Lancelot.mp4",
+      "duration": 7005,
+      "title": "Sword of Lancelot",
+      "year": "1963"
+    },
+    {
+      "id": "Martha_Ivers_movie",
+      "mp4": "Strange_Love_Martha_Ivers.mp4",
+      "duration": 6949,
+      "title": "Strange Love of Martha Ivers",
+      "year": "1946"
+    },
+    {
+      "id": "ganja.and.-hess.-1973.1080p.-blu-ray.-h-264.-aac-rarbg",
+      "mp4": "Ganja.and.Hess.1973.1080p.BluRay.H264.AAC-RARBG.ia.mp4",
+      "duration": 6804,
+      "title": "Ganja and Hess (1973)1080p",
+      "year": "1973"
+    },
+    {
+      "id": "Cyrano_DeBergerac",
+      "mp4": "Cyrano_De_Bergerac.mp4",
+      "duration": 6773,
+      "title": "Cyrano De Bergerac",
+      "year": "1950"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "films-bumper-0",
+      "slides": [
+        {
+          "text": "one feature. no interruptions. that is the whole offer."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "films-bumper-1",
+      "slides": [
+        {
+          "text": "the print is what the archive had. we are not improving it."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "films-bumper-2",
+      "slides": [
+        {
+          "text": "silent, black and white, or badly dubbed. all three are period detail."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "films-bumper-3",
+      "slides": [
+        {
+          "text": "[films]"
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "films-bumper-4",
+      "slides": [
+        {
+          "text": "the credits are part of the film. stay for them."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "films-bumper-5",
+      "slides": [
+        {
+          "text": "a tape recorded off a tape, and still the best copy that survived."
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

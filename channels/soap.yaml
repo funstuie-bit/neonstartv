@@ -1,0 +1,43 @@
+id: soap
+name: SOAP
+color: "#FF7AC6"
+family: tv-series
+description: "American daytime serials with the adverts left where they fell: Dark Shadows from the first episode, All My Children 1985 and 1988, and scattered General Hospital, As The World Turns and Edge of Night tapes."
+logomark:
+  type: pixel
+  rows:
+    - ".cc..cc."
+    - "cccc.ccc"
+    - "cccc.ccc"
+    - ".cc..ccc"
+    - "..cccc.."
+    - ".cc..cc."
+    - "cccc.ccc"
+    - ".cc..cc."
+source:
+  # Expanded uploads: every playable file becomes a programme, capped at 600 (7 single tapes, All My Children 1985/1988, then Dark Shadows from episode 1).
+  identifiers:
+    - general-hospital-days-of-our-lives-ossie-ostrich-video-show-partial-qtq-9-04-10-85-fixed
+    - as-the-world-turns
+    - the-edge-of-night-eyewitness-news-oct-21-1983-wabc-tv-7-new-york-w-commercials
+    - capture-a-6274
+    - ABC_NYC_1991_All_My_children_With_Commercials
+    - AsTheWorldTurnsOctober1979Part1
+    - capture-a-6334
+    - capture-a-6337
+    - AllMyChildren1985Jan-Jun
+    - AllMyChildren1988JanThruMay10gb
+    - dark-shadows_202210
+  expand_files: true
+  limit: 600
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0
+bumpers:
+  copy:
+    - "the organ is still playing. we have not cut it."
+    - "yesterday's episode is not coming back. keep watching."
+    - "commercials included, because that is where the time went."
+    - "[soap]"
+    - "nobody is dead. they are only off contract."
+    - "the tape ran long. the scene ran longer."

@@ -1,6 +1,6 @@
 {
   "engine": 2,
-  "generatedAt": "2026-10-18T19:07:03Z",
+  "generatedAt": "2026-11-09T20:39:49Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
     {
@@ -99,6 +99,40 @@
           "v": 4,
           "manifest": "manifests/ephemera-theatre/v4.json",
           "details": "details/ephemera-theatre/v4.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "films",
+      "name": "FILMS",
+      "color": "#FFB000",
+      "family": "cinema",
+      "description": "Nineteen features out of the archive: silent spectacle, studio melodrama, a western or two and the kind of horror that was sold as a warning. One film per slot, no adverts, no restoration notes.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "..cccc..",
+          ".cc..cc.",
+          "cc.cc.cc",
+          "cccccccc",
+          "cc.cc.cc",
+          "cc.cc.cc",
+          "cccccccc",
+          "..cccc.."
+        ]
+      },
+      "stats": {
+        "items": 19,
+        "videoSeconds": 149123
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/films/v1.json",
+          "details": "details/films/v1.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -208,6 +242,40 @@
       ]
     },
     {
+      "id": "news",
+      "name": "NEWS",
+      "color": "#FF5C5C",
+      "family": "news",
+      "description": "Universal Newsreels and special releases, 1932 to 1967 — the century as it was sold to picture houses. Crisp narration, confident guesses and an occasional scoop reel.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "..cccc..",
+          ".cc..cc.",
+          "cc.cc.cc",
+          "cc.cc.cc",
+          "cc.cc.cc",
+          "cc.cc.cc",
+          ".cc..cc.",
+          "..cccc.."
+        ]
+      },
+      "stats": {
+        "items": 356,
+        "videoSeconds": 89375
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/news/v1.json",
+          "details": "details/news/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
       "id": "night-shift",
       "name": "NIGHT SHIFT",
       "color": "#4DE1FF",
@@ -269,6 +337,74 @@
           "v": 3,
           "manifest": "manifests/saturday-morning/v3.json",
           "details": "details/saturday-morning/v3.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "soap",
+      "name": "SOAP",
+      "color": "#FF7AC6",
+      "family": "tv-series",
+      "description": "American daytime serials with the adverts left where they fell: Dark Shadows from the first episode, All My Children 1985 and 1988, and scattered General Hospital, As The World Turns and Edge of Night tapes.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          ".cc..cc.",
+          "cccc.ccc",
+          "cccc.ccc",
+          ".cc..ccc",
+          "..cccc..",
+          ".cc..cc.",
+          "cccc.ccc",
+          ".cc..cc."
+        ]
+      },
+      "stats": {
+        "items": 600,
+        "videoSeconds": 808746
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/soap/v1.json",
+          "details": "details/soap/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "name": "SPACE",
+      "color": "#7FB2FF",
+      "family": "science",
+      "description": "Apollo press conferences, 16mm onboard film and mission-control loops, plus a shuttle film narrated by William Shatner. The moon landing as a paperwork exercise.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "....cc..",
+          "...cccc.",
+          "...cccc.",
+          "..cccccc",
+          "..cccccc",
+          "...cccc.",
+          "..c.cc.c",
+          ".c...c.."
+        ]
+      },
+      "stats": {
+        "items": 19,
+        "videoSeconds": 96102
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/space/v1.json",
+          "details": "details/space/v1.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
