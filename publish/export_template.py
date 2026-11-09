@@ -14,7 +14,7 @@ import shutil
 import sys
 
 # Directories that belong to an instance, not to the released template.
-EXCLUDED_DIRS = {"channels", "data", "dist", ".cache", ".git", "__pycache__"}
+EXCLUDED_DIRS = {"channels", "data", "dist", ".cache", ".git", ".omp", "__pycache__"}
 EXCLUDED_SUFFIXES = (".pyc",)
 # The instance's own branding is replaced with a fresh one.
 EXCLUDED_FILES = {"site.yaml"}
