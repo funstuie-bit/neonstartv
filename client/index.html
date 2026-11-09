@@ -53,7 +53,7 @@
 
   <main id="app" class="app app--guide">
     <div class="stage stage--guide">
-      <div class="stage-video-col">
+      <div class="stage-video-col" id="videoCol">
         <div class="stage-video-wrap" id="videoWrap">
           <video class="stage-video" id="video" playsinline preload="none"></video>
 
@@ -116,6 +116,7 @@
           <button type="button" class="bbtn bbtn-outline" id="rewBtn" title="rewind 30 seconds (R)">↺ 30</button>
           <button type="button" class="bbtn bbtn-outline live-btn" id="liveBtn" title="return to the live edge (L)"><span class="live-dot"></span>LIVE</button>
           <span class="behind" id="behind" hidden>−0:00</span>
+          <button type="button" class="bbtn bbtn-outline fs-btn" id="fsBtn" aria-pressed="false" title="fullscreen (V) — Esc leaves">⛶ FULL</button>
           <button type="button" class="bbtn bbtn-outline fx-btn" id="staticBtn" aria-pressed="false" title="CRT snow overlay (S)">STATIC OFF</button>
           <button type="button" class="bbtn bbtn-outline fx-btn" id="favFilter" aria-pressed="false" title="show favourite channels only">★ FAVS</button>
           <span class="guide-ctrl-url">NEONSTAR TV</span>

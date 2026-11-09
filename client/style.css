@@ -779,3 +779,19 @@ button{font:inherit;color:inherit}
   .dial-osd{top:8px;right:8px;padding:5px 9px}
   .dial-osd-num{font-size:20px}
 }
+
+/* fullscreen: the whole video column goes fullscreen, not just the picture, so the
+   transport row stays on screen; Esc is the browser's own exit and our handler
+   leaves it alone. The FULL button flips to EXIT for pointer-only viewers. */
+.stage-video-col:fullscreen,
+.stage-video-col:-webkit-full-screen{background:#000;width:100%;height:100%}
+.stage-video-col:fullscreen .stage-video-wrap,
+.stage-video-col:-webkit-full-screen .stage-video-wrap{
+  padding-top:0;height:auto;aspect-ratio:auto;flex:1 1 auto;min-height:0}
+.stage-video-col:fullscreen .stage-guide-controls,
+.stage-video-col:-webkit-full-screen .stage-guide-controls{
+  flex:0 0 auto;background:#000;border-top:1px solid var(--border-color);padding:10px 16px;gap:10px}
+.stage-video-col:fullscreen .stage-branding,
+.stage-video-col:-webkit-full-screen .stage-branding{background:#000}
+.fs-btn[aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}
+.theme-neon .fs-btn[aria-pressed="true"]{color:var(--epg-yellow);border-color:var(--epg-yellow)}

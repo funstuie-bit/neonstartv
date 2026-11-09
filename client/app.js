@@ -1341,6 +1341,35 @@
     } else tuneIn();
   }
 
+  // Fullscreen takes the whole video column, not just the picture: the transport row
+  // is inside it, so the controls stay on screen and Esc (the browser's own) leaves.
+  // Browsers that refuse element fullscreen (iOS Safari) fall back to the native player.
+  const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function syncFullscreenUi() {
+    const on = isFullscreen();
+    const b = $("#fsBtn");
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "⛶ EXIT" : "⛶ FULL";
+    document.body.classList.toggle("is-fullscreen", on);
+  }
+  function enterNativeVideoFullscreen() {
+    const v = $("#video");
+    if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  }
+  function toggleFullscreen() {
+    if (isFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (exit) exit.call(document);
+      return;
+    }
+    const col = $("#videoCol");
+    const req = col.requestFullscreen || col.webkitRequestFullscreen;
+    if (!req) { enterNativeVideoFullscreen(); return; }
+    Promise.resolve(req.call(col)).catch(() => enterNativeVideoFullscreen());
+  }
+  $("#fsBtn").addEventListener("click", toggleFullscreen);
+  for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, syncFullscreenUi);
+
   $("#chUp").addEventListener("click", () => step(1));
   $("#chDown").addEventListener("click", () => step(-1));
   $("#stopBtn").addEventListener("click", () => setMode("standby"));
@@ -1369,7 +1398,7 @@
     if (/^[0-9]$/.test(k)) { e.preventDefault(); dialPush(k); return; }
     if ((k === "Backspace" || k === "Delete") && dialBuf) { e.preventDefault(); dialPush("del"); return; }
     if (k === "Enter" && dialBuf) { e.preventDefault(); dialCommit(); return; }
-    if (k === "Escape") { if (dialBuf) closeDial(); else openOverlay("guide"); return; }
+    if (k === "Escape") { if (isFullscreen()) return; if (dialBuf) closeDial(); else openOverlay("guide"); return; }
     if (k === "i" || k === "I") { toggleOsd(); return; }
     if (k === "s" || k === "S") { setStatic(!staticOn); return; }
     if (k === "f" || k === "F") { if (tuned) toggleFav(tuned.id); return; }
@@ -1377,15 +1406,12 @@
     if (k === "g" || k === "G") { openOverlay("guide"); return; }
     if (k === "r" || k === "R") { rewind(30); return; }
     if (k === "l" || k === "L") { goLive(); return; }
+    if (k === "v" || k === "V") { toggleFullscreen(); return; }
     if (mode === "standby") { tuneIn(); return; }
     if (k === "ArrowUp" || k === "ArrowDown") { e.preventDefault(); step(k === "ArrowUp" ? 1 : -1); }
     if (k === " ") { e.preventDefault(); togglePlay(); }
   });
-  $("#videoWrap").addEventListener("dblclick", () => {
-    const el = $("#videoWrap");
-    if (document.fullscreenElement) document.exitFullscreen();
-    else el.requestFullscreen && el.requestFullscreen().catch(() => {});
-  });
+  $("#videoWrap").addEventListener("dblclick", toggleFullscreen);
   $("#commentSend").addEventListener("click", postComment);
   $("#commentInput").addEventListener("keydown", (e) => { if (e.key === "Enter") postComment(); });
   for (const b of document.querySelectorAll(".header-nav-item")) b.addEventListener("click", () => openOverlay(b.dataset.nav));
