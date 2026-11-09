@@ -1,0 +1,51 @@
+id: films
+name: FILMS
+color: "#FFB000"
+family: cinema
+description: "Nineteen features out of the archive: silent spectacle, studio melodrama, a western or two and the kind of horror that was sold as a warning. One film per slot, no adverts, no restoration notes."
+logomark:
+  type: pixel
+  rows:
+    - "..cccc.."
+    - ".cc..cc."
+    - "cc.cc.cc"
+    - "cccccccc"
+    - "cc.cc.cc"
+    - "cc.cc.cc"
+    - "cccccccc"
+    - "..cccc.."
+source:
+  # Sourced by hand from archive.org features; one programme per item (preferred MP4).
+  identifiers:
+    - salems-lot-1979_202411
+    - dawn-of-the-dead-1978_202512
+    - utopia
+    - ThiefOfBagdad1924
+    - rosemarys-baby_202105
+    - ptp_the-ten-commandments_cecil-b-demille_blu-ray_x264_mkv_720p_180770
+    - till_the_clouds_roll_by
+    - FairbanksRobinHood1922
+    - the-grapes-of-wrath-1940
+    - Breaking_With_Old_Ideas
+    - mclintok_widescreen
+    - meet_john_doe
+    - spirits-of-the-dead-1968
+    - penny_serenade
+    - song_at_midnight
+    - cco_swordoflancelot
+    - Martha_Ivers_movie
+    - ganja.and.-hess.-1973.1080p.-blu-ray.-h-264.-aac-rarbg
+    - Cyrano_DeBergerac
+  expand_files: false
+  limit: 19
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0
+bumpers:
+  copy:
+    - "one feature. no interruptions. that is the whole offer."
+    - "the print is what the archive had. we are not improving it."
+    - "silent, black and white, or badly dubbed. all three are period detail."
+    - "[films]"
+    - "the credits are part of the film. stay for them."
+    - "a tape recorded off a tape, and still the best copy that survived."
