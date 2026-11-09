@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "nite",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "OutofThi1954",
@@ -19,25 +19,25 @@
       "id": "celebrity_deathmatch_season1",
       "mp4": "S01E00 - Pilot Episodes [dummy].mp4",
       "duration": 1112,
-      "title": "S01E00 - Pilot Episodes [dummy]"
+      "title": "S01E00 - Pilot Episodes"
     },
     {
       "id": "celebrity_deathmatch_season1",
       "mp4": "S01E01 - Episode 01 [dummy].mp4",
       "duration": 1278,
-      "title": "S01E01 - Episode 01 [dummy]"
+      "title": "S01E01 - Episode 01"
     },
     {
       "id": "celebrity_deathmatch_season1",
       "mp4": "S01E02 - Episode 02 [dummy].mp4",
       "duration": 1276,
-      "title": "S01E02 - Episode 02 [dummy]"
+      "title": "S01E02 - Episode 02"
     },
     {
       "id": "celebrity_deathmatch_season1",
       "mp4": "S01E03 - Episode 03 [dummy].mp4",
       "duration": 1293,
-      "title": "S01E03 - Episode 03 [dummy]"
+      "title": "S01E03 - Episode 03"
     },
     {
       "id": "celebrity_deathmatch_season1",
