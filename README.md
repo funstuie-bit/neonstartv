@@ -74,6 +74,7 @@ media player. Tune in, then:
 | `L`, `LIVE` | jump back to the live edge of the shared clock |
 | `I` | on-screen display: channel, now, next, position |
 | `S`, `STATIC` | CRT snow and scanlines over the picture |
+| `V`, `⛶ FULL` | fullscreen the player; the transport row stays on screen, `Esc` (or `⛶ EXIT`) leaves |
 | `F`, `☆` | favourite the channel; `★ FAVS` filters the guide to favourites |
 | `G` / `Esc` | open the guide overlay |
 
