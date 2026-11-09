@@ -610,6 +610,19 @@ class TextCleaningTests(unittest.TestCase):
     def test_reel_number_with_embedded_letters_is_not_treated_as_junk(self):
         self.assertEqual(build.clean_title("Medic 123a", "medic-123a"), "Medic 123a")
 
+    def test_expanded_file_title_drops_uploader_tags(self):
+        self.assertEqual(build.file_title("S01E04 - Episode 04 [dummy].mp4"), "S01E04 - Episode 04")
+        self.assertEqual(build.file_title("S02E03 - Episode 15 [subtitled].mp4"), "S02E03 - Episode 15")
+        self.assertEqual(build.file_title("S03E18 - Episode 51 [no end credits].mp4"), "S03E18 - Episode 51")
+        self.assertEqual(build.file_title("S02E04 - Episode 16 [DUAL AUDIO].mp4"), "S02E04 - Episode 16")
+
+    def test_expanded_file_title_keeps_a_content_warning(self):
+        # "[incomplete]" is not encoding noise: the viewer should know the tape is short
+        self.assertEqual(build.file_title("S02E07 - Episode 19 [incomplete].mp4"), "S02E07 - Episode 19 [incomplete]")
+
+    def test_expanded_file_title_still_falls_back_for_junk_names(self):
+        self.assertEqual(build.file_title("000625 1.mp4", "reel-000625"), "reel 000625")
+
 
 if __name__ == "__main__":
     unittest.main()

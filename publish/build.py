@@ -169,6 +169,11 @@ _WS_RE = re.compile(r"\s+")
 _MEDIA_EXT_RE = re.compile(r"\s*\.(mp4|m4v|mkv|mov|avi|wmv|webm|ogv|mpe?g)\s*$", re.I)
 # a bare reel number, optionally with one trailing letter (e.g. "000627h")
 _JUNK_TITLE_RE = re.compile(r"[\d\s._-]*\d[\d\s._-]*[a-z]?", re.I)
+# Uploaders tag re-encodes and dubs in square brackets, so an expanded programme
+# would be titled "S01E04 - Episode 04 [dummy]". The tag describes the *file*, not
+# the programme: drop it. Content warnings ("[incomplete]") stay — a viewer wants
+# to know the rip is short.
+_NOISE_TAG_RE = re.compile(r"\s*\[(?:dummy|dual audio|subtitled|no end credits)\]\s*", re.I)
 
 
 def clean_text(value, limit=1200):
@@ -602,6 +607,17 @@ def platform_bumps(platform_id, copy=None):
     ]
 
 
+def file_title(name, identifier=""):
+    """Title for one video file inside an expanded item.
+
+    The file name is the only metadata a multi-file upload gives a programme, so it
+    is used, minus its media extension and minus uploader tags about the encoding.
+    Dates and bare reel numbers still fall back to the identifier.
+    """
+    stem = re.sub(r"\.[^.]+$", "", name)
+    return clean_title(_NOISE_TAG_RE.sub(" ", stem), identifier)
+
+
 def entries_for_item(identifier, meta, channel):
     """Return ``(items, details, warnings)`` for one archive.org item.
 
@@ -625,12 +641,11 @@ def entries_for_item(identifier, meta, channel):
     warnings = []
     items, details = [], []
     for name, length in files:
-        stem = re.sub(r"\.[^.]+$", "", name)
         items.append({
             "id": identifier,
             "mp4": name,
             "duration": int(round(length)),
-            "title": clean_title(stem, identifier),
+            "title": file_title(name, identifier),
         })
         detail = {"description": clean_text(md.get("description"))}
         licenseurl = _text(md.get("licenseurl"))
