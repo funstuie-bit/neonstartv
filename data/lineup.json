@@ -1,6 +1,6 @@
 {
   "engine": 2,
-  "generatedAt": "2026-11-09T21:29:18Z",
+  "generatedAt": "2026-11-11T02:36:42Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
     {
@@ -96,9 +96,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/90s/v2.json",
-          "details": "details/90s/v2.json",
+          "v": 3,
+          "manifest": "manifests/90s/v3.json",
+          "details": "details/90s/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -708,9 +708,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/nite/v2.json",
-          "details": "details/nite/v2.json",
+          "v": 3,
+          "manifest": "manifests/nite/v3.json",
+          "details": "details/nite/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -776,9 +776,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/rrun/v2.json",
-          "details": "details/rrun/v2.json",
+          "v": 3,
+          "manifest": "manifests/rrun/v3.json",
+          "details": "details/rrun/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
