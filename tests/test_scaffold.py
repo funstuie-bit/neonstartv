@@ -51,6 +51,10 @@ class InitTests(TempDirTestCase):
         self.assertTrue(channel["bumper_copy"])
         self.assertTrue(any(line.startswith("[") for line in channel["bumper_copy"]))
 
+        platform = build.load_platform(self.path("channels"))
+        self.assertEqual(platform["music"], ["assets/bumpers/music/*.mp3"])
+        self.assertIsNone(platform["copy"])
+
     def test_starter_logomark_is_a_square_pixel_grid(self):
         init.scaffold(self.tmp, "My TV")
         channel = build.load_channels(self.path("channels"))[0]

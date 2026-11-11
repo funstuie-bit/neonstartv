@@ -2,8 +2,10 @@
 """Scaffold a fresh NeonStarTV instance in one command.
 
 ``python3 publish/init.py --dir my-tv --name "My TV"`` writes a minimal
-``site.yaml`` (the branding) and a single query channel (``channels/first-channel.yaml``)
-that starts baking something watchable immediately. Existing files are never
+``site.yaml`` (the branding), a single query channel
+(``channels/first-channel.yaml``) that starts baking something watchable
+immediately, and ``channels/_platform.yaml`` pointing the station IDs at the
+bundled music pool. Existing files are never
 overwritten, so it is safe to re-run.
 """
 
@@ -12,6 +14,7 @@ import os
 import sys
 
 STARTER_CHANNEL_ID = "first-channel"
+PLATFORM_FILE = "_platform.yaml"
 
 
 # The instance configuration read by publish/build.py. Keep this in sync with
@@ -59,6 +62,15 @@ schedule:
   start_index: 0
 """
 
+# Network-level station IDs. Copy is omitted so the baker's generic defaults
+# apply; the music glob is explicit because a fresh checkout ships the pool.
+PLATFORM_TEMPLATE = """\
+# Network-level station IDs between channels.
+# See docs/authoring-channels.md for copy and music.
+bumps:
+  music: assets/bumpers/music/*.mp3
+"""
+
 CHANNEL_NAME = "PRELINGER CLASSICS"
 CHANNEL_COLOR = "#FF6B00"
 CHANNEL_DESCRIPTION = (
@@ -96,6 +108,11 @@ def render_site(name):
     return SITE_TEMPLATE.format(name=_quote(name))
 
 
+def render_platform():
+    """Return the text of a fresh platform bumper file."""
+    return PLATFORM_TEMPLATE
+
+
 def render_channel():
     """Return the text of the starter channel file."""
     rows = "\n".join('    - "%s"' % row for row in CHANNEL_LOGOMARK_ROWS)
@@ -120,7 +137,7 @@ def _write_if_absent(path, text):
 
 
 def scaffold(directory, name):
-    """Create the starter tree under ``directory``; return ``(site, channel)`` pairs.
+    """Create the starter tree under ``directory``; return ``(path, written)`` pairs.
 
     Each pair is ``(path, written)`` where ``written`` is False when an existing
     file was left untouched.
@@ -131,10 +148,12 @@ def scaffold(directory, name):
 
     site_path = os.path.join(directory, "site.yaml")
     channel_path = os.path.join(channels_dir, STARTER_CHANNEL_ID + ".yaml")
+    platform_path = os.path.join(channels_dir, PLATFORM_FILE)
 
     return [
         (site_path, _write_if_absent(site_path, render_site(name))),
         (channel_path, _write_if_absent(channel_path, render_channel())),
+        (platform_path, _write_if_absent(platform_path, render_platform())),
     ]
 
 
