@@ -94,7 +94,20 @@ bumps:
   copy:
     - "you are watching NEONSTAR TV."
     - "keep the tape rolling."
+  music: assets/bumpers/music/*.mp3
 ```
+
+`bumps.music` is one glob or a list of globs, resolved relative to the checkout
+root. Every file must live under `assets/bumpers/music/` (the client prefixes that
+directory automatically); paths outside it are ignored with a warning, as is a
+glob that matches nothing. Matches are sorted, and each track's title comes from
+its filename with a leading `01 - ` track number removed.
+
+Platform music plays under both halves of a break: it beds the channel-side
+station ID as well as the platform ID. A channel that sets its own
+`bumpers.music` uses that pool on the channel side and the platform pool on the
+platform side. Music files are copied into `dist/assets/` by `make dist` and
+served with Range support, like every other asset.
 
 ## One item, many recordings
 

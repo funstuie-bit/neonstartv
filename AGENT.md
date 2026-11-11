@@ -264,6 +264,10 @@ archive.org is not something the baker can do for you.
 * **Bake refuses the file.** `id` must equal the filename stem, and you need
   exactly one of `query`/`identifiers`; `limit` must be a positive int; `number`
   must be a positive int and must not duplicate another channel's.
+* **No music in breaks.** The `bumpers.music` glob matched nothing, or matched
+  files outside `assets/bumpers/music/`; the baker warns and leaves the break
+  silent. Globs are relative to the checkout root, and every file must sit under
+  that served music directory.
 * **`--offline` fails.** The cache (`--cache`, default `.cache`) has no entry yet;
   bake once online, or point `--cache` at a warmed cache.
 

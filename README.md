@@ -104,6 +104,9 @@ channel's own `bumpers.copy` list, or from the platform pool — and optionally 
 **block break** with an `UP NEXT` card. Those are scheduled deterministically from
 the same clock and the channel seed, so every viewer sees the same card at the same
 moment. Channels that define no `bumpers` block simply play their items back to back.
+Breaks can carry music from `assets/bumpers/music/`; the platform pool beds both
+halves of a station ID, and a channel can point at its own tracks with
+`bumpers.music`.
 
 Because every channel is anchored and advanced from the same wall clock, the
 guide is deterministic — given the current time, there is exactly one correct

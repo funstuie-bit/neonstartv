@@ -10,3 +10,5 @@ bumps:
     - "coming to you from somewhere with a lot of shelving."
     - "keep the tape rolling."
     - "NEONSTAR TV — this is the channel for people who never threw anything out."
+  # Served under assets/bumpers/music/; glob is relative to the checkout root.
+  music: assets/bumpers/music/*.mp3
