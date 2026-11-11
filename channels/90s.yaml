@@ -1,8 +1,9 @@
 id: 90s
 name: 90S
+number: 3
 color: "#C6FF00"
-family: mtv
-description: "Films and television from the 1990s, with the tape artefacts left in."
+family: tv-series
+description: "The 1990s on television: network dramas, sitcoms, sci-fi and the last great Saturday-morning blocks."
 logomark:
   type: pixel
   rows:
@@ -15,21 +16,97 @@ logomark:
     - "cccccc.."
     - "........"
 source:
-  # Ported from latefeetv 90S playlist(s); order preserved.
+  # One recording per item, in broadcast order. Multi-disc uploads yield their
+  # first playable part; the identifiers carry the full tape.
   identifiers:
+    - the-flash-1990-complete-tv-series-thegoodone
+    - northern-exposure-season-1
+    - the-ben-stiller-show-complete-series
+    - seaquest-dsv
+    - nypd-blue-s01-dvdrip
+    - babylon-5-season-1
+    - star-trek-voyager-1995
+    - newsradio-1995-99
+    - sliders-1-1
+    - madtv-s-01-e-10
+    - moesha-season-1-202312
+    - smart-guy-s-01-e-01-pilot
+    - king-of-the-hill-s-01.-e-01-pilot
+    - la-femme-nikita-1997-complete-series
     - celebrity_deathmatch_season1
-    - Vintage_Commercials_Advertisements_80s
-    - gov.ntis.ava18245vnb1
-    - gov.dod.dimoc.504496
-    - Windows4
-    - Storages98
-  expand_files: true
-  limit: 10
+    - popular-1999-2001
+    - shasta_mcnasty
+    - that-70s-show-season-1
+    - walking-with-dinosaurs
+    - queer-as-folk
+  overrides:
+    the-flash-1990-complete-tv-series-thegoodone:
+      title: "The Flash"
+      year: 1990
+    northern-exposure-season-1:
+      title: "Northern Exposure"
+      year: 1990
+    the-ben-stiller-show-complete-series:
+      title: "The Ben Stiller Show"
+      year: 1992
+    seaquest-dsv:
+      title: "SeaQuest DSV"
+      year: 1993
+    nypd-blue-s01-dvdrip:
+      title: "NYPD Blue"
+      year: 1993
+    babylon-5-season-1:
+      title: "Babylon 5"
+      year: 1993
+    star-trek-voyager-1995:
+      title: "Star Trek: Voyager"
+      year: 1995
+    newsradio-1995-99:
+      title: "NewsRadio"
+      year: 1995
+    sliders-1-1:
+      title: "Sliders"
+      year: 1995
+    madtv-s-01-e-10:
+      title: "MADtv"
+      year: 1995
+    moesha-season-1-202312:
+      title: "Moesha"
+      year: 1996
+    smart-guy-s-01-e-01-pilot:
+      title: "Smart Guy"
+      year: 1997
+    king-of-the-hill-s-01.-e-01-pilot:
+      title: "King of the Hill"
+      year: 1997
+    la-femme-nikita-1997-complete-series:
+      title: "La Femme Nikita"
+      year: 1997
+    celebrity_deathmatch_season1:
+      title: "Celebrity Deathmatch"
+      year: 1998
+    popular-1999-2001:
+      title: "Popular"
+      year: 1999
+    shasta_mcnasty:
+      title: "Shasta McNasty"
+      year: 1999
+    that-70s-show-season-1:
+      title: "That '70s Show"
+      year: 1998
+    walking-with-dinosaurs:
+      title: "Walking with Dinosaurs"
+      year: 1999
+    queer-as-folk:
+      title: "Queer as Folk"
+      year: 1999
+  expand_files: false
+  limit: 20
 bumpers:
   copy:
-    - "the decade is a font choice and a colour grade."
-    - "the video has aged. the song has not."
-    - "somebody left this on a tape and labelled it."
+    - "must-see TV, if you were home."
+    - "the credits are long enough to make a cup of tea."
+    - "another tape from the shelf."
     - "[decade]"
 schedule:
   anchor: 2026-01-01T00:00:00Z

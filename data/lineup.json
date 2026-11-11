@@ -1,6 +1,6 @@
 {
   "engine": 2,
-  "generatedAt": "2026-11-11T05:49:14Z",
+  "generatedAt": "2026-11-11T08:45:14Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
     {
@@ -43,8 +43,8 @@
       "number": 2,
       "name": "80S",
       "color": "#FF4FD8",
-      "family": "mtv",
-      "description": "Films and television from the 1980s, back when everything was lit for a VHS dub.",
+      "family": "tv-series",
+      "description": "Prime-time television from the 1980s: cop shows, sitcoms, miniseries and after-school adventures.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -59,14 +59,14 @@
         ]
       },
       "stats": {
-        "items": 9,
-        "videoSeconds": 15059
+        "items": 20,
+        "videoSeconds": 50100
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/80s/v1.json",
-          "details": "details/80s/v1.json",
+          "v": 5,
+          "manifest": "manifests/80s/v5.json",
+          "details": "details/80s/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -78,8 +78,8 @@
       "number": 3,
       "name": "90S",
       "color": "#C6FF00",
-      "family": "mtv",
-      "description": "Films and television from the 1990s, with the tape artefacts left in.",
+      "family": "tv-series",
+      "description": "The 1990s on television: network dramas, sitcoms, sci-fi and the last great Saturday-morning blocks.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -94,14 +94,14 @@
         ]
       },
       "stats": {
-        "items": 10,
-        "videoSeconds": 12570
+        "items": 20,
+        "videoSeconds": 53422
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/90s/v3.json",
-          "details": "details/90s/v3.json",
+          "v": 8,
+          "manifest": "manifests/90s/v8.json",
+          "details": "details/90s/v8.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -113,8 +113,8 @@
       "number": 4,
       "name": "Y2K",
       "color": "#00FFD0",
-      "family": "mtv",
-      "description": "Turn-of-the-millennium films and television: the future, as imagined with a font.",
+      "family": "tv-series",
+      "description": "Television from the turn of the millennium: reality TV, sitcoms, sci-fi and the decade's new voices.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -129,14 +129,14 @@
         ]
       },
       "stats": {
-        "items": 10,
-        "videoSeconds": 15759
+        "items": 20,
+        "videoSeconds": 51770
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/y2k/v1.json",
-          "details": "details/y2k/v1.json",
+          "v": 4,
+          "manifest": "manifests/y2k/v4.json",
+          "details": "details/y2k/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1362,6 +1362,111 @@
           "v": 1,
           "manifest": "manifests/xfile/v1.json",
           "details": "details/xfile/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "british",
+      "number": 40,
+      "name": "BRITISH",
+      "color": "#C8102E",
+      "family": "tv-series",
+      "description": "EastEnders to The Bill, Corrie to Fawlty: British television with the ad breaks missing and the tape hiss intact.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "c..cc..c",
+          ".c.cc.c.",
+          "..cccc..",
+          "cccccccc",
+          "cccccccc",
+          "..cccc..",
+          ".c.cc.c.",
+          "c..cc..c"
+        ]
+      },
+      "stats": {
+        "items": 33,
+        "videoSeconds": 125780
+      },
+      "versions": [
+        {
+          "v": 2,
+          "manifest": "manifests/british/v2.json",
+          "details": "details/british/v2.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "mtv-80s",
+      "number": 41,
+      "name": "MTV 80S",
+      "color": "#FF4FD8",
+      "family": "mtv",
+      "description": "Music television from the 1980s: MTV, VH1, Headbangers Ball and the golden age of the music-video block.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "m.....m.",
+          "mm...mm.",
+          "m.m.m.m.",
+          "m..m..m.",
+          "m.....m.",
+          "m.....m.",
+          "m.....m.",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 13,
+        "videoSeconds": 118479
+      },
+      "versions": [
+        {
+          "v": 2,
+          "manifest": "manifests/mtv-80s/v2.json",
+          "details": "details/mtv-80s/v2.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
+      "id": "mtv-90s",
+      "number": 42,
+      "name": "MTV 90S",
+      "color": "#C6FF00",
+      "family": "mtv",
+      "description": "Music television from the 1990s: MTV, VH1, Headbangers Ball and the last years of the music-video block.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "m.....m.",
+          "mm...mm.",
+          "m.m.m.m.",
+          "m..m..m.",
+          "m.....m.",
+          "m.....m.",
+          "m.....m.",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 13,
+        "videoSeconds": 118227
+      },
+      "versions": [
+        {
+          "v": 2,
+          "manifest": "manifests/mtv-90s/v2.json",
+          "details": "details/mtv-90s/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000

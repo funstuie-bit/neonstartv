@@ -37,6 +37,7 @@ not supported.
 | `source.limit`        | no       | Maximum programmes the channel emits (also caps items requested from a query). |
 | `source.sort`         | no       | archive.org sort expression, e.g. `'title asc'`.                         |
 | `source.exclude`      | no       | List of identifiers to skip even if the search returns them.             |
+| `source.overrides`    | no       | Per-identifier display fixes: `title` and/or four-digit `year`.          |
 | `skim.outS`           | no       | Whole-second outro point used to trim an item's tail (see bake rules).   |
 | `bumpers.copy`        | no       | Own-words bumper captions shown between items.                           |
 | `bumpers.music`       | no       | Glob for locally served bumper music, e.g. `assets/bumpers/music/*.mp3`. |
@@ -58,6 +59,24 @@ number: 4
 Numbers must be positive integers and unique — two channels claiming the same
 number abort the bake with both ids named. A channel's number does not affect its
 schedule; it only decides the dial position.
+
+Archive.org items often lack a real release year, and upload titles leak rip
+metadata into the guide. `source.overrides` fixes the displayed title and year
+without changing the source or the media URL:
+
+```yaml
+source:
+  identifiers:
+    - saved-by-the-bell-s-1e-4-network-version-ltv-2-ntsc
+  overrides:
+    saved-by-the-bell-s-1e-4-network-version-ltv-2-ntsc:
+      title: "Saved by the Bell"
+      year: 1989
+```
+
+Keys must appear in `source.identifiers`; unknown identifiers abort the bake.
+Each override accepts only `title` and/or `year`; a title must be non-blank and a
+year must be four digits. Omitted fields keep the archive values.
 
 ## Pixel logomarks
 

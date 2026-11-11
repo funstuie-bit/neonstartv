@@ -2,8 +2,8 @@ id: y2k
 name: Y2K
 number: 4
 color: "#00FFD0"
-family: mtv
-description: "Turn-of-the-millennium films and television: the future, as imagined with a font."
+family: tv-series
+description: "Television from the turn of the millennium: reality TV, sitcoms, sci-fi and the decade's new voices."
 logomark:
   type: pixel
   rows:
@@ -16,25 +16,97 @@ logomark:
     - "cccccc.."
     - "........"
 source:
-  # Ported from latefeetv Y2K playlist(s); order preserved.
+  # One recording per item, in broadcast order. Multi-disc uploads yield their
+  # first playable part; the identifiers carry the full tape.
   identifiers:
-    - double-dare-2000-february-7-2000-hot-spots-vs.-polyester-monkeys
-    - Internet99
-    - gov.dhs.usfa.fwc-602-03-dvd.3
-    - NASA_360_program1_HD
-    - NASA_360_program2_HD
-    - NASA_360_program3_HD
-    - NASA_360_program4_HD
-    - gov.dhs.fema.usfa.e202
-    - gov.dod.dimoc.806721
-    - Computer2001_2
+    - the-thick-of-it
+    - 01x01_202009
+    - yes-dear
+    - lizzie-mcguire-season-1
+    - the-office-2001
+    - a-nero-wolfe-mystery-s-01
+    - the-blue-planet_202601
+    - according-to-jim
+    - american-idol-season-1-episode-1-audition
+    - still-standing-season-1
+    - mythbusters-season-1
+    - TheApprenticeUSSeason1
+    - doctor-who-series-1-rose
+    - h2ojustaddwater2
+    - planetearth2006_202301
+    - 20250604_20250604_1031
+    - burn-notice
+    - deal-or-no-deal-s-02-e-190-2nd-april-2007
+    - the-inbetweeners-series1
+    - terminator-the-sarah-connor-chronicles
+  overrides:
+    the-thick-of-it:
+      title: "The Thick of It"
+      year: 2000
+    01x01_202009:
+      title: "Malcolm in the Middle"
+      year: 2000
+    yes-dear:
+      title: "Yes, Dear"
+      year: 2000
+    lizzie-mcguire-season-1:
+      title: "Lizzie McGuire"
+      year: 2001
+    the-office-2001:
+      title: "The Office"
+      year: 2001
+    a-nero-wolfe-mystery-s-01:
+      title: "A Nero Wolfe Mystery"
+      year: 2001
+    the-blue-planet_202601:
+      title: "The Blue Planet"
+      year: 2001
+    according-to-jim:
+      title: "According to Jim"
+      year: 2001
+    american-idol-season-1-episode-1-audition:
+      title: "American Idol"
+      year: 2002
+    still-standing-season-1:
+      title: "Still Standing"
+      year: 2002
+    mythbusters-season-1:
+      title: "MythBusters"
+      year: 2003
+    TheApprenticeUSSeason1:
+      title: "The Apprentice"
+      year: 2004
+    doctor-who-series-1-rose:
+      title: "Doctor Who: Rose"
+      year: 2005
+    h2ojustaddwater2:
+      title: "H2O: Just Add Water"
+      year: 2006
+    planetearth2006_202301:
+      title: "Planet Earth"
+      year: 2006
+    20250604_20250604_1031:
+      title: "Torchwood"
+      year: 2006
+    burn-notice:
+      title: "Burn Notice"
+      year: 2007
+    deal-or-no-deal-s-02-e-190-2nd-april-2007:
+      title: "Deal or No Deal"
+      year: 2007
+    the-inbetweeners-series1:
+      title: "The Inbetweeners"
+      year: 2008
+    terminator-the-sarah-connor-chronicles:
+      title: "Terminator: The Sarah Connor Chronicles"
+      year: 2008
   expand_files: false
-  limit: 10
+  limit: 20
 bumpers:
   copy:
-    - "the decade is a font choice and a colour grade."
-    - "the video has aged. the song has not."
-    - "somebody left this on a tape and labelled it."
+    - "the future arrived with a dial-up tone."
+    - "reality television before it knew what it was."
+    - "the logo is shiny. the picture is not."
     - "[decade]"
 schedule:
   anchor: 2026-01-01T00:00:00Z

@@ -155,6 +155,15 @@ class BuildItemTests(unittest.TestCase):
         self.assertIsNone(warning)
         self.assertEqual(item["outS"], 90)
 
+    def test_override_replaces_title_and_year(self):
+        meta = load_fixture("meta", "demo-item-a.json")
+        item, _, warning = build.build_item(
+            "demo-item-a", meta, override={"title": "Demo Item A (1989)", "year": "1989"}
+        )
+        self.assertIsNone(warning)
+        self.assertEqual(item["title"], "Demo Item A (1989)")
+        self.assertEqual(item["year"], "1989")
+
     def test_duration_must_be_int_positive(self):
         meta = {
             "metadata": {"title": "Zero"},
@@ -218,6 +227,55 @@ class ChannelValidationTests(unittest.TestCase):
                 "schedule": {"anchor": "2026-01-01T00:00:00Z", "start_index": 0}}
         with self.assertRaises(build.BakeError):
             build.normalize_channel("c", data, "c.yaml")
+
+    def test_overrides_are_normalized(self):
+        data = {
+            "id": "c", "name": "N", "color": "#fff",
+            "source": {
+                "identifiers": ["a"],
+                "overrides": {"a": {"title": "  Clean Title  ", "year": 1989}},
+            },
+            "schedule": {"anchor": "2026-01-01T00:00:00Z", "start_index": 0},
+        }
+        channel = build.normalize_channel("c", data, "c.yaml")
+        self.assertEqual(
+            channel["overrides"], {"a": {"title": "Clean Title", "year": "1989"}}
+        )
+
+    def test_overrides_must_name_a_channel_identifier(self):
+        data = {
+            "id": "c", "name": "N", "color": "#fff",
+            "source": {"identifiers": ["a"], "overrides": {"b": {"year": 1989}}},
+            "schedule": {"anchor": "2026-01-01T00:00:00Z", "start_index": 0},
+        }
+        with self.assertRaises(build.BakeError):
+            build.normalize_channel("c", data, "c.yaml")
+
+    def test_overrides_require_identifiers(self):
+        data = {
+            "id": "c", "name": "N", "color": "#fff",
+            "source": {"query": "q", "overrides": {"a": {"year": 1989}}},
+            "schedule": {"anchor": "2026-01-01T00:00:00Z", "start_index": 0},
+        }
+        with self.assertRaises(build.BakeError):
+            build.normalize_channel("c", data, "c.yaml")
+
+    def test_overrides_reject_bad_fields(self):
+        base = {
+            "id": "c", "name": "N", "color": "#fff",
+            "source": {"identifiers": ["a"]},
+            "schedule": {"anchor": "2026-01-01T00:00:00Z", "start_index": 0},
+        }
+        for spec in (
+            {"a": {"year": "89"}},
+            {"a": {"year": True}},
+            {"a": {"title": "   "}},
+            {"a": {"duration": 90}},
+            {"a": "1989"},
+        ):
+            data = dict(base, source={"identifiers": ["a"], "overrides": spec})
+            with self.assertRaises(build.BakeError):
+                build.normalize_channel("c", data, "c.yaml")
 
     def test_logomark_passthrough(self):
         data = {"id": "c", "name": "N", "color": "#fff", "source": {"query": "q"},

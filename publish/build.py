@@ -255,12 +255,13 @@ def _year_from(meta):
     return ""
 
 
-def build_item(identifier, meta, out_s=None):
+def build_item(identifier, meta, out_s=None, override=None):
     """Build ``(item, detail, warning)`` for one resolved archive.org item.
 
     ``item`` is ``None`` when the identifier must be skipped; ``warning`` then
     explains why.  ``warning`` may also be set while ``item`` is present, e.g.
-    when an unusable ``outS`` was dropped.
+    when an unusable ``outS`` was dropped.  ``override`` may supply a display
+    ``title`` and/or four-digit ``year`` when the upload's metadata is wrong.
     """
     files = meta.get("files") or []
     name, duration_float = archiveorg.pick_video(files)
@@ -279,6 +280,11 @@ def build_item(identifier, meta, out_s=None):
         "title": clean_title(md.get("title"), identifier),
         "year": _year_from(md),
     }
+    if override:
+        if override.get("title"):
+            item["title"] = override["title"]
+        if override.get("year"):
+            item["year"] = override["year"]
 
     warning = None
     if out_s is not None:
@@ -362,6 +368,65 @@ def bumper_audio(patterns, root, owner, warn):
     return audio
 
 
+def normalize_overrides(channel_id, source, identifiers):
+    """Validate optional per-identifier title/year display overrides."""
+    raw = source.get("overrides") or {}
+    if not isinstance(raw, dict):
+        raise BakeError("channel %s: source.overrides must be a mapping" % channel_id)
+    if raw and not identifiers:
+        raise BakeError(
+            "channel %s: source.overrides requires source.identifiers" % channel_id
+        )
+    overrides = {}
+    known = set(identifiers)
+    for key, spec in raw.items():
+        identifier = str(key)
+        if not isinstance(spec, dict) or not spec:
+            raise BakeError(
+                "channel %s: source.overrides.%s must be a mapping with title and/or year"
+                % (channel_id, identifier)
+            )
+        unknown = set(spec) - {"title", "year"}
+        if unknown:
+            raise BakeError(
+                "channel %s: source.overrides.%s has unknown field(s): %s"
+                % (channel_id, identifier, ", ".join(sorted(str(f) for f in unknown)))
+            )
+        if identifiers and identifier not in known:
+            raise BakeError(
+                "channel %s: source.overrides.%s is not in source.identifiers"
+                % (channel_id, identifier)
+            )
+        title = spec.get("title")
+        if title is not None:
+            if not isinstance(title, str) or not title.strip():
+                raise BakeError(
+                    "channel %s: source.overrides.%s.title must be a non-empty string"
+                    % (channel_id, identifier)
+                )
+            title = title.strip()
+        year = spec.get("year")
+        if year is not None:
+            if isinstance(year, bool) or not isinstance(year, (int, str)):
+                raise BakeError(
+                    "channel %s: source.overrides.%s.year must be a four-digit year"
+                    % (channel_id, identifier)
+                )
+            year = str(year).strip()
+            if not re.fullmatch(r"[0-9]{4}", year):
+                raise BakeError(
+                    "channel %s: source.overrides.%s.year must be a four-digit year"
+                    % (channel_id, identifier)
+                )
+        if title is None and year is None:
+            raise BakeError(
+                "channel %s: source.overrides.%s must set title and/or year"
+                % (channel_id, identifier)
+            )
+        overrides[identifier] = {"title": title, "year": year}
+    return overrides
+
+
 def normalize_channel(channel_id, data, path):
     if not isinstance(data, dict):
         raise BakeError("%s: channel file must be a mapping" % path)
@@ -399,6 +464,7 @@ def normalize_channel(channel_id, data, path):
     exclude = source.get("exclude") or []
     if isinstance(exclude, str):
         exclude = [exclude]
+    overrides = normalize_overrides(channel_id, source, [str(i) for i in identifiers])
 
     # A single archive.org item can hold many recordings (a whole series in one
     # upload). With expand_files each playable video file becomes its own programme.
@@ -456,6 +522,7 @@ def normalize_channel(channel_id, data, path):
         "logomark": data.get("logomark"),
         "query": query,
         "identifiers": [str(i) for i in identifiers],
+        "overrides": overrides,
         "limit": limit,
         "sort": source.get("sort"),
         "exclude": set(str(e) for e in exclude),
@@ -766,8 +833,11 @@ def entries_for_item(identifier, meta, channel):
     titled from the file name — which is how a whole-series-in-one-upload becomes
     a channel.
     """
+    override = channel.get("overrides", {}).get(identifier)
     if not channel["expandFiles"]:
-        item, detail, message = build_item(identifier, meta, out_s=channel["outS"])
+        item, detail, message = build_item(
+            identifier, meta, out_s=channel["outS"], override=override
+        )
         if item is None:
             return [], [], [message]
         return [item], [detail], ([message] if message else [])
@@ -781,6 +851,8 @@ def entries_for_item(identifier, meta, channel):
     warnings = []
     items, details = [], []
     series = series_title(md.get("title"), identifier)
+    if override and override.get("title"):
+        series = override["title"]
     for name, length in files:
         items.append({
             "id": identifier,
