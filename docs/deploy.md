@@ -77,7 +77,7 @@ fetched from archive.org and does not depend on your host's range support.
 ## Content types
 
 Serve `.json` as `application/json`, `.js` as `text/javascript`, `.woff2` as
-`font/woff2` and `.mp4` as `video/mp4`. The bundled server maps these
+`font/woff2` and `.mp4`/`.m4v` as `video/mp4`. The bundled server maps these
 explicitly. Most hosts infer them correctly from the file extension.
 
 ## Caching and updates

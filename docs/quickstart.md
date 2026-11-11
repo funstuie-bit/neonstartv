@@ -81,7 +81,7 @@ The baker skips any item without a playable `.mp4`/`.m4v` and a positive duratio
 warning on stderr as it goes. If a channel shows nothing:
 
 * **Query channel** — add `format:MPEG4` to the query.
-* **Single item** — pick an upload that actually carries an mp4 file.
+* **Single item** — pick an upload that actually carries a playable `.mp4`/`.m4v` file.
 * **One upload, many episodes** — set `source.expand_files: true` so each file
   becomes its own programme.
 * **Too few programmes** — `source.limit` caps the count; raise it.
