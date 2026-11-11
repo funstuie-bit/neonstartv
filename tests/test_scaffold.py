@@ -112,7 +112,7 @@ class InitTests(TempDirTestCase):
 
 def build_source_tree(root):
     """Create a synthetic repo tree exercising every exclusion rule."""
-    for rel in ("channels", "data", "dist", ".cache", ".git", ".omp", "__pycache__",
+    for rel in ("channels", "data", "dist", "releases", ".cache", ".git", ".omp", "__pycache__",
                 "client", "publish", "docs", "tests", "assets",
                 os.path.join("examples", "channels")):
         os.makedirs(os.path.join(root, rel), exist_ok=True)
@@ -120,10 +120,13 @@ def build_source_tree(root):
         "channels/mine.yaml": "id: mine\n",
         "data/lineup.json": "{}\n",
         "dist/index.html": "<html></html>\n",
+        "releases/20260101T000000Z/index.html": "<html></html>\n",
         ".cache/deadbeef.json": "{}\n",
         ".git/config": "[core]\n",
         ".omp/AGENTS.md": "# notes\n",
+        ".DS_Store": "junk\n",
         "publish/__pycache__/build.cpython-311.pyc": "bytecode",
+        "examples/.hyperframes/frame.png": "PNG\n",
         "client/app.js": "// app\n",
         "publish/build.py": "// build\n",
         "docs/quickstart.md": "# Quickstart\n",
@@ -156,9 +159,13 @@ class ExportTemplateTests(TempDirTestCase):
         export_template.export_tree(self.src, out, "Your TV")
 
         entries = set(os.listdir(out))
-        for excluded in ("channels", "data", "dist", ".cache", ".git", ".omp"):
+        for excluded in ("channels", "data", "dist", "releases", ".cache", ".git",
+                         ".omp", ".DS_Store"):
             self.assertNotIn(excluded, entries)
         self.assertNotIn("stale.pyc", entries)
+        self.assertFalse(
+            os.path.exists(os.path.join(out, "examples", ".hyperframes"))
+        )
 
         for included in ("examples", "client", "publish", "docs", "tests",
                          "assets", "Makefile", "README.md", "AGENT.md",
