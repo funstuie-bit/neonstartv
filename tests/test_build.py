@@ -623,6 +623,49 @@ class TextCleaningTests(unittest.TestCase):
     def test_expanded_file_title_still_falls_back_for_junk_names(self):
         self.assertEqual(build.file_title("000625 1.mp4", "reel-000625"), "reel 000625")
 
+    def test_episode_title_prefixes_the_upload_name(self):
+        # celebrity_deathmatch_season1 names its files "S01E07 - Episode 07"; without
+        # the upload name the guide shows no programme at all
+        self.assertEqual(
+            build.episode_title("Celebrity DeathMatch", "S01E07 - Episode 07 [dummy].mp4"),
+            "Celebrity DeathMatch - S01E07",
+        )
+
+    def test_episode_title_keeps_a_meaningful_suffix(self):
+        self.assertEqual(
+            build.episode_title("Celebrity DeathMatch", "S01E00 - Pilot Episodes [dummy].mp4"),
+            "Celebrity DeathMatch - S01E00 - Pilot Episodes",
+        )
+
+    def test_episode_title_leaves_files_that_carry_their_own_title(self):
+        # a file name with a real title after the code already names the programme
+        self.assertEqual(
+            build.episode_title("One Step Beyond S1 E3 EMERGENCY ONLY", "S1E3 - EMERGENCY ONLY.mp4"),
+            "S1E3 - EMERGENCY ONLY",
+        )
+        self.assertEqual(
+            build.episode_title("Beverly Hillbillies", "s02e03 Grannys Garden.mp4"),
+            "s02e03 Grannys Garden",
+        )
+
+    def test_episode_title_leaves_named_and_bare_forms_alone(self):
+        self.assertEqual(
+            build.episode_title("Celebrity DeathMatch", "Celebrity Deathmatch S01E07.mp4"),
+            "Celebrity Deathmatch S01E07",
+        )
+        self.assertEqual(
+            build.episode_title("OutofThi1954", "s02e03 Grannys Garden"),
+            "s02e03 Grannys Garden",
+        )
+        self.assertEqual(
+            build.episode_title("", "S01E07 - Episode 07 [dummy].mp4"),
+            "S01E07 - Episode 07",
+        )
+
+    def test_series_title_drops_the_season_range(self):
+        self.assertEqual(build.series_title("Celebrity DeathMatch Season 1-6"), "Celebrity DeathMatch")
+        self.assertEqual(build.series_title("Radar Men From The Moon"), "Radar Men From The Moon")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -174,6 +174,15 @@ _JUNK_TITLE_RE = re.compile(r"[\d\s._-]*\d[\d\s._-]*[a-z]?", re.I)
 # the programme: drop it. Content warnings ("[incomplete]") stay — a viewer wants
 # to know the rip is short.
 _NOISE_TAG_RE = re.compile(r"\s*\[(?:dummy|dual audio|subtitled|no end credits)\]\s*", re.I)
+# A trailing season/volume range in an upload title: "… Season 1-6", "… Vol. 2".
+_SERIES_SUFFIX_RE = re.compile(
+    r"\s*[-–—:]?\s*(?:season|series|vol(?:ume)?\.?)\s*\d+(?:\s*[-–—]\s*\d+)?\s*$",
+    re.I,
+)
+# A file named only by its episode code: "S01E07 - Episode 07", "s02e03 Grannys Garden".
+_EPISODE_CODE_RE = re.compile(r"^([Ss]\d+[Ee]\d+)\b[^A-Za-z0-9]*(.*)$")
+_EPISODE_NOISE_RE = re.compile(r"^episode\s+0*\d+$", re.I)
+_EPISODE_LABEL_RE = re.compile(r"^(?:pilot|pilot episodes?|preview)$", re.I)
 
 
 def clean_text(value, limit=1200):
@@ -618,6 +627,40 @@ def file_title(name, identifier=""):
     return clean_title(_NOISE_TAG_RE.sub(" ", stem), identifier)
 
 
+def series_title(value, identifier=""):
+    """The upload's own name, minus a trailing season or volume range.
+
+    ``"Celebrity DeathMatch Season 1-6"`` becomes ``"Celebrity DeathMatch"``;
+    titles with no such range are returned unchanged.
+    """
+    title = clean_title(value, identifier)
+    stripped = _SERIES_SUFFIX_RE.sub("", title).strip(" -–—:")
+    return stripped or title
+
+
+def episode_title(series, name, identifier=""):
+    """Name a file that carries only an episode code after its upload.
+
+    Some uploads number their files and nothing else — ``S01E07 - Episode 07`` —
+    so the guide would show no show name at all. Prefix the upload's name and drop
+    the redundant "Episode 07". A file name that carries its own title after the
+    code (``S1E3 - EMERGENCY ONLY``) already identifies the programme, so it is left
+    alone, as is a series name that is really the identifier (no spaces).
+    """
+    title = file_title(name, identifier)
+    if not series or " " not in series or series.lower() in title.lower():
+        return title
+    match = _EPISODE_CODE_RE.match(title)
+    if not match:
+        return title
+    code, rest = match.group(1), match.group(2).strip(" -–—:")
+    if _EPISODE_NOISE_RE.match(rest):
+        rest = ""
+    elif rest and not _EPISODE_LABEL_RE.match(rest):
+        return title
+    return "%s - %s%s" % (series, code, (" - " + rest) if rest else "")
+
+
 def entries_for_item(identifier, meta, channel):
     """Return ``(items, details, warnings)`` for one archive.org item.
 
@@ -640,12 +683,13 @@ def entries_for_item(identifier, meta, channel):
 
     warnings = []
     items, details = [], []
+    series = series_title(md.get("title"), identifier)
     for name, length in files:
         items.append({
             "id": identifier,
             "mp4": name,
             "duration": int(round(length)),
-            "title": file_title(name, identifier),
+            "title": episode_title(series, name, identifier),
         })
         detail = {"description": clean_text(md.get("description"))}
         licenseurl = _text(md.get("licenseurl"))

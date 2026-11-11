@@ -115,6 +115,12 @@ Rules:
   `Gamesmaster (S1 - E01) John Fashanu.mp4` reads as
   `Gamesmaster (S1 - E01) John Fashanu`. That is usually better than the item's own
   title, which tends to be just the series name.
+* **Episode-code-only files** such as `S01E07 - Episode 07 [dummy].mp4` get the
+  item's own title in front, with any trailing season range removed:
+  `Celebrity DeathMatch Season 1-6` yields `Celebrity DeathMatch - S01E07`. A
+  redundant `Episode 07` is dropped because the code says it; a real title after
+  the code (`S1E3 - EMERGENCY ONLY`) is left exactly as uploaded, and so is a
+  series name that is really the identifier (`OutofThi1954`).
 * **Order** is by file name, case-insensitively — which for this upload gives
   promos, then episodes in series order, then adverts. It is deterministic, so every
   viewer sees the same running order.
