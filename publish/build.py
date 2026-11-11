@@ -264,7 +264,7 @@ def build_item(identifier, meta, out_s=None):
     files = meta.get("files") or []
     name, duration_float = archiveorg.pick_video(files)
     if not name:
-        return None, None, "no usable .mp4 video file"
+        return None, None, "no usable video file"
     try:
         duration = validate_duration(int(round(float(duration_float))))
     except BakeError as exc:

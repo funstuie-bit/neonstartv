@@ -1,6 +1,6 @@
 {
   "channel": "wild",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "description": "Marty Stouffer’s Wild America: Backyard Wildlife (King World Direct, 1996) Running Time: 30 Minutes Backyard Wildlife All across America, many wild animals have not only survived human progress, but are actually thriving within our urban areas. Raccoons, Deer, Coyotes, Skunks, and a wide variety of Birds are—amazingly—adapting to an increasingly shared world. Woodlot wildlife is a never-ending joy for Nature lovers. Presented in this program are tips for encouraging creatures in your own neighborhood. This exclusive home video offering represents the life work of America’s premier naturalist as Marty Stouffer presents an intimate portrait of Backyard Wildlife . Marvel at a wild microcosm as Gopher and Gopher Snake, Turtle, Toad, Grasshopper, Garter Snake and Minnow struggle to eat without being eaten. Witness the antics of a tree-climbing crew of Gray Foxes. Observe Cottontails and Bushytails in unusual shades of White, Gray, and Black. Dangers are also discussed—in the form of poisonous Spiders such as the Brown Recluse and Black Widow and Snakes including the Copperhead, Coral and Cottonmouth. As evening falls, and Spring Peepers trill their lullaby, a comical family of Raccoons…",
@@ -83,6 +83,13 @@
       "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
       "collection": [
         "avgeeks",
+        "ephemera"
+      ]
+    },
+    {
+      "description": "The first documentary to feature three distinguished circumpolar Inuit artists carving on a monumental scale – a rarity in arctic art. It features the work of Paulatuk sculptor Abraham Anghik Ruben, Joe Nasagalawik from Tuktoyaktuk and Dolphus Cadeux from Yellowknife. The film shows the sculptors working on a five ton block of Indiana limestone, a three ton block of Carrera marble and a three metre long jawbone of an arctic whale, left behind from the old whaling days. It also reveals how the artists empower their work with emotion and allegory. FOR FURTHER INQUIRIES contact: Arts On Film. http://artsonfilm.com/",
+      "collection": [
+        "educationalfilms",
         "ephemera"
       ]
     },
@@ -207,13 +214,6 @@
     },
     {
       "description": "From distributor pamphlet: \"High in the tree tops, heron nests sway with every breeze and provide a setting for this intimate film that examines the life of the Great Blue Heron. Nearby a 65 foot high scaffolding supports a photography blind on the edge of this large heron nesting colony (called a heronry) of nearly a thousand nests and the camera records significant events in the heron's life from spring through summer. \"In this colony along Lake Erie in Ohio, herons return from the south early in March and courtship begins soon after. Each male picks out an area called a territory that contains the nest site and defends this territory from other herons. A female joins him and they court, repair or build a nest and mate. It takes nearly a week to lay the eggs (four is most common) and 28 days of incubation (maintaining a constant temperature slightly over 100 degrees Fahrenheit so development of the embryo starts and continues until hatching time). Both parents take turns incubating the eggs. \"When the eggs hatch a busy time begins, all those young herons need food to grow and it will be several weeks before they leave the nest to even begin to catch their own food. Heron pairs…",
-      "collection": [
-        "prelinger"
-      ]
-    },
-    {
-      "description": "Alexander Hammid's intimate study of a female cat and the birth and maturation of her five kittens.",
-      "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
       "collection": [
         "prelinger"
       ]

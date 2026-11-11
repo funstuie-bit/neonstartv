@@ -1,6 +1,6 @@
 {
   "channel": "saturday-morning",
-  "version": 3,
+  "version": 4,
   "items": [
     {
       "description": "\"Friends\" Mirabelle and Me Interactive Doll Companion Tape",
@@ -454,6 +454,13 @@
     },
     {
       "description": "Reupload of the deleted video. Download it before Internet Archive take it down! (sorry for my bad english)",
+      "collection": [
+        "vhskids",
+        "vhsvault"
+      ]
+    },
+    {
+      "description": "12 VHS Backup Tapes on DVDs I Got it Off on eBay user David Perzyk So Thanks To Him For Sending Me These. Got These Back in 2018-2019. And Of Course, Welcome To The Year 2020. All Ripped Using Handbrake to All m4v Files. Enjoy! More VHS Backup Tapes Coming Soon.",
       "collection": [
         "vhskids",
         "vhsvault"

@@ -551,6 +551,25 @@
     else slate.hidden = true;
   }
 
+  // A baked file can vanish from archive.org after the nightly bake. Instead of a
+  // black screen the tuning slate stays up and says so until the schedule moves on.
+  function slateNote(text) {
+    const note = $("#tuningNote");
+    if (!note) return;
+    note.textContent = text || "";
+    note.hidden = !text;
+  }
+
+  video.addEventListener("error", () => {
+    if (mode !== "playing" || !tuned || !lastPos) return;
+    const seg = lastPos.seg;
+    if (seg.type !== "video" || video.dataset.item !== seg.item.id) return;
+    if (video.error && video.error.code === MediaError.MEDIA_ERR_ABORTED) return;
+    clearTimeout(tuningTimer);
+    showTuning(true);
+    slateNote("media unavailable · the tape is missing");
+  });
+
   function setMode(next) {
     mode = next;
     $("#standby").classList.toggle("open", mode === "standby");
@@ -559,6 +578,7 @@
       shiftMs = 0; heldAtMs = null;
       stopAudio(); video.pause(); video.removeAttribute("src"); video.load();
       currentKey = null; renderBreak(null);
+      slateNote("");
       showTuning(false);
       hideOsd();
       updateLiveUI();
@@ -595,6 +615,7 @@
       if (currentKey !== key) {
         currentKey = key;
         video.dataset.item = it.id;
+        slateNote("");
         video.src = fileUrl(it);
         video.load();
         showTuning(true);
@@ -603,7 +624,7 @@
         video.addEventListener("loadedmetadata", () => {
           if (video.dataset.item === it.id) { try { video.currentTime = pos.offsetSec; } catch (_) {} video.play().catch(() => {}); }
         }, { once: true });
-        video.addEventListener("playing", () => showTuning(false), { once: true });
+        video.addEventListener("playing", () => { slateNote(""); showTuning(false); }, { once: true });
       } else if (video.readyState >= 1) {
         if (Math.abs(video.currentTime - pos.offsetSec) * 1000 > DRIFT_MS) { try { video.currentTime = pos.offsetSec; } catch (_) {} }
         if (video.paused) video.play().catch(() => {});

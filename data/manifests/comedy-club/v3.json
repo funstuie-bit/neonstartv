@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "comedy-club",
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "id": "1981-george-carlin-a-place-for-my-stuff",
@@ -152,6 +152,12 @@
       "mp4": "Live at Perkins Place (1991 UK VHS).mp4",
       "duration": 3574,
       "title": "Live at Perkins Place (1991 UK VHS)"
+    },
+    {
+      "id": "the-sunday-comics-s-01-e-01-april-28-1991-host-altman-franklin-ajaye",
+      "mp4": "The Sunday Comics - S01E01 - April 28 1991 - Host Altman - Franklin Ajaye.m4v",
+      "duration": 3543,
+      "title": "The Sunday Comics - S01E01 - April 28 1991 - Host Altman - Franklin Ajaye"
     },
     {
       "id": "the-sunday-comics-s-01-e-01-april-28-1991-host-altman-franklin-ajaye",
@@ -671,15 +677,33 @@
     },
     {
       "id": "rodney-dangerfield-nothin-goes-right",
+      "mp4": "George Carlin.m4v",
+      "duration": 7127,
+      "title": "George Carlin"
+    },
+    {
+      "id": "rodney-dangerfield-nothin-goes-right",
       "mp4": "George Carlin.mp4",
       "duration": 7127,
       "title": "George Carlin"
     },
     {
       "id": "rodney-dangerfield-nothin-goes-right",
+      "mp4": "Jackie Masons The World According to Me.m4v",
+      "duration": 3639,
+      "title": "Jackie Masons The World According to Me"
+    },
+    {
+      "id": "rodney-dangerfield-nothin-goes-right",
       "mp4": "Jackie Masons The World According to Me.mp4",
       "duration": 3639,
       "title": "Jackie Masons The World According to Me"
+    },
+    {
+      "id": "rodney-dangerfield-nothin-goes-right",
+      "mp4": "Rodney Dangerfield Nothin Goes Right.m4v",
+      "duration": 3523,
+      "title": "Rodney Dangerfield Nothin Goes Right"
     },
     {
       "id": "rodney-dangerfield-nothin-goes-right",

@@ -1,6 +1,6 @@
 {
   "channel": "comedy-club",
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "description": "A Place for My Stuff is American comedian George Carlin's ninth album. Unlike his previous albums, which consisted entirely of stand-up performance, A Place for My Stuff contains a number of studio-recorded tracks, typically poking fun at the format and candor of community radio, commercials and television.",
@@ -168,6 +168,14 @@
       "collection": [
         "georgesretrochannel",
         "vhsvault"
+      ]
+    },
+    {
+      "description": "First episode of 'The Sunday Comics' as aired on FOX in 1991. This is being shared for historical purposes with no attempts to assert any rights over the material within.",
+      "collection": [
+        "classic_tv_1990s",
+        "classic_tv",
+        "television"
       ]
     },
     {
@@ -764,6 +772,27 @@
     },
     {
       "description": "Comedy Central Presents Dane Cook",
+      "collection": [
+        "vhstvshows",
+        "vhsvault"
+      ]
+    },
+    {
+      "description": "An old tape of stand-up comedy. Wasn't able to get away with posting it on YouTube.",
+      "collection": [
+        "vhstvshows",
+        "vhsvault"
+      ]
+    },
+    {
+      "description": "An old tape of stand-up comedy. Wasn't able to get away with posting it on YouTube.",
+      "collection": [
+        "vhstvshows",
+        "vhsvault"
+      ]
+    },
+    {
+      "description": "An old tape of stand-up comedy. Wasn't able to get away with posting it on YouTube.",
       "collection": [
         "vhstvshows",
         "vhsvault"

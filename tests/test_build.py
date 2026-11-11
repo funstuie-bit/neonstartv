@@ -67,6 +67,33 @@ class PickVideoTests(unittest.TestCase):
             (None, None),
         )
 
+    def test_prefers_the_mp4_derivative_over_a_huge_m4v_original(self):
+        # archive.org keeps the 10 GB upload as .m4v and an 800 MB h.264 copy as
+        # .mp4; streaming the original would be a needless tenfold transfer
+        files = [
+            {"name": "Film.m4v", "format": "MPEG4", "length": "8233.36", "source": "original"},
+            {"name": "Film.mp4", "format": "h.264", "length": "8233.41", "source": "derivative"},
+        ]
+        self.assertEqual(archiveorg.pick_video(files), ("Film.mp4", 8233.41))
+
+    def test_accepts_the_m4v_extension(self):
+        # collection:vhskids uploads MPEG4 recordings as `.m4v`; they play in the
+        # browser, and dropping them left channels with a warning instead of a show
+        self.assertEqual(
+            archiveorg.pick_video([{"name": "tape.m4v", "format": "MPEG4", "length": "7424.96"}]),
+            ("tape.m4v", 7424.96),
+        )
+        self.assertEqual(
+            archiveorg.list_videos(
+                [
+                    {"name": "B Tape.m4v", "format": "MPEG4", "length": "60"},
+                    {"name": "A Tape.m4v", "format": "MPEG4", "length": "90"},
+                    {"name": "A Tape.ia.m4v", "format": "h.264", "length": "90"},
+                ]
+            ),
+            [("A Tape.m4v", 90.0), ("B Tape.m4v", 60.0)],
+        )
+
     def test_empty_files(self):
         self.assertEqual(archiveorg.pick_video([]), (None, None))
         self.assertEqual(archiveorg.pick_video(None), (None, None))
@@ -113,7 +140,7 @@ class BuildItemTests(unittest.TestCase):
         item, detail, warning = build.build_item("demo-item-c", meta)
         self.assertIsNone(item)
         self.assertIsNone(detail)
-        self.assertIn("mp4", warning)
+        self.assertIn("no usable video", warning)
 
     def test_drops_out_of_range_out_s(self):
         meta = load_fixture("meta", "demo-item-a.json")
