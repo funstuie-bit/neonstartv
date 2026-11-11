@@ -1,0 +1,85 @@
+id: mtv-90s
+name: MTV 90S
+number: 42
+color: "#C6FF00"
+family: mtv
+description: "Music television from the 1990s: MTV, VH1, Headbangers Ball and the last years of the music-video block."
+logomark:
+  type: pixel
+  rows:
+    - "m.....m."
+    - "mm...mm."
+    - "m.m.m.m."
+    - "m..m..m."
+    - "m.....m."
+    - "m.....m."
+    - "m.....m."
+    - "........"
+source:
+  # One recording per item, in broadcast order. Multi-disc uploads yield their
+  # first playable part; the identifiers carry the full tape.
+  identifiers:
+    - 1990.11.23_MTV_Thanksgiving_VJ_Reunion_Weekend_2_Hours_Part_1_November_23rd_25th
+    - 1990.06.16-mtv-headbangers-ball-mtv-headbangers-ball-riki-rachtmans-birthday-epi
+    - 1991.08.11_MTV_120_Minutes_with_Dave_Kendall_August_11th_1991
+    - mtv-brasil-music-videos-night-1992
+    - 1992.12.05-mtv-headbangers-ball-hosted-by-riki-rachtman-with-stone-temple-pilots
+    - mtv-europe-1993-p-1-vhs-pal-4-hours
+    - mtv-4-hours-of-music-videos-and-beavis-and-butt-head-july-1993-full-episode-of-h
+    - mtv-top-100-of-all-time
+    - mtv-1994.10.26-eagles-hell-freezes-over-vh-1-eagles-clips-interviews-videos-endi
+    - mtv-1295
+    - TheVistaGroup-MTVBarenakedCountdownIncomplete
+    - vh1s-pop-up-video-s02e04-the-big-80s-1998.01.22
+    - vh1s-pop-up-video-rock-n-roll-heaven-1999.10.20
+  overrides:
+    1990.11.23_MTV_Thanksgiving_VJ_Reunion_Weekend_2_Hours_Part_1_November_23rd_25th:
+      title: "MTV: Thanksgiving VJ Reunion"
+      year: 1990
+    1990.06.16-mtv-headbangers-ball-mtv-headbangers-ball-riki-rachtmans-birthday-epi:
+      title: "MTV Headbangers Ball: Riki Rachtman's Birthday"
+      year: 1990
+    1991.08.11_MTV_120_Minutes_with_Dave_Kendall_August_11th_1991:
+      title: "MTV: 120 Minutes with Dave Kendall"
+      year: 1991
+    mtv-brasil-music-videos-night-1992:
+      title: "MTV Brasil: Prime Time"
+      year: 1992
+    1992.12.05-mtv-headbangers-ball-hosted-by-riki-rachtman-with-stone-temple-pilots:
+      title: "MTV Headbangers Ball: Stone Temple Pilots"
+      year: 1992
+    mtv-europe-1993-p-1-vhs-pal-4-hours:
+      title: "MTV Europe"
+      year: 1993
+    mtv-4-hours-of-music-videos-and-beavis-and-butt-head-july-1993-full-episode-of-h:
+      title: "MTV: Four Hours of Music Videos"
+      year: 1993
+    mtv-top-100-of-all-time:
+      title: "MTV Top 100 of All Time"
+      year: 1993
+    mtv-1994.10.26-eagles-hell-freezes-over-vh-1-eagles-clips-interviews-videos-endi:
+      title: "MTV: Eagles — Hell Freezes Over"
+      year: 1994
+    mtv-1295:
+      title: "MTV: December 1995"
+      year: 1995
+    TheVistaGroup-MTVBarenakedCountdownIncomplete:
+      title: "MTV: Barenaked Countdown"
+      year: 1997
+    vh1s-pop-up-video-s02e04-the-big-80s-1998.01.22:
+      title: "VH1 Pop-Up Video: The Big '80s"
+      year: 1998
+    vh1s-pop-up-video-rock-n-roll-heaven-1999.10.20:
+      title: "VH1 Pop-Up Video: Rock 'n Roll Heaven"
+      year: 1999
+  expand_files: false
+  limit: 13
+bumpers:
+  copy:
+    - "the decade is a font choice and a colour grade."
+    - "the video has aged. the song has not."
+    - "somebody left this on a tape and labelled it."
+    - "[decade]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

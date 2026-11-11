@@ -1,0 +1,66 @@
+id: british
+name: BRITISH
+number: 40
+color: "#C8102E"
+family: tv-series
+description: "EastEnders to The Bill, Corrie to Fawlty: British television with the ad breaks missing and the tape hiss intact."
+logomark:
+  type: pixel
+  rows:
+    - "c..cc..c"
+    - ".c.cc.c."
+    - "..cccc.."
+    - "cccccccc"
+    - "cccccccc"
+    - "..cccc.."
+    - ".c.cc.c."
+    - "c..cc..c"
+source:
+  # One programme per item. Series uploads contribute their first playable
+  # recording; single-episode and VHS uploads contribute their whole tape.
+  identifiers:
+    - EastEnders1987Episode
+    - EastEnders-1990
+    - coronation-street-22nd-february-1961-00021
+    - Coronation_Street_20200913_0715
+    - Coronation_Street_Omnibus_20191229_0915
+    - the-bill_202211
+    - vid-20221128-100633
+    - only-fools-and-horses-dates-1998-uk-vhs
+    - vid-20221127-174549
+    - vid-20230201-110727
+    - fawlty-towers-the-germans-vhs-uk-full-tapes-1984-version
+    - fawlty-towers-basil-the-rat-vhs-uk-full-tapes-1984-version
+    - fawlty-towers-the-psychiatrist-vhs-uk-full-tapes-1984-version
+    - theblackadder
+    - black-adder-back-forth-1999
+    - blackadder-goes-forth-captain-cook-1990-uk-vhs
+    - vid-20250416-094802
+    - yes-minister-1980-1984
+    - are-you-being-served-season1
+    - AreYouBeingServed1977
+    - minder-1979-se-1-ep-1-gunfight-at-the-ok-laundrette
+    - minder-1979-se-1-ep-3-the-smaller-they-are
+    - minder-1979-se-1-ep-5-bounty-hunter
+    - minder-1985-se-6-tv-film-minder-on-the-orient-express
+    - the-sweeney-jackpot-1986-uk-vhs
+    - grange-hill-series-1
+    - grange-hill-series-2
+    - grange-hill-series-3
+    - grange-hill-season-4-s-04-e-09-episode-9
+    - season-2-202315
+    - doctor-who-2005-s5
+    - top.-gear.-uk.-s-16-e-00.-middle.-east.-special.-2010.720p.-blu-ray.-h-264.-aac-rarbg
+    - bbc.-top.-gear.-2011.-india.-special.-720p.-hdtv.x-264.-aac.-mvgroup.org
+  expand_files: false
+  limit: 33
+bumpers:
+  copy:
+    - "British television: a kettle, a crisis, and a theme tune."
+    - "the pub is the set. the set is the pub."
+    - "it is always raining somewhere in the episode."
+    - "made for a nation that apologises to its own furniture."
+    - "[channel]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

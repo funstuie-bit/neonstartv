@@ -1,8 +1,9 @@
 id: 80s
 name: 80S
+number: 2
 color: "#FF4FD8"
-family: mtv
-description: "Films and television from the 1980s, back when everything was lit for a VHS dub."
+family: tv-series
+description: "Prime-time television from the 1980s: cop shows, sitcoms, miniseries and after-school adventures."
 logomark:
   type: pixel
   rows:
@@ -15,24 +16,79 @@ logomark:
     - "cccccc.."
     - "........"
 source:
-  # Ported from latefeetv 80S playlist(s); order preserved.
+  # One recording per item, in broadcast order. Multi-disc uploads yield their
+  # first playable part; the identifiers carry the full tape.
   identifiers:
-    - DeniseAustinHipsThighsAndButtocks
-    - gov.ntis.A18047VNB1
-    - gov.dot.fhwa.ttp.vh-48i
-    - gov.dot.fhwa.ttp.vh-48k
-    - gov.dot.fhwa.ttp.vh-48b
-    - gov.ntis.ava19313vnb1
-    - gov.dot.fhwa.ttp.vh-48e
-    - gov.dot.fhwa.ttp.vh-48a
-    - Parallel1986
+    - Shogun_Miniseries
+    - hill.-street.-blues.-s-01
+    - hart-to-hart-s04
+    - voyagers-complete-series-1982
+    - filthy-rich-1982-s-01e-01
+    - miss-marple-1984-92
+    - v-the-series-1984-85-s-01e-01-liberation-day
+    - street-hawk-
+    - 227-complete_TV_Series_CTV
+    - hogan-family-1986-s01-s06
+    - jake.-and.-the.-fatman.-s-01
+    - duet-open-house
+    - freddys-nightmares-complete-tv-series
+    - murphy-brown-s01E01-respect
+    - saved-by-the-bell-s-1e-4-network-version-ltv-2-ntsc
+    - doogie-howser-m.d.-season-1-of-4-xvid-avi
+    - Anything-but-Love-sitcom
+    - hey-dude_202211
+    - shining-time-station-season-1-mp4
+    - defenders-of-the-earth-s-01-
+  overrides:
+    Shogun_Miniseries:
+      title: "Shōgun"
+    hill.-street.-blues.-s-01:
+      title: "Hill Street Blues"
+    hart-to-hart-s04:
+      title: "Hart to Hart"
+    voyagers-complete-series-1982:
+      title: "Voyagers!"
+    filthy-rich-1982-s-01e-01:
+      title: "Filthy Rich"
+      year: 1982
+    miss-marple-1984-92:
+      title: "Miss Marple"
+    v-the-series-1984-85-s-01e-01-liberation-day:
+      title: "V: The Series"
+    street-hawk-:
+      title: "Street Hawk"
+    227-complete_TV_Series_CTV:
+      title: "227"
+    hogan-family-1986-s01-s06:
+      title: "The Hogan Family"
+    jake.-and.-the.-fatman.-s-01:
+      title: "Jake and the Fatman"
+    duet-open-house:
+      title: "Duet"
+    freddys-nightmares-complete-tv-series:
+      title: "Freddy's Nightmares"
+    murphy-brown-s01E01-respect:
+      title: "Murphy Brown"
+    saved-by-the-bell-s-1e-4-network-version-ltv-2-ntsc:
+      title: "Saved by the Bell"
+      year: 1989
+    doogie-howser-m.d.-season-1-of-4-xvid-avi:
+      title: "Doogie Howser, M.D."
+    Anything-but-Love-sitcom:
+      title: "Anything but Love"
+    hey-dude_202211:
+      title: "Hey Dude"
+    shining-time-station-season-1-mp4:
+      title: "Shining Time Station"
+    defenders-of-the-earth-s-01-:
+      title: "Defenders of the Earth"
   expand_files: false
-  limit: 9
+  limit: 20
 bumpers:
   copy:
-    - "the decade is a font choice and a colour grade."
-    - "the video has aged. the song has not."
-    - "somebody left this on a tape and labelled it."
+    - "appointment television. no pause button."
+    - "the theme tune is longer than the cold open."
+    - "recorded off-air, kept on tape."
     - "[decade]"
 schedule:
   anchor: 2026-01-01T00:00:00Z

@@ -200,6 +200,7 @@ The tool also writes a pixel logomark (a deterministic 8×8 grid) and a default
 | `source.limit`         | no       | Max programmes (and max items requested for a query).       |
 | `source.sort`          | no       | archive.org sort, e.g. `'title asc'`.                      |
 | `source.exclude`       | no       | Identifiers to skip.                                       |
+| `source.overrides`     | no       | Per-identifier `title` / `year` display fixes.             |
 | `skim.outS`            | no       | Whole-second outro point for single-file channels.         |
 | `bumpers.copy`         | no       | Station-ID captions between items.                         |
 | `bumpers.music`        | no       | Glob for locally served bumper music.                      |
