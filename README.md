@@ -9,56 +9,88 @@ beginning. There is no accounts system, no server-side database and no feed to
 poll — just a directory of generated JSON and a set of channel definition files
 you own.
 
-## Make it yours
+This repository is a **complete instance**, not a starter: `channels/`,
+`site.yaml` and the baked `data/` are committed, so a fresh clone serves this
+network’s 39-channel lineup without baking anything. A starter export (no
+channels, no data) is produced by `make template`; the instructions below cover
+both.
 
-Branding and channels are configuration, not source edits. Stand up your own
-network in three commands:
+## Run it as-is
 
 ```sh
-make init NAME="My TV"                                 # site.yaml + a starter channel
-make new-channel FROM=https://archive.org/details/<id> # add a channel from an item
-make template TEMPLATE_OUT=../my-tv-template           # export a clean starter tree
+make dist && make serve     # http://127.0.0.1:8899/
 ```
 
-`make init` writes `site.yaml` (name, straplines, colours, reactions) and one
-ready-to-watch channel; `make new-channel` writes a channel file from an
-archive.org URL or identifier; `make template` exports this tree without the
-instance’s `channels/` and `data/`, ready to release or hand to someone else.
+`data/` is already baked, so `make dist` only assembles the static tree from it;
+nothing is fetched and archive.org is only contacted when a programme plays.
+If `channels/` and `data/` are missing, this is a starter export — scaffold first
+(see [Make it your own](#make-it-your-own)).
 
-See [`docs/quickstart.md`](docs/quickstart.md) for the newcomer walkthrough and
-[`AGENT.md`](AGENT.md) for the command reference an AI agent can follow.
+Do **not** run `make dist` on the always-on instance, where `dist/` is a symlink
+into `releases/`; `make refresh` bakes and swaps it atomically instead.
 
-## Build your own with an agent
+## Refresh the lineup
 
-You can hand the whole job to an AI coding agent (Claude Code, Codex, omp, …).
-Point it at this repository and tell it to build its own network:
+```sh
+make publish    # re-resolve every channel against archive.org, rewrite data/
+make dist       # assemble the new tree
+```
+
+Query channels can gain or lose items between bakes, so a scheduled refresh keeps
+the guide current. `make refresh` does the same in one step against `releases/`
+and swaps `dist/` without touching the committed `data/` — that is what the
+nightly job runs.
+
+## Make it your own
+
+Branding and channels are configuration, not source edits.
+
+* **Keep the lineup, rebrand it** — edit `site.yaml` (`name`, straplines, colours,
+  skin), then `make publish`.
+* **Keep only what you like** — delete unwanted `channels/<id>.yaml` files, then
+  `make publish`.
+* **Start clean** — remove the instance and scaffold:
+
+  ```sh
+  rm -rf channels data dist
+  make init NAME="My TV"
+  make new-channel FROM=https://archive.org/details/<id>
+  make publish && make dist && make serve
+  ```
+
+* **Hand someone a starter** — `make template TEMPLATE_OUT=../my-tv-template`
+  exports this tree without `channels/` or `data/`.
+
+`make init` writes `site.yaml` and a starter channel; it never overwrites an
+existing file. See [`docs/quickstart.md`](docs/quickstart.md) for the walkthrough
+and [`AGENT.md`](AGENT.md) for the command reference an AI agent can follow.
+
+## Build or deploy with an agent
+
+Point an AI agent (Claude Code, Codex, omp, …) at this repository and say which
+job you want.
+
+**Deploy this network as-is:**
+
+> Read `AGENT.md` in this repository. Deploy the committed NeonStarTV network
+> exactly as it is: assemble `dist/`, serve it, and prove the guide and a channel
+> play in a browser. Do not run `init`, rebake, or edit channels unless I ask.
+
+**Build your own:**
 
 > Read `AGENT.md` and `docs/finding-content.md` in this repository. Build me my
-> own NeonStarTV network: choose a name and branding in `site.yaml`, source six to
-> ten coherent channels from archive.org, verify every item by reading its
-> metadata (playable `.mp4`/`.m4v`, sensible duration), bake, serve it, and prove
-> the guide and at least one channel play in a browser. Change configuration only
-> — do not edit the client or build source. Tell me what you chose and why.
+> own NeonStarTV network: choose a name and branding in `site.yaml`, replace the
+> channels with six to ten coherent themes from archive.org, verify every item by
+> reading its metadata (playable `.mp4`/`.m4v`, sensible duration), bake, serve
+> it, and prove the guide and at least one channel play in a browser. Change
+> configuration only — do not edit the client or build source. Tell me what you
+> chose and why.
 
 `AGENT.md` is written for the agent: commands, the channel field reference, bake
 rules and the failure modes to check first. [`docs/finding-content.md`](docs/finding-content.md)
 covers searching archive.org, reading item metadata, and choosing between several
 uploaded versions of the same programme. [`docs/authoring-channels.md`](docs/authoring-channels.md)
 is the full schema.
-
-## Quickstart
-
-```sh
-make publish   # bake channels into data/
-make dist      # assemble the static tree in dist/
-make serve     # serve dist/ at http://127.0.0.1:8899/
-make install-agents  # always-on LAN instance: serve at login, rebake nightly
-```
-
-`make publish` fetches item metadata from archive.org and writes the manifests,
-details and lineup. `make dist` copies the client, assets and generated data
-into `dist/`. `make serve` runs a small stdlib web server so you can open the
-guide locally.
 
 ## How the schedule works
 

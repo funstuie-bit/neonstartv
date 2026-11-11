@@ -1,8 +1,12 @@
-# AGENT.md — set up your own NeonStarTV
+# AGENT.md — run or rebuild NeonStarTV
 
-You have been handed a NeonStarTV checkout and asked to stand up your own TV
-network. Two things to do: **make it yours** (branding lives in `site.yaml`) and
-**fill it with channels** (one YAML file each). Nothing here needs a source edit.
+A NeonStarTV checkout can be two things. Establish which one you have before
+running anything:
+
+* **The full instance** — `channels/` contains the network's channel files and
+  `data/` its baked lineup. The job is usually to **deploy it as-is**.
+* **A starter export** — no `channels/` or `data/` (these instructions are also
+  shipped there). The job is to **build a network**.
 
 If a human pointed you at this repository and asked you to build your own network,
 your job is a **running, watchable checkout**: branded, populated, baked, served
@@ -16,9 +20,31 @@ Do not guess at an item's contents. Read its metadata first: see
 [`docs/finding-content.md`](docs/finding-content.md) for searching, for reading
 `https://archive.org/metadata/<identifier>`, and for choosing between versions.
 
-## Fast path
+## Deploy the committed network
+
+The instance is already baked. Do **not** run `init`, do not rebake, and do not
+edit channel files unless asked.
 
 ```sh
+make dist          # assemble dist/ from the committed data/ (nothing fetched)
+make serve         # http://127.0.0.1:8899/
+```
+
+If `dist/` is a symlink (the always-on transmitter), **never** run `make dist` —
+it deletes its target. Use `make refresh` instead, which bakes into `releases/`
+and swaps the symlink atomically.
+
+Then prove it: open the guide, tune a channel, confirm the now-playing title and a
+non-zero `readyState`, and report the channel count from `dist/data/lineup.json`.
+A rebake (`make publish`) is only needed when the human asks for fresh archive.org
+content; query channels can drift between bakes.
+
+## Build your own
+
+Replace the instance first, then scaffold:
+
+```sh
+rm -rf channels data dist
 python3 publish/init.py --dir . --name "My TV"      # or: make init NAME="My TV"
 python3 publish/channel_tool.py --from https://archive.org/details/<identifier>
 python3 publish/channel_tool.py --check             # or: make check-channels
@@ -28,8 +54,9 @@ make serve          # open http://127.0.0.1:8899/
 ```
 
 `publish/init.py` writes `site.yaml` (branding) and `channels/first-channel.yaml`
-(a ready-to-watch query channel). It never overwrites an existing file, so it is
-safe to re-run.
+(a ready-to-watch query channel). It never overwrites an existing file, so on a
+populated checkout it leaves the existing network intact — that is why the reset
+above comes first when the intent is a new network.
 
 ## Make it yours
 
