@@ -8,7 +8,7 @@ CACHE   ?= .cache
 DIST    ?= dist
 PORT    ?= 8899
 
-.PHONY: all publish dist serve check clean init new-channel check-channels template
+.PHONY: all publish dist serve check clean init new-channel check-channels template refresh install-agents uninstall-agents
 
 all: publish dist
 
@@ -48,6 +48,18 @@ dist:
 # Serve the built tree locally.
 serve:
 	$(PYTHON) serve.py --dir $(DIST) --port $(PORT)
+
+# Bake and swap the served tree atomically, without touching data/ or the
+# working tree. This is what the nightly launchd job runs.
+refresh:
+	$(PYTHON) publish/nightly.py
+
+# Install or remove the always-on LAN deployment (serve at login, nightly bake).
+install-agents:
+	$(PYTHON) publish/launchd.py install
+
+uninstall-agents:
+	$(PYTHON) publish/launchd.py uninstall
 
 # Run the test suite.
 check:

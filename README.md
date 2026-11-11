@@ -34,6 +34,7 @@ See [`docs/quickstart.md`](docs/quickstart.md) for the newcomer walkthrough and
 make publish   # bake channels into data/
 make dist      # assemble the static tree in dist/
 make serve     # serve dist/ at http://127.0.0.1:8899/
+make install-agents  # always-on LAN instance: serve at login, rebake nightly
 ```
 
 `make publish` fetches item metadata from archive.org and writes the manifests,
@@ -92,9 +93,11 @@ behind it you are. Favourites and the snow toggle are stored in `localStorage`.
 | `client/`            | The static front end (guide UI, player).                         |
 | `assets/`            | Fonts and brand assets.                                          |
 | `serve.py`           | Stdlib static server with accurate `Date` and range requests.    |
+| `publish/nightly.py` | Bakes and swaps in a fresh release without touching `data/`.     |
+| `publish/launchd.py` | Installs the serve + nightly-bake LaunchAgents.                 |
 | `tests/`             | Test suite.                                                      |
 | `docs/`              | Quickstart, channel authoring, deployment and licensing guides.  |
-| `Makefile`           | `publish`, `dist`, `serve`, `check`, `clean`, `all`.             |
+| `Makefile`           | `publish`, `dist`, `serve`, `refresh`, `install-agents`, `check`. |
 | `brag-output-2026-10-16-221101/` | Launch video, GIF, poster, share copy and its HyperFrames source. |
 
 ## Launch video
