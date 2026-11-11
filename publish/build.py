@@ -383,10 +383,19 @@ def normalize_channel(channel_id, data, path):
     name = _require(channel_id, data, "name")
     color = _require(channel_id, data, "color")
 
+    # Optional explicit dial position. Channels without one fill the gaps in
+    # alphabetical order, so setting a single number moves only that channel.
+    number = data.get("number")
+    if number is not None and (
+        isinstance(number, bool) or not isinstance(number, int) or number <= 0
+    ):
+        raise BakeError("channel %s: 'number' must be a positive int" % channel_id)
+
     return {
         "id": channel_id,
         "name": str(name),
         "color": str(color),
+        "number": number,
         "family": data.get("family"),
         "description": data.get("description"),
         "logomark": data.get("logomark"),
@@ -425,7 +434,39 @@ def load_channels(channels_dir, only=None):
         except yamlish.YamlishError as exc:
             raise BakeError("%s: %s" % (path, exc))
         channels.append(normalize_channel(stem, data, path))
-    return channels
+    return _number_channels(channels)
+
+
+def _number_channels(channels):
+    """Assign a unique dial number to every channel and return them in order.
+
+    Explicit ``number`` values win; the rest fill the lowest free positions in
+    filename order. This keeps the default alphabetical dial while letting one
+    channel be pulled forward (e.g. an era channel next to its neighbours).
+    """
+    claimed = {}
+    for channel in channels:
+        number = channel.get("number")
+        if number is None:
+            continue
+        other = claimed.get(number)
+        if other is not None:
+            raise BakeError(
+                "channels %s and %s both claim number %d"
+                % (other["id"], channel["id"], number)
+            )
+        claimed[number] = channel
+
+    taken = set(claimed)
+    next_number = 1
+    for channel in channels:
+        if channel.get("number") is not None:
+            continue
+        while next_number in taken:
+            next_number += 1
+        channel["number"] = next_number
+        taken.add(next_number)
+    return sorted(channels, key=lambda channel: channel["number"])
 
 
 def load_platform_copy(channels_dir):
@@ -810,6 +851,7 @@ def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, w
 
     lineup_entry = {
         "id": channel["id"],
+        "number": channel["number"],
         "name": channel["name"],
         "color": channel["color"],
         "family": channel["family"],

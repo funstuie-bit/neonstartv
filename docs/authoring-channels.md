@@ -25,6 +25,7 @@ not supported.
 | --------------------- | -------- | ----------------------------------------------------------------------- |
 | `id`                  | yes      | Channel identifier; must match the filename stem. Used in output paths.  |
 | `name`                | yes      | Display name shown in the guide and the channel dial.                    |
+| `number`              | no       | Fixed dial position, e.g. `4`. Channels without one fill the lowest free numbers in filename order. |
 | `color`               | yes      | Accent colour as a hex string, e.g. `"#00E5FF"`.                         |
 | `family`              | no       | Free-form grouping label for related channels (e.g. `tv-series`).        |
 | `description`         | no       | Own-words blurb for the channel.                                         |

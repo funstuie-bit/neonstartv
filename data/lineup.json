@@ -1,10 +1,11 @@
 {
   "engine": 2,
-  "generatedAt": "2026-11-11T02:57:56Z",
+  "generatedAt": "2026-11-11T05:01:52Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
     {
       "id": "3am",
+      "number": 1,
       "name": "3AM",
       "color": "#C8FF5A",
       "family": "access",
@@ -39,6 +40,7 @@
     },
     {
       "id": "80s",
+      "number": 2,
       "name": "80S",
       "color": "#FF4FD8",
       "family": "mtv",
@@ -73,6 +75,7 @@
     },
     {
       "id": "90s",
+      "number": 3,
       "name": "90S",
       "color": "#C6FF00",
       "family": "mtv",
@@ -106,7 +109,43 @@
       ]
     },
     {
+      "id": "y2k",
+      "number": 4,
+      "name": "Y2K",
+      "color": "#00FFD0",
+      "family": "mtv",
+      "description": "Turn-of-the-millennium films and television: the future, as imagined with a font.",
+      "logomark": {
+        "type": "pixel",
+        "rows": [
+          "cccccc..",
+          "c....cc.",
+          "c.....cc",
+          "c.....cc",
+          "c.....cc",
+          "c....cc.",
+          "cccccc..",
+          "........"
+        ]
+      },
+      "stats": {
+        "items": 10,
+        "videoSeconds": 15759
+      },
+      "versions": [
+        {
+          "v": 1,
+          "manifest": "manifests/y2k/v1.json",
+          "details": "details/y2k/v1.json",
+          "epochMs": 1767225600000,
+          "startIndex": 0,
+          "effectiveAtMs": 1767225600000
+        }
+      ]
+    },
+    {
       "id": "ads",
+      "number": 5,
       "name": "ADS",
       "color": "#FF6EC7",
       "family": "ads",
@@ -141,6 +180,7 @@
     },
     {
       "id": "amb",
+      "number": 6,
       "name": "AMB",
       "color": "#FFB86B",
       "family": "horror",
@@ -175,6 +215,7 @@
     },
     {
       "id": "comedy-club",
+      "number": 7,
       "name": "COMEDY CLUB",
       "color": "#FF9E3D",
       "family": "comedy",
@@ -209,6 +250,7 @@
     },
     {
       "id": "computer-chronicles",
+      "number": 8,
       "name": "COMPUTER CHRONICLES",
       "color": "#00E5FF",
       "family": "tv-series",
@@ -243,6 +285,7 @@
     },
     {
       "id": "dtec",
+      "number": 9,
       "name": "DTEC",
       "color": "#63E6BE",
       "family": "tv",
@@ -277,6 +320,7 @@
     },
     {
       "id": "ephemera-theatre",
+      "number": 10,
       "name": "EPHEMERA THEATRE",
       "color": "#FF3B6B",
       "family": "documentary",
@@ -311,6 +355,7 @@
     },
     {
       "id": "films",
+      "number": 11,
       "name": "FILMS",
       "color": "#FFB000",
       "family": "cinema",
@@ -345,6 +390,7 @@
     },
     {
       "id": "fit",
+      "number": 12,
       "name": "FIT",
       "color": "#7CFFB2",
       "family": "fitness",
@@ -379,6 +425,7 @@
     },
     {
       "id": "game",
+      "number": 13,
       "name": "GAME",
       "color": "#FFD166",
       "family": "tv",
@@ -413,6 +460,7 @@
     },
     {
       "id": "gamesmaster",
+      "number": 14,
       "name": "GAMESMASTER",
       "color": "#B6FF3C",
       "family": "tv-series",
@@ -447,6 +495,7 @@
     },
     {
       "id": "ghoul",
+      "number": 15,
       "name": "GHOUL",
       "color": "#FF6A5E",
       "family": "horror",
@@ -481,6 +530,7 @@
     },
     {
       "id": "golden-hour",
+      "number": 16,
       "name": "GOLDEN HOUR",
       "color": "#FFE94A",
       "family": "tv-series",
@@ -515,6 +565,7 @@
     },
     {
       "id": "kung",
+      "number": 17,
       "name": "KUNG",
       "color": "#FF8A3D",
       "family": "cinema",
@@ -549,6 +600,7 @@
     },
     {
       "id": "musc",
+      "number": 18,
       "name": "MUSC",
       "color": "#D96BFF",
       "family": "music",
@@ -583,6 +635,7 @@
     },
     {
       "id": "nasa-feed",
+      "number": 19,
       "name": "NASA FEED",
       "color": "#7C5CFF",
       "family": "science",
@@ -617,6 +670,7 @@
     },
     {
       "id": "news",
+      "number": 20,
       "name": "NEWS",
       "color": "#FF5C5C",
       "family": "news",
@@ -651,6 +705,7 @@
     },
     {
       "id": "night-shift",
+      "number": 21,
       "name": "NIGHT SHIFT",
       "color": "#4DE1FF",
       "family": "public-access",
@@ -685,6 +740,7 @@
     },
     {
       "id": "nite",
+      "number": 22,
       "name": "NITE",
       "color": "#8A7CFF",
       "family": "access",
@@ -719,6 +775,7 @@
     },
     {
       "id": "pba",
+      "number": 23,
       "name": "PBA",
       "color": "#A0E7A0",
       "family": "access",
@@ -753,6 +810,7 @@
     },
     {
       "id": "rrun",
+      "number": 24,
       "name": "RRUN",
       "color": "#7FFFD4",
       "family": "tv",
@@ -787,6 +845,7 @@
     },
     {
       "id": "saturday-morning",
+      "number": 25,
       "name": "SATURDAY MORNING",
       "color": "#B6FF3C",
       "family": "kids",
@@ -821,6 +880,7 @@
     },
     {
       "id": "sci",
+      "number": 26,
       "name": "SCI",
       "color": "#63D2FF",
       "family": "science",
@@ -855,6 +915,7 @@
     },
     {
       "id": "scifi",
+      "number": 27,
       "name": "SCIFI",
       "color": "#00C2FF",
       "family": "scifi",
@@ -889,6 +950,7 @@
     },
     {
       "id": "scrm",
+      "number": 28,
       "name": "SCRM",
       "color": "#FF3B6B",
       "family": "horror",
@@ -923,6 +985,7 @@
     },
     {
       "id": "shok",
+      "number": 29,
       "name": "SHOK",
       "color": "#FF3355",
       "family": "horror",
@@ -957,6 +1020,7 @@
     },
     {
       "id": "sk8",
+      "number": 30,
       "name": "SK8",
       "color": "#FF7A00",
       "family": "sport",
@@ -991,6 +1055,7 @@
     },
     {
       "id": "soap",
+      "number": 31,
       "name": "SOAP",
       "color": "#FF7AC6",
       "family": "tv-series",
@@ -1025,6 +1090,7 @@
     },
     {
       "id": "space",
+      "number": 32,
       "name": "SPACE",
       "color": "#7FB2FF",
       "family": "science",
@@ -1059,6 +1125,7 @@
     },
     {
       "id": "sprt",
+      "number": 33,
       "name": "SPRT",
       "color": "#4DFFB8",
       "family": "sport",
@@ -1093,6 +1160,7 @@
     },
     {
       "id": "toon",
+      "number": 34,
       "name": "TOON",
       "color": "#FFC53D",
       "family": "kids",
@@ -1127,6 +1195,7 @@
     },
     {
       "id": "toys",
+      "number": 35,
       "name": "TOYS",
       "color": "#FF9ECF",
       "family": "ads",
@@ -1161,6 +1230,7 @@
     },
     {
       "id": "train",
+      "number": 36,
       "name": "TRAIN",
       "color": "#FFB3A7",
       "family": "industrial",
@@ -1195,6 +1265,7 @@
     },
     {
       "id": "west",
+      "number": 37,
       "name": "WEST",
       "color": "#E8B04B",
       "family": "western",
@@ -1229,6 +1300,7 @@
     },
     {
       "id": "wild",
+      "number": 38,
       "name": "WILD",
       "color": "#8DFF6A",
       "family": "nature",
@@ -1263,6 +1335,7 @@
     },
     {
       "id": "xfile",
+      "number": 39,
       "name": "XFILE",
       "color": "#A6B3FF",
       "family": "scifi",
@@ -1289,40 +1362,6 @@
           "v": 1,
           "manifest": "manifests/xfile/v1.json",
           "details": "details/xfile/v1.json",
-          "epochMs": 1767225600000,
-          "startIndex": 0,
-          "effectiveAtMs": 1767225600000
-        }
-      ]
-    },
-    {
-      "id": "y2k",
-      "name": "Y2K",
-      "color": "#00FFD0",
-      "family": "mtv",
-      "description": "Turn-of-the-millennium films and television: the future, as imagined with a font.",
-      "logomark": {
-        "type": "pixel",
-        "rows": [
-          "cccccc..",
-          "c....cc.",
-          "c.....cc",
-          "c.....cc",
-          "c.....cc",
-          "c....cc.",
-          "cccccc..",
-          "........"
-        ]
-      },
-      "stats": {
-        "items": 10,
-        "videoSeconds": 15759
-      },
-      "versions": [
-        {
-          "v": 1,
-          "manifest": "manifests/y2k/v1.json",
-          "details": "details/y2k/v1.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
