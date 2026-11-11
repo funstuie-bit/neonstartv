@@ -13,9 +13,10 @@ import os
 import shutil
 import sys
 
-# Directories that belong to an instance, not to the released template.
+# Directories that belong to a local checkout, not to the released template
+# (`mp3/` is scratch space for sourcing bumper music).
 EXCLUDED_DIRS = {"channels", "data", "dist", "releases", ".cache", ".git", ".omp",
-                 "__pycache__"}
+                 "__pycache__", "mp3"}
 EXCLUDED_SUFFIXES = (".pyc",)
 # The instance's own branding is replaced with a fresh one.
 EXCLUDED_FILES = {"site.yaml"}
