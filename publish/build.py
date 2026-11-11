@@ -56,6 +56,7 @@ _HEX_COLOUR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 DEFAULT_LIMIT = 100
 SEARCH_PAGE_ROWS = 100
 AUDIO_BASE = "assets/bumpers/music/"
+AUDIO_ROOT = AUDIO_BASE.rstrip("/")
 
 # Generic, own-words platform bumpers (the client pairs these with channel
 # bumpers between programmes).  Channel files only carry channel-level copy.
@@ -308,6 +309,59 @@ def _require(channel_id, data, field):
     return data[field]
 
 
+def normalize_music(value, owner):
+    """Accept one glob string or a list of them; ``None`` means "no music"."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        patterns = [value]
+    elif isinstance(value, list) and all(isinstance(item, str) for item in value):
+        patterns = value
+    else:
+        raise BakeError("%s: 'bumpers.music' must be a glob string or a list of globs" % owner)
+    patterns = [pattern.strip() for pattern in patterns if pattern.strip()]
+    if not patterns:
+        raise BakeError("%s: 'bumpers.music' must not be empty" % owner)
+    return patterns
+
+
+def bumper_audio(patterns, root, owner, warn):
+    """Resolve music globs under ``assets/bumpers/music/`` into player entries.
+
+    Paths are relative to the checkout root (the parent of ``channels/``), and
+    only files inside the served music directory are accepted so the client can
+    address every track as ``audioBase + filename``.
+    """
+    if not patterns:
+        return []
+    music_root = os.path.realpath(os.path.join(root, AUDIO_ROOT))
+    found = {}
+    for pattern in patterns:
+        absolute = pattern if os.path.isabs(pattern) else os.path.join(root, pattern)
+        for path in glob.glob(absolute, recursive=True):
+            if not os.path.isfile(path):
+                continue
+            real = os.path.realpath(path)
+            try:
+                inside = os.path.commonpath([real, music_root]) == music_root
+            except ValueError:  # different drives on Windows
+                inside = False
+            if not inside:
+                warn("%s: %s is outside %s/; ignored" % (owner, path, AUDIO_ROOT))
+                continue
+            found[os.path.relpath(real, music_root).replace(os.sep, "/")] = True
+    if not found:
+        warn("%s: no bumper music matched %s" % (owner, ", ".join(patterns)))
+        return []
+    audio = []
+    prefix = re.sub(r"[^a-z0-9]+", "-", owner.lower()).strip("-") or "bumper"
+    for index, filename in enumerate(sorted(found, key=str.lower), 1):
+        stem = os.path.splitext(os.path.basename(filename))[0]
+        title = re.sub(r"^\d+\s*[-._]\s*", "", stem).strip() or stem
+        audio.append({"id": "%s-audio-%d" % (prefix, index), "filename": filename, "title": title})
+    return audio
+
+
 def normalize_channel(channel_id, data, path):
     if not isinstance(data, dict):
         raise BakeError("%s: channel file must be a mapping" % path)
@@ -379,6 +433,7 @@ def normalize_channel(channel_id, data, path):
     copy = bumpers.get("copy") or []
     if isinstance(copy, str):
         copy = [copy]
+    music = normalize_music(bumpers.get("music"), "channel %s" % channel_id)
 
     name = _require(channel_id, data, "name")
     color = _require(channel_id, data, "color")
@@ -408,6 +463,7 @@ def normalize_channel(channel_id, data, path):
         "fileMatch": file_match,
         "outS": out_s,
         "bumper_copy": [str(c) for c in copy],
+        "bumper_music": music,
         "epochMs": parse_iso_z(anchor),
         "startIndex": start_index,
         "path": path,
@@ -469,11 +525,11 @@ def _number_channels(channels):
     return sorted(channels, key=lambda channel: channel["number"])
 
 
-def load_platform_copy(channels_dir):
-    """Return the platform bumper copy list from ``channels/_platform.yaml``.
+def load_platform(channels_dir):
+    """Return platform bumper copy and music from ``channels/_platform.yaml``.
 
-    ``None`` (use the built-in generic default) when the file is absent or
-    carries no copy.
+    ``copy`` is ``None`` when the file is absent or carries no copy (use the
+    built-in generic default); ``music`` is a glob list or ``None``.
     """
     path = None
     for candidate in (PLATFORM_FILE, "_platform.yml"):
@@ -482,7 +538,7 @@ def load_platform_copy(channels_dir):
             path = full
             break
     if path is None:
-        return None
+        return {"copy": None, "music": None}
     try:
         data = yamlish.load_file(path)
     except yamlish.YamlishError as exc:
@@ -496,7 +552,7 @@ def load_platform_copy(channels_dir):
     if isinstance(copy, str):
         copy = [copy]
     texts = [str(c) for c in copy]
-    return texts or None
+    return {"copy": texts or None, "music": normalize_music(bumpers.get("music"), path)}
 
 
 # ----------------------------------------------------------- resolve items --
@@ -747,7 +803,7 @@ def entries_for_item(identifier, meta, channel):
     return items, details, warnings
 
 
-def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, warn, keep_versions=1):
+def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, warn, keep_versions=1, root=None):
     """Bake one channel; return its summary dict, or ``None`` if skipped."""
     try:
         identifiers = resolve_identifiers(channel, cache_dir, offline)
@@ -796,6 +852,9 @@ def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, w
     prior = existing_versions(out_dir, channel["id"])
     version = (prior[-1] + 1) if prior else 1
     platform_rel = "platform/%s.json" % platform_id
+    audio = bumper_audio(
+        channel["bumper_music"], root or os.getcwd(), "channel %s" % channel["id"], warn
+    )
 
     manifest = {
         "engine": engine,
@@ -803,7 +862,7 @@ def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, w
         "version": version,
         "items": items,
         "bumps": channel_bumps(channel),
-        "audio": [],
+        "audio": audio,
         "platform": platform_rel,
     }
     details_doc = {
@@ -900,12 +959,14 @@ def run(args, warn=None):
         return 2
 
     only = set(args.only) if args.only else None
+    project_root = os.path.dirname(os.path.abspath(channels_dir))
     try:
         channels = load_channels(channels_dir, only=only)
-        platform_copy = load_platform_copy(channels_dir)
+        platform = load_platform(channels_dir)
     except BakeError as exc:
         sys.stderr.write("error: %s\n" % exc)
         return 2
+    platform_audio = bumper_audio(platform["music"], project_root, "platform", warn)
 
     out_dir = args.out
     os.makedirs(out_dir, exist_ok=True)
@@ -914,7 +975,7 @@ def run(args, warn=None):
     for channel in channels:
         summary = process_channel(
             channel, out_dir, args.cache, args.offline, args.engine, args.platform_id, warn,
-            args.keep_versions,
+            args.keep_versions, project_root,
         )
         if summary is None:
             continue
@@ -931,12 +992,12 @@ def run(args, warn=None):
     }
     write_json(os.path.join(out_dir, "lineup.json"), lineup)
 
-    platform = {
+    platform_doc = {
         "engine": args.engine,
-        "bumps": platform_bumps(args.platform_id, platform_copy),
-        "audio": [],
+        "bumps": platform_bumps(args.platform_id, platform["copy"]),
+        "audio": platform_audio,
     }
-    write_json(os.path.join(out_dir, "platform", "%s.json" % args.platform_id), platform)
+    write_json(os.path.join(out_dir, "platform", "%s.json" % args.platform_id), platform_doc)
 
     return 0
 

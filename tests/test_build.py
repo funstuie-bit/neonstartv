@@ -274,6 +274,59 @@ class ChannelNumberTests(unittest.TestCase):
                 build.normalize_channel("c", data, "c.yaml")
 
 
+class BumperMusicTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="neon-music-")
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.music = os.path.join(self.tmp, "assets", "bumpers", "music")
+        os.makedirs(self.music)
+
+    def touch(self, name):
+        path = os.path.join(self.music, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as handle:
+            handle.write(b"ID3")
+        return path
+
+    def test_music_accepts_string_or_list(self):
+        self.assertEqual(build.normalize_music("x/*.mp3", "c"), ["x/*.mp3"])
+        self.assertEqual(build.normalize_music(["a/*.mp3", "b/*.mp3"], "c"),
+                         ["a/*.mp3", "b/*.mp3"])
+        for bad in (5, True, [], [""], ["ok", 3]):
+            with self.assertRaises(build.BakeError):
+                build.normalize_music(bad, "c")
+
+    def test_resolves_served_files_in_stable_order(self):
+        self.touch("02 - Beta.mp3")
+        self.touch("01 - Alpha.mp3")
+        warnings = []
+        audio = build.bumper_audio(
+            ["assets/bumpers/music/*.mp3"], self.tmp, "channel demo", warnings.append
+        )
+        self.assertEqual([a["filename"] for a in audio], ["01 - Alpha.mp3", "02 - Beta.mp3"])
+        self.assertEqual([a["title"] for a in audio], ["Alpha", "Beta"])
+        self.assertEqual([a["id"] for a in audio], ["channel-demo-audio-1", "channel-demo-audio-2"])
+        self.assertEqual(warnings, [])
+
+    def test_ignores_files_outside_the_music_directory(self):
+        self.touch("inside.mp3")
+        outside = os.path.join(self.tmp, "outside.mp3")
+        with open(outside, "wb") as handle:
+            handle.write(b"ID3")
+        warnings = []
+        audio = build.bumper_audio(
+            ["assets/bumpers/music/*.mp3", "outside.mp3"], self.tmp, "demo", warnings.append
+        )
+        self.assertEqual([a["filename"] for a in audio], ["inside.mp3"])
+        self.assertTrue(any("outside" in w for w in warnings))
+
+    def test_empty_match_warns_and_returns_nothing(self):
+        warnings = []
+        audio = build.bumper_audio(["assets/bumpers/music/*.mp3"], self.tmp, "demo", warnings.append)
+        self.assertEqual(audio, [])
+        self.assertTrue(any("no bumper music" in w for w in warnings))
+
+
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="neon-build-")
@@ -297,9 +350,9 @@ class PipelineTests(unittest.TestCase):
             os.makedirs(os.path.dirname(target), exist_ok=True)
             shutil.copyfile(os.path.join(FIXTURES, *fixture), target)
 
-    def bake(self, extra=None):
+    def bake(self, extra=None, channels=CHANNELS):
         argv = [
-            "--channels", CHANNELS,
+            "--channels", channels,
             "--out", self.out,
             "--cache", self.cache,
             "--site", os.path.join(FIXTURES, "site.yaml"),
@@ -385,6 +438,39 @@ class PipelineTests(unittest.TestCase):
             ["Fixture platform identification.", "Fixture station break."],
         )
         self.assertTrue(all(b["active"] is True for b in platform["bumps"]))
+
+    def test_bumper_music_is_baked_into_platform_and_channel(self):
+        project = os.path.join(self.tmp, "music-project")
+        channels = os.path.join(project, "channels")
+        music = os.path.join(project, "assets", "bumpers", "music")
+        os.makedirs(music)
+        shutil.copytree(CHANNELS, channels)
+        for name in ("02 - Second.mp3", "01 - First.mp3"):
+            with open(os.path.join(music, name), "wb") as handle:
+                handle.write(b"ID3")
+        with open(os.path.join(channels, "_platform.yaml"), "w", encoding="utf-8") as handle:
+            handle.write('bumps:\n  copy: ["Platform."]\n'
+                         '  music: assets/bumpers/music/*.mp3\n')
+        channel_path = os.path.join(channels, "demo-channel.yaml")
+        with open(channel_path, "r", encoding="utf-8") as handle:
+            text = handle.read()
+        text = text.replace(
+            '  copy: ["Back in a moment.", \'Stay tuned!\']',
+            '  copy: ["Back in a moment.", \'Stay tuned!\']\n'
+            '  music: assets/bumpers/music/*.mp3',
+        )
+        with open(channel_path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+
+        self.bake(channels=channels)
+
+        platform = self.read_json("platform", "neon.json")
+        self.assertEqual([a["filename"] for a in platform["audio"]],
+                         ["01 - First.mp3", "02 - Second.mp3"])
+        self.assertEqual([a["title"] for a in platform["audio"]], ["First", "Second"])
+        manifest = self.read_json("manifests", "demo-channel", "v1.json")
+        self.assertEqual([a["filename"] for a in manifest["audio"]],
+                         ["01 - First.mp3", "02 - Second.mp3"])
 
     def test_platform_default_when_file_absent(self):
         bare = os.path.join(self.tmp, "bare-channels")

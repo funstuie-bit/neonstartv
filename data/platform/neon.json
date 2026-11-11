@@ -74,5 +74,31 @@
       "active": true
     }
   ],
-  "audio": []
+  "audio": [
+    {
+      "id": "platform-audio-1",
+      "filename": "01 - The Faithful 1989 4-Track Garage Master (85 BPM Half-Time Feel).mp3",
+      "title": "The Faithful 1989 4-Track Garage Master (85 BPM Half-Time Feel)"
+    },
+    {
+      "id": "platform-audio-2",
+      "filename": "02 - The 170 BPM Double-Time Sequencer Edition.mp3",
+      "title": "The 170 BPM Double-Time Sequencer Edition"
+    },
+    {
+      "id": "platform-audio-3",
+      "filename": "03 - The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition.mp3",
+      "title": "The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition"
+    },
+    {
+      "id": "platform-audio-4",
+      "filename": "04 - The Lo-Fi Chillhop - Study Beats Flip (-Opus Study Session-).mp3",
+      "title": "The Lo-Fi Chillhop - Study Beats Flip (-Opus Study Session-)"
+    },
+    {
+      "id": "platform-audio-5",
+      "filename": "05 - The 1989 Nocturnal Synthwave - Outrun Cruiser.mp3",
+      "title": "The 1989 Nocturnal Synthwave - Outrun Cruiser"
+    }
+  ]
 }

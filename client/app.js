@@ -161,6 +161,10 @@
 
   const SLIDE_MIN = 2500, SLIDE_BASE = 1500, SLIDE_PER_CHAR = 55;
   const INTRO_MS = 3500, BLACK_MS = 1000, GAP_MS = 1000, MID_MS = 300, CARD_MS = 10000;
+  // A channel loops every cycle, so elapsed time can cover thousands of laps (a
+  // three-item channel seeded in January is ~6,300 laps by November). The guard
+  // only exists to stop a zero-length schedule looping forever.
+  const CYCLE_GUARD = 100_000;
   const slideMs = (text) => Math.max(SLIDE_MIN, SLIDE_BASE + String(text).length * SLIDE_PER_CHAR);
   const slidesMs = (slides) => (slides || []).reduce((a, s) => a + slideMs(s.text), 0);
   const bumpMs = (ch, plat) =>
@@ -340,8 +344,8 @@
   function cycleAt(v, t) {
     let c = cycleOf(v, 0);
     let guard = 0;
-    while (t >= c.startMs + c.lengthMs && guard++ < 5000) c = cycleOf(v, c.lap + 1);
-    while (t < c.startMs && guard++ < 5000) c = cycleOf(v, c.lap - 1);
+    while (t >= c.startMs + c.lengthMs && guard++ < CYCLE_GUARD) c = cycleOf(v, c.lap + 1);
+    while (t < c.startMs && guard++ < CYCLE_GUARD) c = cycleOf(v, c.lap - 1);
     return c;
   }
 
@@ -499,7 +503,9 @@
       } else {
         text.innerHTML = bumpTextHTML(ph.text);
         text.classList.toggle("bump-text--standby", false);
-        const track = ph.phase === "channel" ? seg.channelAudio : seg.platformAudio;
+        const track = ph.phase === "channel"
+          ? (seg.channelAudio || seg.platformAudio)
+          : (ph.phase === "platform" ? seg.platformAudio : null);
         credit.hidden = !track;
         if (track) credit.textContent = `♫ "${track.title || track.filename || "untitled"}"${track.artist ? ` — ${track.artist}` : ""}${track.license ? ` · CC ${String(track.license).toUpperCase()} 4.0 · clip used` : ""}`;
       }
@@ -521,8 +527,9 @@
     }
     if (seg.type !== "bump") return stopAudio();
     const ph = bumpPhase(seg, tMs);
-    if (ph.phase === "channel" && seg.channelAudio) {
-      playTrack(audioA, seg.channelAudio, seg.channelAudio.startOffset || 0, seg.durationMs);
+    const channelTrack = seg.channelAudio || seg.platformAudio;
+    if (ph.phase === "channel" && channelTrack) {
+      playTrack(audioA, channelTrack, channelTrack.startOffset || 0, seg.durationMs);
     } else if (ph.phase === "platform" && seg.platformAudio) {
       playTrack(audioB, seg.platformAudio, seg.platformAudio.startOffset || 0, seg.durationMs);
     }
