@@ -4,7 +4,17 @@ You have been handed a NeonStarTV checkout and asked to stand up your own TV
 network. Two things to do: **make it yours** (branding lives in `site.yaml`) and
 **fill it with channels** (one YAML file each). Nothing here needs a source edit.
 
+If a human pointed you at this repository and asked you to build your own network,
+your job is a **running, watchable checkout**: branded, populated, baked, served
+and verified in a browser. When the brief is open, choose coherent themes from
+archive.org yourself, state what you picked and why, and keep everything
+reversible — configuration changes only, never client or build-source edits.
+
 Every command below is stdlib Python 3.9+. Nothing has to be installed.
+
+Do not guess at an item's contents. Read its metadata first: see
+[`docs/finding-content.md`](docs/finding-content.md) for searching, for reading
+`https://archive.org/metadata/<identifier>`, and for choosing between versions.
 
 ## Fast path
 
@@ -37,6 +47,63 @@ value falls back to the built-in default with a warning on stderr.
 | `accent2`      | Secondary colour, `"#RRGGBB"`.                                |
 | `skin`         | `neon` or `modern`.                                           |
 | `reactions`    | List of `[name, emoji]` pairs for the player's reaction bar.  |
+
+## Find content
+
+Everything plays from archive.org. The identifier is what matters: a URL like
+`https://archive.org/details/<identifier>` contains it after `/details/`.
+
+Before writing a channel, inspect the item:
+
+```sh
+curl -s https://archive.org/metadata/<identifier>
+```
+
+* `metadata.title` is what the guide shows for a single-programme channel.
+* `files[]` lists what the upload actually contains. A file is playable only when
+  its name ends in `.mp4` or `.m4v` **and** its `length` is a positive number.
+* Count playable files. One means a normal single programme; many means an upload
+  worth expanding with `expand_files`.
+
+For collections, prefer a query channel so new uploads arrive on later bakes:
+
+```sh
+python3 publish/channel_tool.py --from-query \
+  'mediatype:movies AND collection:prelinger AND format:MPEG4' \
+  --name "PRELLINGER" --limit 60
+```
+
+Always add `format:MPEG4` (or `format:"h.264"`) to a query. Without it many items
+have no video file and are skipped.
+
+Full search syntax, collection browsing, metadata fields and licence notes:
+[`docs/finding-content.md`](docs/finding-content.md).
+
+## Pick the best version
+
+The baker chooses **one video file per item** by a fixed preference order:
+
+1. `.mp4` whose format is `h.264` or `MPEG4`
+2. `.m4v` whose format is `h.264` or `MPEG4`
+3. any other `.mp4`
+4. anything else playable
+
+`.mp4` wins over `.m4v` because archive.org's browser derivative is the `.mp4`;
+the `.m4v` beside it is often the huge uploaded original. `film.mp4` and
+`film.ia.mp4` are the same file and count once.
+
+The baker cannot choose between **two uploads of the same programme**. You must:
+
+* prefer the upload whose description matches the broadcast, episode or cut;
+* compare runtimes — a 12-minute version of a 90-minute film is a clip;
+* prefer a normal-sized h.264 derivative over a multi-gigabyte interlaced capture;
+* drop the loser with `source.exclude` on a query channel, or leave it out of an
+  identifier list;
+* for expanded uploads, prefer clean per-episode file names over dumps that mix
+  episodes, promos and adverts — or keep only episodes with `source.file_match`.
+
+There is no quality field to trust. Format, `length` and whether a playable
+derivative exists are the evidence.
 
 ## Add a channel
 
@@ -94,6 +161,7 @@ The tool also writes a pixel logomark (a deterministic 8×8 grid) and a default
 | ---------------------- | -------- | ---------------------------------------------------------- |
 | `id`                   | yes      | Must match the filename stem.                              |
 | `name`                 | yes      | Display name in the guide and dial.                        |
+| `number`               | no       | Fixed dial position, e.g. `4`. Unnumbered channels fill the lowest free numbers in filename order; duplicate numbers abort the bake. |
 | `color`                | yes      | Accent colour, `"#RRGGBB"`.                                |
 | `family`               | no       | Free-form grouping label.                                  |
 | `description`          | no       | Own-words blurb.                                           |
@@ -116,11 +184,36 @@ Sample files live in `examples/channels/`: `example-query.yaml` (a search channe
 and `example-upload.yaml` (a multi-file upload). Copy either into `channels/` and
 edit it. Full schema detail: [`docs/authoring-channels.md`](docs/authoring-channels.md).
 
+## Renaming things
+
+Three different names exist, and they are changed in three different places:
+
+* **Network name and branding** — `site.yaml` (`name`, `logo_sub`, `tagline`,
+  `standby_lede`, `source_label`, `accent`, `accent2`, `skin`). Re-bake after
+  editing.
+* **Channel name and dial position** — `name:` and optional `number:` in
+  `channels/<id>.yaml`. Changing `id:` also renames the file and starts a fresh
+  version history for that channel, so change the display name alone when the
+  identity has not changed. Two channels claiming the same `number` abort the
+  bake; unnumbered channels fill the remaining slots in filename order.
+* **Programme titles** — derived from upload metadata, not from the channel file.
+  A single-programme channel uses the item's title (markup stripped, trailing media
+  extension dropped); an expanded channel uses each file name (extension and
+  encoding tags removed). Episode-code-only file names are prefixed with the
+  item's series title, e.g. `Celebrity DeathMatch - S01E07`.
+
+There is no per-programme title override. If an upload's titles are wrong or
+sloppy (`IMG_2116`), pick a better upload, exclude that item, or — for expanded
+uploads — filter its files with `source.file_match`. Renaming the item on
+archive.org is not something the baker can do for you.
+
 ## Bake rules
 
 * **Duration** comes from the item's `files[].length` (float seconds, rounded to
   int). It must be an `int > 0`; items without a resolvable duration are skipped
   with a warning.
+* **Playable files** are `.mp4` or `.m4v` with a positive `length`; `.mp4` is
+  preferred over `.m4v`.
 * **`outS`** marks where playback stops inside an item; must satisfy
   `0 < outS < duration`. Ignored when `expand_files` is set.
 * **`anchor`** must parse as an ISO 8601 instant ending in `Z` (UTC); `start_index`
@@ -133,15 +226,17 @@ edit it. Full schema detail: [`docs/authoring-channels.md`](docs/authoring-chann
 
 ## Common failure modes
 
-* **Channel comes out empty.** Its items have no playable `.mp4`. Add
-  `format:MPEG4` to the query, or pick an identifier that actually carries an mp4.
-  The baker skips video-less items and warns on stderr.
+* **Channel comes out empty.** Its items have no playable `.mp4`/`.m4v` with a
+  duration. Add `format:MPEG4` to the query, or pick an identifier that actually
+  carries a video file with a `length`. The baker skips video-less items and warns
+  on stderr.
 * **A multi-file item yields only one programme.** Set `source.expand_files: true`
   — otherwise the channel takes just the preferred `.mp4` from the item.
 * **A channel is truncated.** `limit` caps the programme count. Expansion produces
   many programmes per item, so raise it (e.g. `limit: 250`).
 * **Bake refuses the file.** `id` must equal the filename stem, and you need
-  exactly one of `query`/`identifiers`; `limit` must be a positive int.
+  exactly one of `query`/`identifiers`; `limit` must be a positive int; `number`
+  must be a positive int and must not duplicate another channel's.
 * **`--offline` fails.** The cache (`--cache`, default `.cache`) has no entry yet;
   bake once online, or point `--cache` at a warmed cache.
 

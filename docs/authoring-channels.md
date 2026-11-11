@@ -43,8 +43,21 @@ not supported.
 | `schedule.anchor`     | yes      | ISO 8601 UTC instant marking the start of the channel's schedule.        |
 | `schedule.start_index`| yes      | Index into the ordered item list at which the anchor begins.             |
 
-Every channel must supply exactly one of `source.query` or
-`source.identifiers`.
+Every channel must supply exactly one of `source.query` or `source.identifiers`.
+
+`number` is optional. Channels with an explicit number keep it; channels without
+one fill the lowest free numbers in filename order. The final lineup is sorted by
+number, so one channel can be pulled forward without renaming any files:
+
+```yaml
+id: y2k
+name: Y2K
+number: 4
+```
+
+Numbers must be positive integers and unique — two channels claiming the same
+number abort the bake with both ids named. A channel's number does not affect its
+schedule; it only decides the dial position.
 
 ## Pixel logomarks
 
@@ -163,6 +176,48 @@ source:
 
 `format:MPEG4` matches the h.264 derivative most items carry; `format:"h.264"` is
 an equivalent spelling.
+
+Search syntax, collection browsing and metadata inspection are covered in
+[`finding-content.md`](finding-content.md). Check the candidate item's `files[]`
+list before trusting it; the baker can only use a file with a playable extension
+and a positive `length`.
+
+## Picking the best version
+
+For a single-programme channel the baker takes **one video file per item**, by
+this preference order:
+
+1. `.mp4` whose archive.org format is `h.264` or `MPEG4`;
+2. `.m4v` whose format is `h.264` or `MPEG4`;
+3. any other `.mp4`;
+4. anything else playable.
+
+The `.mp4` wins because archive.org's browser-sized derivative is the `.mp4`, while
+the `.m4v` beside it is usually the much larger uploaded original. `film.mp4` and
+`film.ia.mp4` are the same file and count once.
+
+When the same programme exists as **two separate uploads**, the baker has no way to
+rank them. Choose deliberately:
+
+* keep the upload whose description identifies the right broadcast, episode or cut;
+* compare `length` — a short version is a clip, not the programme;
+* prefer a normal-sized h.264 derivative over a multi-gigabyte interlaced capture;
+* drop the other with `source.exclude` on a query channel, or omit it from an
+  identifier list;
+* for expanded uploads, prefer clean per-episode file names, or filter with
+  `source.file_match`.
+
+## Renaming
+
+* **Network** — `site.yaml` fields (`name`, `logo_sub`, `tagline`, `standby_lede`,
+  `source_label`, `accent`, `accent2`, `skin`, `reactions`). Re-bake to apply.
+* **Channel** — `name:` and `number:` inside `channels/<id>.yaml`. Renaming the
+  file/`id` creates a new channel identity with a fresh version history; if only
+  the label is wrong, change `name`.
+* **Programme** — derived from the upload, never from the channel file. Single-item
+  channels use the item title; expanded channels use the file name. There is no
+  per-programme override, so pick a better upload, exclude the item, or filter its
+  files. See “Item titles and descriptions” above for the cleanup applied.
 
 ## Bake rules
 
