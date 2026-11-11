@@ -1,6 +1,6 @@
 {
   "engine": 2,
-  "generatedAt": "2026-11-11T02:36:42Z",
+  "generatedAt": "2026-11-11T02:57:56Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
     {
@@ -193,14 +193,14 @@
         ]
       },
       "stats": {
-        "items": 114,
-        "videoSeconds": 440641
+        "items": 118,
+        "videoSeconds": 458473
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/comedy-club/v2.json",
-          "details": "details/comedy-club/v2.json",
+          "v": 3,
+          "manifest": "manifests/comedy-club/v3.json",
+          "details": "details/comedy-club/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -805,14 +805,14 @@
         ]
       },
       "stats": {
-        "items": 79,
-        "videoSeconds": 267986
+        "items": 80,
+        "videoSeconds": 275380
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/saturday-morning/v3.json",
-          "details": "details/saturday-morning/v3.json",
+          "v": 4,
+          "manifest": "manifests/saturday-morning/v4.json",
+          "details": "details/saturday-morning/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1078,13 +1078,13 @@
       },
       "stats": {
         "items": 50,
-        "videoSeconds": 48186
+        "videoSeconds": 47582
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/sprt/v1.json",
-          "details": "details/sprt/v1.json",
+          "v": 2,
+          "manifest": "manifests/sprt/v2.json",
+          "details": "details/sprt/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1248,13 +1248,13 @@
       },
       "stats": {
         "items": 31,
-        "videoSeconds": 50649
+        "videoSeconds": 50896
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/wild/v1.json",
-          "details": "details/wild/v1.json",
+          "v": 2,
+          "manifest": "manifests/wild/v2.json",
+          "details": "details/wild/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000

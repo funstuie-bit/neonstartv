@@ -354,6 +354,8 @@ button{font:inherit;color:inherit}
 .tuning-dots span:nth-child(3){animation-delay:.4s}
 .tuning-dots span:nth-child(4){animation-delay:.6s}
 .tuning-slate-ch{margin-top:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:#fff9;text-transform:uppercase}
+.tuning-slate-note{margin-top:8px;max-width:44ch;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;
+  color:#ffd9d9;text-transform:uppercase;line-height:1.6}
 
 .theme-neon .tuning-slate{background:linear-gradient(180deg,#102080,#001040);box-shadow:var(--epg-ring-thin)}
 .theme-neon .tuning-slate-inner{animation:none}

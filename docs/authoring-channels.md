@@ -86,8 +86,8 @@ bumps:
 
 A lot of archive.org uploads are **one item containing many video files** — a whole
 series in a single item, plus promos, adverts and extras. By default a channel takes
-one video file per item (the preferred `.mp4`), which for such an upload means you
-get whichever file happens to come first.
+one video file per item (the preferred `.mp4`, or `.m4v` when the upload has no
+`.mp4`), which for such an upload means you get whichever file happens to come first.
 
 Set `expand_files: true` and every playable video file in the item becomes its own
 programme:

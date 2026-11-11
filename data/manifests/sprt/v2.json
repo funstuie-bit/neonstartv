@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "sprt",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "GeneTunneyVersusJackDempsey",
@@ -122,6 +122,12 @@
       "mp4": "fc-fc-40.mp4",
       "duration": 535,
       "title": "fc fc 40"
+    },
+    {
+      "id": "0935ASportsCalendar1926",
+      "mp4": "0935_A_Sports_Calendar_1926.m4v",
+      "duration": 823,
+      "title": "0935_A_Sports_Calendar_1926"
     },
     {
       "id": "0935ASportsCalendar1926",
@@ -296,12 +302,6 @@
       "mp4": "womeninsportsaninformalhistory.mp4",
       "duration": 1744,
       "title": "womeninsportsaninformalhistory"
-    },
-    {
-      "id": "silverintogold_201705",
-      "mp4": "silverintogold_201705.mp4",
-      "duration": 1427,
-      "title": "silverintogold 201705"
     }
   ],
   "bumps": [

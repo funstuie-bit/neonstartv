@@ -1,6 +1,6 @@
 {
   "channel": "sprt",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "description": "Boxing. Championship. Gene Tunney vs Jack Dempsey (2nd meeting). All rounds. Sep. 22, 1927. Soldiers Field, Chicago, Illinois, United States. http://m-baer.narod.ru/dempsey.htm",
@@ -124,6 +124,12 @@
         "FedFlix",
         "usgovfilms",
         "newsandpublicaffairs"
+      ]
+    },
+    {
+      "description": "Silent film looks at a variety of sports and outdoor activities that are done throughout the seasons.",
+      "collection": [
+        "prelinger"
       ]
     },
     {
@@ -323,13 +329,6 @@
     },
     {
       "description": "Surveys the participation of women in sports from classical times to the present day. Discusses prejudice against the physically active woman, the growing awareness of women's rights as sports participants, and the new enthusiasm of women for sports",
-      "collection": [
-        "educationalfilms",
-        "ephemera"
-      ]
-    },
-    {
-      "description": "Melissa Martin Camera, Wah Ho Chan, John Else ; music, Richard Marriott VHS Junior high school through college students and adults Sister Marion Irvine and Gail Roper tell how they overcame personal obstacles, as well as social pressures against female athletes, to become world-class competitors. They help motivate viewers to strive to become the best they can be, regardless of age \"C443.\"",
       "collection": [
         "educationalfilms",
         "ephemera"

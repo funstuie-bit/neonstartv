@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "wild",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "wild-america-backyard-wildlife-1996",
@@ -62,6 +62,12 @@
       "mp4": "insects_astray_512kb.mp4",
       "duration": 1535,
       "title": "insects_astray_512kb"
+    },
+    {
+      "id": "SpiritOfTheArctic",
+      "mp4": "SpiritOfTheArctic.m4v",
+      "duration": 1568,
+      "title": "SpiritOfTheArctic"
     },
     {
       "id": "SpiritOfTheArctic",
@@ -182,12 +188,6 @@
       "mp4": "PrivateL1947_256kb.mp4",
       "duration": 1322,
       "title": "PrivateL1947_256kb"
-    },
-    {
-      "id": "PrivateL1947",
-      "mp4": "PrivateL1947_512kb.mp4",
-      "duration": 1321,
-      "title": "PrivateL1947_512kb"
     }
   ],
   "bumps": [

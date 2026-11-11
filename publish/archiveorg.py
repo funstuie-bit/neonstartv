@@ -131,6 +131,16 @@ def _file_length(entry):
         return None
 
 
+# The MP4 family reaches the browser under both extensions, and archive.org uses
+# each: an upload that carries only `.m4v` plays fine but used to be dropped.
+_VIDEO_EXTENSIONS = (".mp4", ".m4v")
+
+
+def _is_video(entry):
+    name = entry.get("name") or ""
+    return name.lower().endswith(_VIDEO_EXTENSIONS)
+
+
 def _is_mp4(entry):
     name = entry.get("name") or ""
     return name.lower().endswith(".mp4")
@@ -149,7 +159,7 @@ def list_videos(files):
     """
     keep = {}
     for entry in files or []:
-        if not isinstance(entry, dict) or not _is_mp4(entry):
+        if not isinstance(entry, dict) or not _is_video(entry):
             continue
         name = entry.get("name")
         length = _file_length(entry)
@@ -158,33 +168,41 @@ def list_videos(files):
         keep[name] = length
     # archive.org commonly publishes both `film.mp4` and `film.ia.mp4` — keep one
     for name in list(keep):
-        if name.lower().endswith(".ia.mp4"):
-            twin = name[: -len(".ia.mp4")] + ".mp4"
-            if twin in keep:
-                del keep[name]
+        lower = name.lower()
+        for ext in _VIDEO_EXTENSIONS:
+            if lower.endswith(".ia" + ext):
+                twin = name[: -len(".ia" + ext)] + name[-len(ext):]
+                if twin in keep:
+                    del keep[name]
+                break
     return sorted(keep.items(), key=lambda pair: pair[0].lower())
 
 
 def pick_video(files):
     """Return ``(name, duration_float)`` for the preferred video file.
 
-    Preference order: an ``.mp4`` whose ``format`` mentions ``h.264`` or
-    ``MPEG4``; otherwise the first ``.mp4``.  Files without a usable
-    positive ``length`` are ignored.  Returns ``(None, None)`` when no
+    Preference order: a playable ``.mp4``, then a playable ``.m4v``, then the
+    remaining files in list order.  ``.mp4`` wins over ``.m4v`` because archive.org
+    publishes its browser-sized h.264 derivative as ``.mp4`` beside the uploaded
+    original (which can be the same film at ten times the size).  Files without a
+    usable positive ``length`` are ignored.  Returns ``(None, None)`` when no
     candidate exists.
     """
     candidates = []
     for entry in files or []:
-        if not isinstance(entry, dict) or not _is_mp4(entry):
+        if not isinstance(entry, dict) or not _is_video(entry):
             continue
         length = _file_length(entry)
         if length is None or length <= 0:
             continue
         candidates.append((entry.get("name"), length, entry))
-    for name, length, entry in candidates:
-        if _is_preferred(entry):
-            return name, length
-    if candidates:
-        name, length, _ = candidates[0]
+    ordered = (
+        [c for c in candidates if _is_mp4(c[2]) and _is_preferred(c[2])]
+        + [c for c in candidates if not _is_mp4(c[2]) and _is_preferred(c[2])]
+        + [c for c in candidates if _is_mp4(c[2]) and not _is_preferred(c[2])]
+        + [c for c in candidates if not _is_mp4(c[2]) and not _is_preferred(c[2])]
+    )
+    if ordered:
+        name, length, _ = ordered[0]
         return name, length
     return None, None

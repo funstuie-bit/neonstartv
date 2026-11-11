@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "saturday-morning",
-  "version": 3,
+  "version": 4,
   "items": [
     {
       "id": "marabelle-friends",
@@ -442,6 +442,13 @@
       "mp4": "VIDEO_TS 0.mp4",
       "duration": 6666,
       "title": "102 Dalmatians/102 Dálmatas Spanish VHS Bootleg Tape",
+      "year": "2020"
+    },
+    {
+      "id": "xmas9221",
+      "mp4": "Cn Nick-1 (2).m4v",
+      "duration": 7394,
+      "title": "12 VHS Backup Tapes on DVD (Re-Ripped With Better Quality)",
       "year": "2020"
     },
     {
