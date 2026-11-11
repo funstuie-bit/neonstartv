@@ -665,9 +665,11 @@
 
   function renderGrid() {
     const grid = $("#tvGrid");
+    const stage = document.querySelector(".stage");
     // drop any snapped sizing from the previous pass so we measure the live layout
     grid.style.flex = "";
     grid.style.height = "";
+    if (stage) stage.style.height = "";
     const now = nowMs();
     const from = now - WINDOW_BACK_MS, to = now + WINDOW_FWD_MS;
     const span = to - from;
@@ -769,18 +771,20 @@
     }
 
     // Show whole rows: the guide is a scroller, so without this a half-row sits
-    // against the status bar. Snap the height to a multiple of the row height and
-    // hand the remainder to the stage above (the video simply letterboxes a little).
-    const stage = document.querySelector(".stage");
-    if (stage) stage.style.height = "";
-    if (window.innerWidth > 1100) {
-      const ROW_H = 50;
-      const avail = grid.clientHeight;
+    // against the status bar. Snap the height to a multiple of the real rendered
+    // row height (minus the sticky time header) and let the stage above take the
+    // leftover — it grows from a fixed flex-basis.
+    if (rows.length && window.innerWidth > 1100) {
+      const head = grid.querySelector(".grid-time-header");
+      const headH = head ? head.getBoundingClientRect().height : 0;
+      const firstRow = grid.querySelector(".grid-row");
+      const ROW_H = firstRow ? Math.round(firstRow.getBoundingClientRect().height) : 56;
+      const avail = grid.clientHeight - headH;
       const fits = Math.max(2, Math.floor(avail / ROW_H));
       const remainder = avail - fits * ROW_H;
+      grid.style.flex = "0 0 auto";
+      grid.style.height = `${Math.round(headH + fits * ROW_H)}px`;
       if (remainder > 0 && stage) {
-        grid.style.flex = "0 0 auto";
-        grid.style.height = `${fits * ROW_H}px`;
         stage.style.height = `${Math.round(stage.getBoundingClientRect().height + remainder)}px`;
       }
     }

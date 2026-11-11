@@ -52,6 +52,18 @@ def _guess_type(path):
     return CONTENT_TYPES.get(ext, "application/octet-stream")
 
 
+# The guide is updated by replacing the whole build behind a symlink, so cached
+# manifests would otherwise pin an old schedule (and old titles) in the browser.
+REVALIDATE_TYPES = {
+    ".html", ".htm", ".css", ".js", ".mjs", ".json", ".webmanifest", ".map",
+}
+
+
+def _cache_control(path):
+    ext = os.path.splitext(path)[1].lower()
+    return [("Cache-Control", "no-cache")] if ext in REVALIDATE_TYPES else []
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "NeonStarTV/0.1"
     sys_version = ""
@@ -168,7 +180,7 @@ class Handler(BaseHTTPRequestHandler):
                             ("Content-Length", str(size)),
                             ("Accept-Ranges", "bytes"),
                             ("Last-Modified", self.date_time_string(mtime)),
-                        ],
+                        ] + _cache_control(absolute),
                     )
                     if send_body:
                         self.wfile.write(fh.read(size))
@@ -184,7 +196,7 @@ class Handler(BaseHTTPRequestHandler):
                             ("Accept-Ranges", "bytes"),
                             ("Content-Range", "bytes %d-%d/%d" % (start, end, size)),
                             ("Last-Modified", self.date_time_string(mtime)),
-                        ],
+                        ] + _cache_control(absolute),
                     )
                     if send_body:
                         self.wfile.write(chunk)
