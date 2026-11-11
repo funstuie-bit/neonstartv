@@ -775,9 +775,12 @@
     // row height (minus the sticky time header) and let the stage above take the
     // leftover — it grows from a fixed flex-basis.
     if (rows.length && window.innerWidth > 1100) {
-      const head = grid.querySelector(".grid-time-header");
-      const headH = head ? head.getBoundingClientRect().height : 0;
       const firstRow = grid.querySelector(".grid-row");
+      // Offset of the first row inside the scroller, i.e. what the sticky
+      // time header actually occupies in flow (its rect can overhang).
+      const headH = firstRow
+        ? Math.round(firstRow.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop)
+        : 0;
       const ROW_H = firstRow ? Math.round(firstRow.getBoundingClientRect().height) : 56;
       const avail = grid.clientHeight - headH;
       const fits = Math.max(2, Math.floor(avail / ROW_H));
@@ -1115,11 +1118,15 @@
     let paused = false;
     grid.addEventListener("mouseenter", () => { paused = true; });
     grid.addEventListener("mouseleave", () => { paused = false; });
+    // Step a whole row at a time: a pixel drift hides the top row under the
+    // sticky time header and leaves a sliver of the next row at the bottom.
     setInterval(() => {
       if (paused || !autoScroll) return;
+      const row = grid.querySelector(".grid-row");
+      const step = row ? row.offsetHeight : 56;
       if (grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 2) grid.scrollTop = 0;
-      else grid.scrollTop += 1;
-    }, 90);
+      else grid.scrollTop += step;
+    }, 5000);
   }
 
   /* =========================================================== DVR + OSD */
