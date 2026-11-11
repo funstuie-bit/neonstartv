@@ -53,6 +53,11 @@ python3 publish/channel_tool.py --from-query 'mediatype:movies AND collection:pr
 Keep the `format:MPEG4` part — without it many archive.org items have no playable
 video and the channel comes out empty.
 
+For how to find good uploads, read item metadata, and choose between several
+versions of the same programme, see [`finding-content.md`](finding-content.md).
+If you would rather delegate, point an AI agent at this repository and ask it to
+build your network — the prompt is in the [README](../README.md#build-your-own-with-an-agent).
+
 Ready-made samples live in `examples/channels/`; copy one into `channels/` and
 edit it if you prefer to start from a template. Every field is explained in
 [`authoring-channels.md`](authoring-channels.md).
@@ -72,8 +77,8 @@ header is the clock the guide syncs to, so keep it accurate. See
 
 ## When a channel comes out empty
 
-The baker skips any item without a playable `.mp4`, warning on stderr as it goes.
-If a channel shows nothing:
+The baker skips any item without a playable `.mp4`/`.m4v` and a positive duration,
+warning on stderr as it goes. If a channel shows nothing:
 
 * **Query channel** — add `format:MPEG4` to the query.
 * **Single item** — pick an upload that actually carries an mp4 file.

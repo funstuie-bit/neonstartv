@@ -23,10 +23,28 @@ make template TEMPLATE_OUT=../my-tv-template           # export a clean starter 
 `make init` writes `site.yaml` (name, straplines, colours, reactions) and one
 ready-to-watch channel; `make new-channel` writes a channel file from an
 archive.org URL or identifier; `make template` exports this tree without the
-maintainer's `channels/` and `data/`, ready to release or hand to someone else.
+instance’s `channels/` and `data/`, ready to release or hand to someone else.
 
 See [`docs/quickstart.md`](docs/quickstart.md) for the newcomer walkthrough and
 [`AGENT.md`](AGENT.md) for the command reference an AI agent can follow.
+
+## Build your own with an agent
+
+You can hand the whole job to an AI coding agent (Claude Code, Codex, omp, …).
+Point it at this repository and tell it to build its own network:
+
+> Read `AGENT.md` and `docs/finding-content.md` in this repository. Build me my
+> own NeonStarTV network: choose a name and branding in `site.yaml`, source six to
+> ten coherent channels from archive.org, verify every item by reading its
+> metadata (playable `.mp4`/`.m4v`, sensible duration), bake, serve it, and prove
+> the guide and at least one channel play in a browser. Change configuration only
+> — do not edit the client or build source. Tell me what you chose and why.
+
+`AGENT.md` is written for the agent: commands, the channel field reference, bake
+rules and the failure modes to check first. [`docs/finding-content.md`](docs/finding-content.md)
+covers searching archive.org, reading item metadata, and choosing between several
+uploaded versions of the same programme. [`docs/authoring-channels.md`](docs/authoring-channels.md)
+is the full schema.
 
 ## Quickstart
 
@@ -96,7 +114,7 @@ behind it you are. Favourites and the snow toggle are stored in `localStorage`.
 | `publish/nightly.py` | Bakes and swaps in a fresh release without touching `data/`.     |
 | `publish/launchd.py` | Installs the serve + nightly-bake LaunchAgents.                 |
 | `tests/`             | Test suite.                                                      |
-| `docs/`              | Quickstart, channel authoring, deployment and licensing guides.  |
+| `docs/`              | Quickstart, content discovery, channel authoring, deployment and licensing. |
 | `Makefile`           | `publish`, `dist`, `serve`, `refresh`, `install-agents`, `check`. |
 | `brag-output-2026-10-16-221101/` | Launch video, GIF, poster, share copy and its HyperFrames source. |
 
@@ -114,9 +132,11 @@ zero so every player grabs the same thumbnail; `brag.gif` is the same film as a
 
 Add a `<id>.yaml` file under `channels/`, run `make publish`, and the channel
 appears in the guide. The channel file names the archive.org query or
-identifiers, the display name and colour, and the schedule anchor. See
-[`docs/authoring-channels.md`](docs/authoring-channels.md) for the full field
-reference and the bake rules.
+identifiers, the display name and colour, the optional dial `number`, and the
+schedule anchor. See [`docs/authoring-channels.md`](docs/authoring-channels.md)
+for the full field reference and the bake rules, and
+[`docs/finding-content.md`](docs/finding-content.md) for finding items and picking
+the best uploaded version.
 
 ## Deploy
 
