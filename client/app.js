@@ -279,7 +279,8 @@
         platform = platformCache.get(manifest.platform);
       }
       out.push({
-        id: ch.id, num: i + 1, name: ch.name, emoji: ch.emoji || "", color: ch.color || null,
+        id: ch.id, num: Number.isInteger(ch.number) ? ch.number : i + 1,
+        name: ch.name, emoji: ch.emoji || "", color: ch.color || null,
         description: ch.description || "", family: ch.family || null, logomark: ch.logomark || null,
         stats: ch.stats || {}, audioOverlay: !!ch.audioOverlay,
         hidden: !!ch.debugOnly && !debug,

@@ -227,6 +227,53 @@ class ChannelValidationTests(unittest.TestCase):
         self.assertEqual(channel["logomark"], {"type": "pixel", "rows": ["..cc.."]})
 
 
+class ChannelNumberTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="neon-numbers-")
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def _write(self, channel_id, extra=""):
+        text = (
+            "id: %s\nname: %s\ncolor: \"#fff\"\n%s"
+            "source:\n  query: \"mediatype:movies\"\n"
+            "schedule:\n  anchor: 2026-01-01T00:00:00Z\n  start_index: 0\n"
+            % (channel_id, channel_id.upper(), extra)
+        )
+        with open(os.path.join(self.tmp, channel_id + ".yaml"), "w", encoding="utf-8") as handle:
+            handle.write(text)
+
+    def test_default_order_is_alphabetical(self):
+        for channel_id in ("alpha", "beta", "gamma"):
+            self._write(channel_id)
+        channels = build.load_channels(self.tmp)
+        self.assertEqual([c["id"] for c in channels], ["alpha", "beta", "gamma"])
+        self.assertEqual([c["number"] for c in channels], [1, 2, 3])
+
+    def test_explicit_number_pulls_one_channel_forward(self):
+        for channel_id in ("alpha", "beta", "gamma", "delta"):
+            self._write(channel_id)
+        self._write("delta", extra="number: 2\n")
+        channels = build.load_channels(self.tmp)
+        self.assertEqual([c["id"] for c in channels], ["alpha", "delta", "beta", "gamma"])
+        self.assertEqual([c["number"] for c in channels], [1, 2, 3, 4])
+
+    def test_duplicate_numbers_are_rejected(self):
+        self._write("alpha", extra="number: 2\n")
+        self._write("beta", extra="number: 2\n")
+        with self.assertRaises(build.BakeError):
+            build.load_channels(self.tmp)
+
+    def test_bad_number_is_rejected(self):
+        for bad in ("zero: 0\n", "text: \"four\"\n", "boolean: true\n"):
+            field, value = bad.split(":", 1)
+            data = {"id": "c", "name": "C", "color": "#fff", "number": None,
+                    "source": {"query": "q"},
+                    "schedule": {"anchor": "2026-01-01T00:00:00Z", "start_index": 0}}
+            data["number"] = {"zero": 0, "text": "four", "boolean": True}[field]
+            with self.assertRaises(build.BakeError):
+                build.normalize_channel("c", data, "c.yaml")
+
+
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="neon-build-")
