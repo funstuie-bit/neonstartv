@@ -14,10 +14,13 @@ import shutil
 import sys
 
 # Directories that belong to an instance, not to the released template.
-EXCLUDED_DIRS = {"channels", "data", "dist", ".cache", ".git", ".omp", "__pycache__"}
+EXCLUDED_DIRS = {"channels", "data", "dist", "releases", ".cache", ".git", ".omp",
+                 "__pycache__"}
 EXCLUDED_SUFFIXES = (".pyc",)
 # The instance's own branding is replaced with a fresh one.
 EXCLUDED_FILES = {"site.yaml"}
+# Build caches and OS litter, dropped wherever they appear.
+EXCLUDED_ANYWHERE = {"__pycache__", ".DS_Store", ".hyperframes"}
 
 SITE_TEMPLATE = """\
 name: {name}
@@ -55,7 +58,8 @@ def make_ignore(src_root):
 
     Instance-owned directories are only excluded at the root, so a nested
     ``examples/channels/`` (sample definitions, not the live set) is kept.
-    Bytecode is dropped wherever it appears.
+    Bytecode, OS litter and frame-cache directories are dropped wherever they
+    appear.
     """
     src_abs = os.path.abspath(src_root)
 
@@ -63,7 +67,7 @@ def make_ignore(src_root):
         at_root = os.path.abspath(directory) == src_abs
         ignored = []
         for name in names:
-            if name == "__pycache__" or name.endswith(EXCLUDED_SUFFIXES):
+            if name in EXCLUDED_ANYWHERE or name.endswith(EXCLUDED_SUFFIXES):
                 ignored.append(name)
             elif at_root and (name in EXCLUDED_DIRS or name in EXCLUDED_FILES):
                 ignored.append(name)
