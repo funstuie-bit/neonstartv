@@ -5,7 +5,20 @@ of channels that all run off one shared clock, so every screen agrees on what is
 on right now. It is a static site — you bake it once, copy the files to any web
 host, and there is nothing running server-side.
 
-## The three commands
+## Run it as-is
+
+A full checkout already contains `channels/` and the baked `data/`, so there is
+nothing to fetch:
+
+```sh
+make dist      # assemble the finished site in dist/ from the committed data/
+make serve     # open http://127.0.0.1:8899/
+```
+
+That is the network as published: 39 channels and 2,562 programmes on the shared
+clock. Media still streams from archive.org.
+
+## Rebuild or start a new network
 
 ```sh
 make publish   # gather the videos and write data/
@@ -14,20 +27,30 @@ make serve     # serve it at http://127.0.0.1:8899/
 ```
 
 Open <http://127.0.0.1:8899/> and you are watching. You need Python 3.9+ (nothing
-to install) and network access to archive.org for the first bake.
+to install) and network access to archive.org for a bake.
+
+If this checkout has no `channels/` and `data/` (a starter export), start with
+`make init NAME="My TV"` — see below. To replace a full instance with your own
+network, remove the instance first:
+
+```sh
+rm -rf channels data dist
+make init NAME="My TV"
+```
 
 ## Make it yours
 
-The name, straplines and colours are configuration, not code. If you have not
-already, create a starting setup:
+The name, straplines and colours are configuration, not code. On a full checkout,
+edit the existing `site.yaml`; on a starter export, create one:
 
 ```sh
 python3 publish/init.py --name "My TV"    # or: make init NAME="My TV"
 ```
 
 That writes `site.yaml` (your branding) and `channels/first-channel.yaml` (a
-channel that is watchable immediately). Edit `site.yaml` to change the network
-name, tagline, colours, skin and reactions, then re-run `make publish`.
+channel that is watchable immediately). It never overwrites, so on a populated
+checkout it leaves the existing network alone. Edit `site.yaml` to change the
+network name, tagline, colours, skin and reactions, then re-run `make publish`.
 
 ## Add content
 
@@ -56,7 +79,8 @@ video and the channel comes out empty.
 For how to find good uploads, read item metadata, and choose between several
 versions of the same programme, see [`finding-content.md`](finding-content.md).
 If you would rather delegate, point an AI agent at this repository and ask it to
-build your network — the prompt is in the [README](../README.md#build-your-own-with-an-agent).
+build your network — the prompts are in the
+[README](../README.md#build-or-deploy-with-an-agent).
 
 Ready-made samples live in `examples/channels/`; copy one into `channels/` and
 edit it if you prefer to start from a template. Every field is explained in
