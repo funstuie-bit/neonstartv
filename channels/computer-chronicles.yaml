@@ -2,6 +2,7 @@
 # See docs/authoring-channels.md for every field.
 id: computer-chronicles
 name: COMPUTER CHRONICLES
+number: 17
 color: "#00E5FF"
 family: tv-series
 description: "The long-running computer show, in order, all of it — beige boxes, bold predictions, and the occasional demo that no longer runs."

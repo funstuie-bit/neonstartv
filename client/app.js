@@ -592,6 +592,7 @@
       updateLiveUI();
     }
     if (mode === "paused") { video.pause(); stopAudio(); }
+    syncFsIdle();
   }
 
   function applyPosition() {
@@ -892,22 +893,13 @@
   let REACTIONS = [["laugh", "😂"], ["skull", "💀"], ["shocked", "😱"], ["fire", "🔥"],
                    ["question", "❓"], ["poo", "💩"], ["heart", "❤️"]];
   const LS_REACT = "local-archive-tv:reactions";
-  const LS_CHAT = "local-archive-tv:chat";
 
   const socialKey = (pos, item) => `${tuned.id}/${item ? item.id : "break"}`;
   const readStore = (key) => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (_) { return {}; } };
   const writeStore = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} };
 
-  let socialFor = null;
-
   function renderSocial(pos, item) {
     const key = socialKey(pos, item);
-    if (socialFor !== key) {
-      socialFor = key;
-      $("#commentList").replaceChildren();
-      const chat = readStore(LS_CHAT)[key] || [];
-      for (const c of chat) addCommentRow(c);
-    }
     const reacts = readStore(LS_REACT)[key] || {};
     const bar = $("#reactions");
     bar.replaceChildren();
@@ -921,7 +913,6 @@
       b.addEventListener("click", () => react(name, emoji, key));
       bar.appendChild(b);
     }
-    renderMarkers(key);
   }
 
   function react(name, emoji, key) {
@@ -941,49 +932,6 @@
     el.style.setProperty("--drift", `${(Math.random() * 40 - 20).toFixed(0)}px`);
     $("#videoWrap").appendChild(el);
     setTimeout(() => el.remove(), 2200);
-  }
-
-  function addCommentRow(c) {
-    const row = document.createElement("div");
-    row.className = "comment-row";
-    row.innerHTML = `<span class="comment-time">${mmss(c.at)}</span>
-      <span class="comment-text">${esc(c.text)}</span>
-      <span class="comment-mark" title="jump to ${mmss(c.at)}">↦</span>`;
-    row.querySelector(".comment-mark").addEventListener("click", () => {
-      if (mode !== "playing" || !lastPos || lastPos.seg.type !== "video") return;
-      try { video.currentTime = c.at; } catch (_) {}
-    });
-    $("#commentList").appendChild(row);
-  }
-
-  function postComment() {
-    const input = $("#commentInput");
-    const text = input.value.trim();
-    if (!text || !lastPos) return;
-    const key = socialKey(lastPos, lastPos.seg.type === "video" ? lastPos.seg.item : null);
-    const store = readStore(LS_CHAT);
-    store[key] = store[key] || [];
-    const c = { at: Math.round(lastPos.offsetSec), text, when: Date.now() };
-    store[key].push(c);
-    writeStore(LS_CHAT, store);
-    addCommentRow(c);
-    renderMarkers(key);
-    input.value = "";
-  }
-
-  function renderMarkers(key) {
-    const chat = readStore(LS_CHAT)[key] || [];
-    const wrap = $("#vcrMarkers");
-    wrap.replaceChildren();
-    if (!lastPos || lastPos.seg.type !== "video") return;
-    const dur = lastPos.seg.durationMs / 1000;
-    for (const c of chat) {
-      const m = document.createElement("span");
-      m.className = "comment-marker";
-      m.style.left = `${Math.min(100, (c.at / dur) * 100)}%`;
-      m.title = `${mmss(c.at)} — ${c.text}`;
-      wrap.appendChild(m);
-    }
   }
 
   /* ============================================================= directory */
@@ -1385,12 +1333,49 @@
   // is inside it, so the controls stay on screen and Esc (the browser's own) leaves.
   // Browsers that refuse element fullscreen (iOS Safari) fall back to the native player.
   const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const FS_IDLE_MS = 3 * 60 * 1000;
+  let fsIdleTimer = null;
+
+  function clearFsIdle() {
+    clearTimeout(fsIdleTimer);
+    fsIdleTimer = null;
+  }
+
+  function setFsChrome(hidden) {
+    const col = $("#videoCol");
+    const hide = hidden && isFullscreen() && mode === "playing";
+    col.classList.toggle("fs-chrome-hidden", hide);
+    const controls = col.querySelector(".stage-guide-controls");
+    if (controls) {
+      controls.inert = hide;
+      controls.setAttribute("aria-hidden", String(hide));
+    }
+  }
+
+  function showFsChrome() {
+    setFsChrome(false);
+    clearFsIdle();
+    if (isFullscreen() && mode === "playing") {
+      fsIdleTimer = setTimeout(() => setFsChrome(true), FS_IDLE_MS);
+    }
+  }
+
+  function syncFsIdle() {
+    if (!isFullscreen()) {
+      clearFsIdle();
+      setFsChrome(false);
+      return;
+    }
+    showFsChrome();
+  }
+
   function syncFullscreenUi() {
     const on = isFullscreen();
     const b = $("#fsBtn");
     b.setAttribute("aria-pressed", String(on));
     b.textContent = on ? "⛶ EXIT" : "⛶ FULL";
     document.body.classList.toggle("is-fullscreen", on);
+    syncFsIdle();
   }
   function enterNativeVideoFullscreen() {
     const v = $("#video");
@@ -1433,6 +1418,7 @@
   $("#videoWrap").addEventListener("click", () => { if (mode === "standby") tuneIn(); });
   document.addEventListener("keydown", (e) => {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (isFullscreen()) showFsChrome();
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
     if (/^[0-9]$/.test(k)) { e.preventDefault(); dialPush(k); return; }
@@ -1452,8 +1438,9 @@
     if (k === " ") { e.preventDefault(); togglePlay(); }
   });
   $("#videoWrap").addEventListener("dblclick", toggleFullscreen);
-  $("#commentSend").addEventListener("click", postComment);
-  $("#commentInput").addEventListener("keydown", (e) => { if (e.key === "Enter") postComment(); });
+  for (const ev of ["pointermove", "pointerdown", "touchstart", "wheel"]) {
+    document.addEventListener(ev, () => { if (isFullscreen()) showFsChrome(); }, { passive: true });
+  }
   for (const b of document.querySelectorAll(".header-nav-item")) b.addEventListener("click", () => openOverlay(b.dataset.nav));
   for (const b of document.querySelectorAll(".skin-switch-opt")) b.addEventListener("click", () => setSkin(b.dataset.skin));
   window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id) tune(id); });

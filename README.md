@@ -11,7 +11,7 @@ you own.
 
 This repository is a **complete instance**, not a starter: `channels/`,
 `site.yaml` and the baked `data/` are committed, so a fresh clone serves this
-network’s 39-channel lineup without baking anything. A starter export (no
+network’s 43-channel lineup without baking anything. A starter export (no
 channels, no data) is produced by `make template`; the instructions below cover
 both.
 
@@ -128,7 +128,7 @@ media player. Tune in, then:
 | `L`, `LIVE` | jump back to the live edge of the shared clock |
 | `I` | on-screen display: channel, now, next, position |
 | `S`, `STATIC` | CRT snow and scanlines over the picture |
-| `V`, `⛶ FULL` | fullscreen the player; the transport row stays on screen, `Esc` (or `⛶ EXIT`) leaves |
+| `V`, `⛶ FULL` | fullscreen the player; controls fade after three minutes of playback and return on pointer or key input, `Esc` (or `⛶ EXIT`) leaves |
 | `F`, `☆` | favourite the channel; `★ FAVS` filters the guide to favourites |
 | `G` / `Esc` | open the guide overlay |
 
@@ -167,9 +167,11 @@ zero so every player grabs the same thumbnail; `brag.gif` is the same film as a
 
 Add a `<id>.yaml` file under `channels/`, run `make publish`, and the channel
 appears in the guide. The channel file names the archive.org query or
-identifiers, the display name and colour, the optional dial `number`, and the
-schedule anchor. See [`docs/authoring-channels.md`](docs/authoring-channels.md)
-for the full field reference and the bake rules, and
+identifiers, the display name and colour, the dial `number`, and the schedule
+anchor. Dial numbers are grouped by genre rather than filename, so place a new
+channel inside its cluster and renumber that block. See
+[`docs/authoring-channels.md`](docs/authoring-channels.md) for the full field
+reference and the bake rules, and
 [`docs/finding-content.md`](docs/finding-content.md) for finding items and picking
 the best uploaded version.
 

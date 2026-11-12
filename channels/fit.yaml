@@ -1,5 +1,6 @@
 id: fit
 name: FIT
+number: 30
 color: "#7CFFB2"
 family: fitness
 description: "Exercise and fitness instruction, counted out in real time by somebody with a whistle."

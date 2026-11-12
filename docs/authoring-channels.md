@@ -46,9 +46,10 @@ not supported.
 
 Every channel must supply exactly one of `source.query` or `source.identifiers`.
 
-`number` is optional. Channels with an explicit number keep it; channels without
-one fill the lowest free numbers in filename order. The final lineup is sorted by
-number, so one channel can be pulled forward without renaming any files:
+`number` is optional, but every channel in this instance sets one. Channels with an
+explicit number keep it; channels without one fill the lowest free numbers in
+filename order. The final lineup is sorted by number, so the dial can follow genre
+clusters instead of filenames:
 
 ```yaml
 id: y2k
@@ -59,6 +60,11 @@ number: 4
 Numbers must be positive integers and unique — two channels claiming the same
 number abort the bake with both ids named. A channel's number does not affect its
 schedule; it only decides the dial position.
+
+The current dial is grouped: retro/TV 01–08, kids/games 09–10, comedy/games 11–12,
+drama/cinema 13–16, documentary/science 17–23, sci-fi/horror 24–29, sport 30–32,
+music 33–36, news/access 37–43. Put a new channel inside its cluster and renumber
+the rest of that block; appending it to 44 breaks the grouping.
 
 Archive.org items often lack a real release year, and upload titles leak rip
 metadata into the guide. `source.overrides` fixes the displayed title and year
