@@ -1,0 +1,205 @@
+id: stage
+name: STAGE
+number: 36
+color: "#FFAA33"
+family: concerts
+description: "Full concert films and complete live sets, from the Hollywood Bowl to Glastonbury — one stage, no support acts."
+logomark:
+  type: pixel
+  rows:
+    - ".cccccc."
+    - "cc....cc"
+    - "cc......"
+    - ".cccccc."
+    - "......cc"
+    - "cc....cc"
+    - ".cccccc."
+    - "........"
+source:
+  # One complete recording per item, in performance order. Multi-part uploads
+  # yield their first playable file; every identifier carries a full set.
+  identifiers:
+    - the-doors-hollywood-bowl-1968-vhs
+    - therollingstonesrockandrollcircus
+    - jimi-hendrix-live-at-woodstock-1969-08-18
+    - TheWho-LiveAtTheIsleOfWightFestival-Film-1970
+    - pinkfloyd-live-at-pompeii-original-cut
+    - grateful.-dead.-sunshine.-daydream.-2013.1080p.-blu-ray.-flac.-5.1.x-264
+    - the-eagles-1976-seattle-wa
+    - BobMarleyLiveInSantaBarbaraFullConcert
+    - bruce-springsteen-the-legendary-no-nukes-concerts
+    - journey-1981-tokyo-japan
+    - genesis-three-sides-live-1982
+    - dire.-straits.-alchemy.-live.-1983.-720p.-blu-ray.-pcm.x-264-hdclub
+    - vhs-tape-1983-u2-live-at-red-rocks-under-a-blood-red-sky
+    - youtube-nRJ03qmseoA
+    - QueenLiveAtWembleyStadiumJuly121986FullConcertHQ
+    - cure-in-orange-60fps-from-ld
+    - phil-collins-serious-hits-live-berlin-1990
+    - bob-dylan-the-30th-anniversary-concert-1992-clapton-fan-720p-h-264-youtube
+    - Guns_N_Roses_Live_in_Tokyo_Japan_3_Hours_1992-02-17
+    - pearljamdecember311992nyc
+    - DefLeppard19930606SheffieldEnglandDonValleyStadium
+    - NirvanaUncutUnplugged
+    - peter-gabriel-secret-world-live-2012-720p-mblu-ray-x-264
+    - bjork-1994-mtv-unplugged-1080-hd-upscale
+    - bon-jovi-london-1995-audio-replaced-3rd-night
+    - george-michael-mtv-unplugged-1996
+    - oasis-knebworth-1996
+    - fleetwood-mac-the-dance-2.1
+    - black-sabbath-the-last-supper-1999
+    - youtube-RlgMp7Ypx0o
+    - youtube-L1UshIzodgk
+    - metallica-1999-s-m-live-with-san-francisco-symphony
+    - limp-bizkit-rock-am-ring-2001
+    - youtube-7Mxg4VkkRRI
+    - RedHotChiliPeppersLiveAtSlaneCastleFullConcert
+    - DavidBowieRealityTourLive
+    - LedZeppelinCelebrationDayMovie12102007O2ArenaLondon
+    - billyjoelliveatshea
+    - ACDC.Live.At.River.Plate.2011.DVDrip.XviD.UNDEAD.CrazyTorrent
+    - adele-live-at-the-royal-albert-hall-2011-1080p-x-265-rf-20
+    - Depeche-Mode-Live-At-O2-World-Berlin-25.11.2013
+    - RadioheadGlastonbury2017
+    - glastonbury-2024-coldplay
+  overrides:
+    the-doors-hollywood-bowl-1968-vhs:
+      title: "The Doors: Live at the Hollywood Bowl"
+      year: 1968
+    therollingstonesrockandrollcircus:
+      title: "The Rolling Stones Rock and Roll Circus"
+      year: 1968
+    jimi-hendrix-live-at-woodstock-1969-08-18:
+      title: "Jimi Hendrix: Live at Woodstock"
+      year: 1969
+    TheWho-LiveAtTheIsleOfWightFestival-Film-1970:
+      title: "The Who: Live at the Isle of Wight"
+      year: 1970
+    pinkfloyd-live-at-pompeii-original-cut:
+      title: "Pink Floyd: Live at Pompeii"
+      year: 1972
+    grateful.-dead.-sunshine.-daydream.-2013.1080p.-blu-ray.-flac.-5.1.x-264:
+      title: "Grateful Dead: Sunshine Daydream"
+      year: 1972
+    the-eagles-1976-seattle-wa:
+      title: "Eagles: Live in Seattle"
+      year: 1976
+    BobMarleyLiveInSantaBarbaraFullConcert:
+      title: "Bob Marley: Live in Santa Barbara"
+      year: 1979
+    bruce-springsteen-the-legendary-no-nukes-concerts:
+      title: "Bruce Springsteen: The Legendary No Nukes Concert"
+      year: 1979
+    journey-1981-tokyo-japan:
+      title: "Journey: Live in Tokyo"
+      year: 1981
+    genesis-three-sides-live-1982:
+      title: "Genesis: Three Sides Live"
+      year: 1982
+    dire.-straits.-alchemy.-live.-1983.-720p.-blu-ray.-pcm.x-264-hdclub:
+      title: "Dire Straits: Alchemy Live"
+      year: 1983
+    vhs-tape-1983-u2-live-at-red-rocks-under-a-blood-red-sky:
+      title: "U2: Live at Red Rocks"
+      year: 1983
+    youtube-nRJ03qmseoA:
+      title: "Prince: Live in Syracuse"
+      year: 1985
+    QueenLiveAtWembleyStadiumJuly121986FullConcertHQ:
+      title: "Queen: Live at Wembley"
+      year: 1986
+    cure-in-orange-60fps-from-ld:
+      title: "The Cure: In Orange"
+      year: 1986
+    phil-collins-serious-hits-live-berlin-1990:
+      title: "Phil Collins: Seriously Live in Berlin"
+      year: 1990
+    bob-dylan-the-30th-anniversary-concert-1992-clapton-fan-720p-h-264-youtube:
+      title: "Bob Dylan: The 30th Anniversary Concert"
+      year: 1992
+    Guns_N_Roses_Live_in_Tokyo_Japan_3_Hours_1992-02-17:
+      title: "Guns N' Roses: Live in Tokyo"
+      year: 1992
+    pearljamdecember311992nyc:
+      title: "Pearl Jam: New Year's Eve 1992"
+      year: 1992
+    DefLeppard19930606SheffieldEnglandDonValleyStadium:
+      title: "Def Leppard: Live at Don Valley"
+      year: 1993
+    NirvanaUncutUnplugged:
+      title: "Nirvana: MTV Unplugged"
+      year: 1993
+    peter-gabriel-secret-world-live-2012-720p-mblu-ray-x-264:
+      title: "Peter Gabriel: Secret World Live"
+      year: 1993
+    bjork-1994-mtv-unplugged-1080-hd-upscale:
+      title: "Björk: MTV Unplugged"
+      year: 1994
+    bon-jovi-london-1995-audio-replaced-3rd-night:
+      title: "Bon Jovi: Live from London"
+      year: 1995
+    george-michael-mtv-unplugged-1996:
+      title: "George Michael: MTV Unplugged"
+      year: 1996
+    oasis-knebworth-1996:
+      title: "Oasis: Knebworth 1996"
+      year: 1996
+    fleetwood-mac-the-dance-2.1:
+      title: "Fleetwood Mac: The Dance"
+      year: 1997
+    black-sabbath-the-last-supper-1999:
+      title: "Black Sabbath: The Last Supper"
+      year: 1999
+    youtube-RlgMp7Ypx0o:
+      title: "Jamiroquai: Woodstock '99"
+      year: 1999
+    youtube-L1UshIzodgk:
+      title: "Dave Matthews Band: Live at the Gorge"
+      year: 1999
+    metallica-1999-s-m-live-with-san-francisco-symphony:
+      title: "Metallica: S&M"
+      year: 1999
+    limp-bizkit-rock-am-ring-2001:
+      title: "Limp Bizkit: Rock am Ring"
+      year: 2001
+    youtube-7Mxg4VkkRRI:
+      title: "Linkin Park: Live in Texas"
+      year: 2003
+    RedHotChiliPeppersLiveAtSlaneCastleFullConcert:
+      title: "Red Hot Chili Peppers: Live at Slane Castle"
+      year: 2003
+    DavidBowieRealityTourLive:
+      title: "David Bowie: Reality Tour Live"
+      year: 2003
+    LedZeppelinCelebrationDayMovie12102007O2ArenaLondon:
+      title: "Led Zeppelin: Celebration Day"
+      year: 2007
+    billyjoelliveatshea:
+      title: "Billy Joel: Live at Shea Stadium"
+      year: 2008
+    ACDC.Live.At.River.Plate.2011.DVDrip.XviD.UNDEAD.CrazyTorrent:
+      title: "AC/DC: Live at River Plate"
+      year: 2009
+    adele-live-at-the-royal-albert-hall-2011-1080p-x-265-rf-20:
+      title: "Adele: Live at the Royal Albert Hall"
+      year: 2011
+    Depeche-Mode-Live-At-O2-World-Berlin-25.11.2013:
+      title: "Depeche Mode: Live in Berlin"
+      year: 2013
+    RadioheadGlastonbury2017:
+      title: "Radiohead: Glastonbury 2017"
+      year: 2017
+    glastonbury-2024-coldplay:
+      title: "Coldplay: Glastonbury 2024"
+      year: 2024
+  expand_files: false
+  limit: 43
+bumpers:
+  copy:
+    - "doors open. lights down. tape rolling."
+    - "no support act. no interval. just the set."
+    - "recorded live, played back at full volume."
+    - "[stage]"
+schedule:
+  anchor: 2026-01-01T00:00:00Z
+  start_index: 0

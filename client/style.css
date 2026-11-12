@@ -593,12 +593,8 @@ button{font:inherit;color:inherit}
   letter-spacing:.8px;text-transform:var(--epg-label-tt);text-shadow:var(--epg-ws-s)}
 .theme-neon .header-viewers-num{color:var(--epg-yellow)}
 
-/* =============================================================== markers */
+/* ============================================================== progress */
 
-.comment-markers{position:absolute;inset:0;pointer-events:none}
-.comment-marker{position:absolute;top:-4px;width:7px;height:calc(100% + 8px);background:var(--gold);
-  border:1px solid rgba(0,0,0,.6);transform:translateX(-50%);pointer-events:auto;cursor:pointer}
-.theme-neon .comment-marker{background:var(--epg-yellow)}
 .vcr-bar-thumb{position:absolute;top:-6px;width:3px;height:calc(100% + 12px);margin-left:-1px;background:var(--gold);
   z-index:3;pointer-events:none;transform:translateX(-50%)}
 .theme-neon .vcr-bar-thumb{background:var(--epg-yellow)}
@@ -620,23 +616,6 @@ button{font:inherit;color:inherit}
   text-shadow:var(--epg-ws-s)}
 .theme-neon .reaction-btn:hover{color:var(--epg-yellow)}
 .theme-neon .reaction-count{color:var(--epg-blue-1)}
-.comment-entry{display:flex;gap:6px;flex:1;min-width:0}
-#commentInput{flex:1;min-width:0;font:inherit;font-family:var(--font-mono);font-size:12px;padding:5px 8px;
-  color:var(--text);background:var(--bg-base);border:2px solid var(--border-color);border-radius:0}
-.theme-neon #commentInput{background:var(--epg-deep);border:1px solid #141414;color:#fff;text-shadow:none;
-  font-family:var(--epg-small-f)}
-#commentInput::placeholder{color:var(--text-dim)}
-.theme-neon #commentInput::placeholder{color:var(--epg-blue-2)}
-.comment-list{margin-top:6px;max-height:96px;overflow:auto}
-.comment-row{display:flex;gap:10px;align-items:baseline;font-family:var(--font-mono);font-size:12px;padding:3px 0;
-  color:var(--text-mid)}
-.theme-neon .comment-row{font-family:var(--epg-small-f);font-size:var(--epg-small-s);letter-spacing:var(--epg-small-ls);
-  color:#fff;text-shadow:var(--epg-ws-s)}
-.comment-time{color:var(--cyan);flex-shrink:0;min-width:5ch}
-.theme-neon .comment-time{color:var(--epg-yellow)}
-.comment-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.comment-mark{cursor:pointer;color:var(--gold);flex-shrink:0}
-.theme-neon .comment-mark{color:var(--epg-accent)}
 .social-note{margin-top:6px;font-family:var(--font-mono);font-size:10px;color:var(--text-dim)}
 .theme-neon .social-note{color:var(--epg-blue-2);text-shadow:var(--epg-ws-s)}
 
@@ -661,7 +640,6 @@ button{font:inherit;color:inherit}
 /* keep the guide tall on shorter viewports by trimming the info column */
 @media (max-height: 820px){
   .guide-info-upcoming-item:nth-child(n+5){display:none}
-  .comment-list{max-height:64px}
   .guide-info-now-desc{-webkit-line-clamp:2}
 }
 @media (max-height: 700px){
@@ -791,14 +769,22 @@ button{font:inherit;color:inherit}
    transport row stays on screen; Esc is the browser's own exit and our handler
    leaves it alone. The FULL button flips to EXIT for pointer-only viewers. */
 .stage-video-col:fullscreen,
-.stage-video-col:-webkit-full-screen{background:#000;width:100%;height:100%}
+.stage-video-col:-webkit-full-screen{position:relative;background:#000;width:100%;height:100%}
 .stage-video-col:fullscreen .stage-video-wrap,
 .stage-video-col:-webkit-full-screen .stage-video-wrap{
-  padding-top:0;height:auto;aspect-ratio:auto;flex:1 1 auto;min-height:0}
+  position:absolute;inset:0;padding-top:0;height:auto;aspect-ratio:auto;flex:1 1 auto;min-height:0}
+/* controls float over the picture and fade out while the set is running */
 .stage-video-col:fullscreen .stage-guide-controls,
 .stage-video-col:-webkit-full-screen .stage-guide-controls{
-  flex:0 0 auto;background:#000;border-top:1px solid var(--border-color);padding:10px 16px;gap:10px}
+  position:absolute;left:0;right:0;bottom:0;z-index:20;flex:0 0 auto;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.92) 38%);
+  border-top:0;padding:24px 16px calc(12px + env(safe-area-inset-bottom));gap:10px;
+  transition:opacity .35s ease}
 .stage-video-col:fullscreen .stage-branding,
-.stage-video-col:-webkit-full-screen .stage-branding{background:#000}
+.stage-video-col:-webkit-full-screen .stage-branding{display:none}
+.stage-video-col:fullscreen .osd,
+.stage-video-col:-webkit-full-screen .osd{bottom:88px}
+.stage-video-col.fs-chrome-hidden .stage-guide-controls{opacity:0;pointer-events:none}
+.stage-video-col.fs-chrome-hidden{cursor:none}
 .fs-btn[aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}
 .theme-neon .fs-btn[aria-pressed="true"]{color:var(--epg-yellow);border-color:var(--epg-yellow)}

@@ -15,7 +15,7 @@ make dist      # assemble the finished site in dist/ from the committed data/
 make serve     # open http://127.0.0.1:8899/
 ```
 
-That is the network as published: 42 channels and 2,652 programmes on the shared
+That is the network as published: 43 channels and 2,695 programmes on the shared
 clock. Media still streams from archive.org.
 
 ## Rebuild or start a new network

@@ -1,5 +1,6 @@
 id: game
 name: GAME
+number: 12
 color: "#FFD166"
 family: tv
 description: "Classic game shows: lights, buzzers, a host who has done this a thousand times, a contestant who has not."
