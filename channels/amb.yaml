@@ -3,7 +3,7 @@ name: AMB
 number: 24
 color: "#FFB86B"
 family: horror
-description: "A late-night mixed bag: horror and anthology scares, dating television, Disney stories and a few classics, all with an early-2000s tape feel."
+description: "A late-night mixed bag: horror and anthology scares, dating games, Disney stories and a few TV-movie classics, all with an early-2000s tape feel."
 logomark:
   type: pixel
   rows:
@@ -22,9 +22,78 @@ source:
     - elimidate-fabulous-over-fifty-2004
     - theallnewdatinggamewithjeffmacgregor
     - mtv-ne-xt.-stephanie-evan.-season-2
-    - disneychanneljuly252002
-  expand_files: true
-  limit: 9
+    - felix-the-cat-the-movie-1988-the-disney-channel
+    # One programme per upload; the multi-episode tapes are curated by hand.
+    - love-connection-1.1
+    - loveconnection1998-bmp
+    - newlywedgame19880729
+    - newlywedgame96-bmp
+    - the-newlywed-game-1_1015
+    - the-newlywed-game-1_1037
+    - the-newlywed-game-1002
+    - shipmates-natasha-jeff-2000
+    - tales-from-the-darkside-s01-en
+    - tales-from-the-darkside-se-2-ep-07-the-devils-advocate-hd-watch
+    - disneys-return-of-the-big-cat-1974
+    - TrilogyOfTerror1975
+    - kolchak-the-night-stalker-1972
+  overrides:
+    blind-date-chris-brenda-2000:
+      title: "Blind Date: Andrea & Rick"
+      year: 2000
+    elimidate-fabulous-over-fifty-2004:
+      title: "Elimidate: Atlanta Chris"
+      year: 2001
+    theallnewdatinggamewithjeffmacgregor:
+      title: "The All New Dating Game: Doug Miller"
+      year: 1987
+    mtv-ne-xt.-stephanie-evan.-season-2:
+      title: "MTV NeXt: Stephanie & Evan"
+      year: 2000
+    felix-the-cat-the-movie-1988-the-disney-channel:
+      title: "Felix the Cat: The Movie"
+      year: 1988
+    love-connection-1.1:
+      title: "Love Connection"
+      year: 1985
+    loveconnection1998-bmp:
+      title: "Love Connection"
+      year: 1998
+    newlywedgame19880729:
+      title: "The New Newlywed Game: 1988-07-29"
+      year: 1988
+    newlywedgame96-bmp:
+      title: "The Newlywed Game: S01E01"
+      year: 1996
+    the-newlywed-game-1_1015:
+      title: "The Newlywed Game: 1996-10-04"
+      year: 1996
+    the-newlywed-game-1_1037:
+      title: "The Newlywed Game: 1996-11-05"
+      year: 1996
+    the-newlywed-game-1002:
+      title: "The Newlywed Game #1002"
+      year: 1996
+    shipmates-natasha-jeff-2000:
+      title: "Shipmates: Abe & Lisa"
+      year: 2004
+    tales-from-the-darkside-s01-en:
+      title: "Tales from the Darkside: Trick or Treat"
+      year: 1983
+    tales-from-the-darkside-se-2-ep-07-the-devils-advocate-hd-watch:
+      title: "Tales from the Darkside: The Devil's Advocate"
+      year: 1985
+    disneys-return-of-the-big-cat-1974:
+      title: "Disney's Return of the Big Cat: Part 1"
+      year: 1974
+    TrilogyOfTerror1975:
+      title: "Trilogy of Terror"
+      year: 1975
+    kolchak-the-night-stalker-1972:
+      title: "Kolchak: The Night Stalker"
+      year: 1972
+  expand_files: false
+  limit: 18
 bumpers:
   copy:
     - "the door was already open. it is still open."

@@ -3,7 +3,7 @@ name: KUNG
 number: 15
 color: "#FF8A3D"
 family: cinema
-description: "Twenty martial-arts features from the drive-in end of the aisle: Shaw wuxia, samurai, ninja and bruceploitation. Dubbed, scratched and better for it."
+description: "Thirty-two martial-arts features from the drive-in end of the aisle: Shaw wuxia, samurai, ninja and bruceploitation. Dubbed, scratched and better for it."
 logomark:
   type: pixel
   rows:
@@ -39,6 +39,19 @@ source:
     - police-assassins-1985
     - Streetfighter_778
     - shaolin-vs-lama-1080-hd-1983
+    # Shaw, seasonal and shapes features added after the initial twenty.
+    - snake-in-the-eagles-shadow-1978
+    - drunken-master-uncut
+    - challenge-of-the-masters-1976
+    - executioners-from-shaolin-1977
+    - heroes-of-the-east-1978
+    - the-kid-with-the-golden-arm-1979
+    - mad-monkey-kung-fu-1979
+    - dirty-ho-1979
+    - the-crippled-masters-720-hd-1979
+    - return-to-the-36th-chamber-720-hd-1980
+    - disciples-of-the-36th-chamber-1080-hd-1985
+    - legend-of-the-red-dragon-directed-by-wong-jing-jet-li-does-lone-wolf-and-cub
   overrides:
     ReturnOfTheKungFuDragon:
       title: "Return of the Kung Fu Dragon"
@@ -100,8 +113,44 @@ source:
     shaolin-vs-lama-1080-hd-1983:
       title: "Shaolin vs Lama"
       year: 1983
+    snake-in-the-eagles-shadow-1978:
+      title: "Snake in the Eagle's Shadow"
+      year: 1978
+    drunken-master-uncut:
+      title: "Drunken Master"
+      year: 1978
+    challenge-of-the-masters-1976:
+      title: "Challenge of the Masters"
+      year: 1976
+    executioners-from-shaolin-1977:
+      title: "Executioners from Shaolin"
+      year: 1977
+    heroes-of-the-east-1978:
+      title: "Heroes of the East"
+      year: 1978
+    the-kid-with-the-golden-arm-1979:
+      title: "The Kid with the Golden Arm"
+      year: 1979
+    mad-monkey-kung-fu-1979:
+      title: "Mad Monkey Kung Fu"
+      year: 1979
+    dirty-ho-1979:
+      title: "Dirty Ho"
+      year: 1979
+    the-crippled-masters-720-hd-1979:
+      title: "The Crippled Masters"
+      year: 1979
+    return-to-the-36th-chamber-720-hd-1980:
+      title: "Return to the 36th Chamber"
+      year: 1980
+    disciples-of-the-36th-chamber-1080-hd-1985:
+      title: "Disciples of the 36th Chamber"
+      year: 1985
+    legend-of-the-red-dragon-directed-by-wong-jing-jet-li-does-lone-wolf-and-cub:
+      title: "Legend of the Red Dragon"
+      year: 1994
   expand_files: false
-  limit: 20
+  limit: 32
 bumpers:
   copy:
     - "the print is what it is. we did not touch the grain."
