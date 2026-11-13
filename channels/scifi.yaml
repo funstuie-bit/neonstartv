@@ -1,6 +1,6 @@
 id: scifi
 name: SCIFI
-number: 24
+number: 22
 color: "#00C2FF"
 family: scifi
 description: "Retro science-fiction serials and films: plywood rockets, theremins and a future that never arrived."
@@ -21,8 +21,96 @@ source:
     - RadarMenFromTheMoon
     - le-voyage-dans-la-lune-1902-georges-melies
     - tales-of-tomorrow
-  expand_files: true
-  limit: 9
+    # One complete feature per item; serials stay single chapters here.
+    - Killers_from_space
+    - teenagers_from_outerspace
+    - Phantom_Planet
+    - FirstSpaceshipOnVenusMPEG
+    - things_to_come_ipod
+    - planet_outlaws_ipod
+    - UnknownWorld
+    - transatlantic_tunnel
+    - StarOdysseyitalianStarWars1979
+    # Cold-war rockets, drive-in monsters and 1980s video-store tapes.
+    - rocketship.-x-m.-1950
+    - robot-monster-1953
+    - plan-9-from-outer-space
+    - TheBrainThatWouldntDieTheatricalVersion82Min.
+    - SantaClausConquerstheMartians1964
+    - EvilBrainFromOuterSpace
+    - LASERBLAST
+    - the-day-time-ended
+    - the-vindicator-1986
+    - star-crystal-1986
+  overrides:
+    RadarMenFromTheMoon:
+      title: "Radar Men from the Moon"
+      year: 1952
+    le-voyage-dans-la-lune-1902-georges-melies:
+      title: "A Trip to the Moon"
+      year: 1902
+    tales-of-tomorrow:
+      title: "Tales of Tomorrow"
+      year: 1951
+    Killers_from_space:
+      title: "Killers from Space"
+      year: 1954
+    teenagers_from_outerspace:
+      title: "Teenagers from Outer Space"
+      year: 1959
+    Phantom_Planet:
+      title: "The Phantom Planet"
+      year: 1961
+    FirstSpaceshipOnVenusMPEG:
+      title: "First Spaceship on Venus"
+      year: 1960
+    things_to_come_ipod:
+      title: "Things to Come"
+      year: 1936
+    planet_outlaws_ipod:
+      title: "Planet Outlaws"
+      year: 1953
+    UnknownWorld:
+      title: "Unknown World"
+      year: 1951
+    transatlantic_tunnel:
+      title: "Transatlantic Tunnel"
+      year: 1935
+    StarOdysseyitalianStarWars1979:
+      title: "Star Odyssey"
+      year: 1979
+    rocketship.-x-m.-1950:
+      title: "Rocketship X-M"
+      year: 1950
+    robot-monster-1953:
+      title: "Robot Monster"
+      year: 1953
+    plan-9-from-outer-space:
+      title: "Plan 9 from Outer Space"
+      year: 1959
+    TheBrainThatWouldntDieTheatricalVersion82Min.:
+      title: "The Brain That Wouldn't Die"
+      year: 1962
+    SantaClausConquerstheMartians1964:
+      title: "Santa Claus Conquers the Martians"
+      year: 1964
+    EvilBrainFromOuterSpace:
+      title: "Evil Brain from Outer Space"
+      year: 1964
+    LASERBLAST:
+      title: "Laserblast"
+      year: 1978
+    the-day-time-ended:
+      title: "The Day Time Ended"
+      year: 1980
+    the-vindicator-1986:
+      title: "The Vindicator"
+      year: 1986
+    star-crystal-1986:
+      title: "Star Crystal"
+      year: 1986
+  expand_files: false
+  limit: 22
 bumpers:
   copy:
     - "the future is 1970s plywood and it looks better than ours."

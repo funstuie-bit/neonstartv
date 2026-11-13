@@ -1,6 +1,6 @@
 id: mtv-80s
 name: MTV 80S
-number: 34
+number: 31
 color: "#FF4FD8"
 family: mtv
 description: "Music television from the 1980s: MTV, VH1, Headbangers Ball and the golden age of the music-video block."
@@ -32,6 +32,14 @@ source:
     - 1988.10.15-mtv-headbangers-ball-hosted-by-yngwie-j.-malmsteen-october-15th-1988
     - MTVPresentsTheFreddyKruegerSpecial1988
     - 1989.06.18_MTV_2_Hours_Sunday_June_18th_1989
+    # Full off-air blocks, one tape per item.
+    - mtv-5-84-3-hours
+    - mtv-nov-1984-2-hours-nina-blackwood-orig-broadcast
+    - 1983.11.02-mtv-3-hours-with-vj-mark-goodman-november-11th-1983
+    - vhs-tape-january-1986-mtv-vh1-mtv-with-vjs-martha-quinn-alan-hunter
+    - 1987.04.18-mtv-headbangers-ball-hosted-by-lemmy-kilmister-phil-philthy-animal-ta
+    - 1988.10.00-vh1-4-hours-with-vjs-tim-byrd-rosie-odonnell-entertainment-watch-with
+    - 120-minutes-october-22-1989
   overrides:
     1981.08.01_MTV_First_Four_Hours_Remastered_12am_Saturday_August_1st_1981:
       title: "MTV: The First Four Hours"
@@ -72,8 +80,29 @@ source:
     1989.06.18_MTV_2_Hours_Sunday_June_18th_1989:
       title: "MTV: Two Hours"
       year: 1989
+    mtv-5-84-3-hours:
+      title: "MTV: Three Hours, May 1984"
+      year: 1984
+    mtv-nov-1984-2-hours-nina-blackwood-orig-broadcast:
+      title: "MTV: Two Hours with Nina Blackwood & Mark Goodman"
+      year: 1984
+    1983.11.02-mtv-3-hours-with-vj-mark-goodman-november-11th-1983:
+      title: "MTV: Three Hours with Mark Goodman"
+      year: 1983
+    vhs-tape-january-1986-mtv-vh1-mtv-with-vjs-martha-quinn-alan-hunter:
+      title: "MTV/VH1: January 1986"
+      year: 1986
+    1987.04.18-mtv-headbangers-ball-hosted-by-lemmy-kilmister-phil-philthy-animal-ta:
+      title: "MTV Headbangers Ball: Lemmy & Philthy Animal Taylor"
+      year: 1987
+    1988.10.00-vh1-4-hours-with-vjs-tim-byrd-rosie-odonnell-entertainment-watch-with:
+      title: "VH1: Four Hours with Tim Byrd & Rosie O'Donnell"
+      year: 1988
+    120-minutes-october-22-1989:
+      title: "MTV 120 Minutes: October 1989"
+      year: 1989
   expand_files: false
-  limit: 13
+  limit: 20
 bumpers:
   copy:
     - "the decade is a font choice and a colour grade."

@@ -1,6 +1,6 @@
 id: fit
 name: FIT
-number: 30
+number: 27
 color: "#7CFFB2"
 family: fitness
 description: "Exercise and fitness instruction, counted out in real time by somebody with a whistle."
@@ -25,8 +25,42 @@ source:
     - gov.ntis.a09529vnb1
     - LeslieSansonesWalkAerobicsForSeniors
     - gov.archives.arc.36837
+    # Complete VHS workout programmes, one tape per item.
+    - TheVistaGroup-TotallyFirmWorkoutwithWeights1997
+    - TheVistaGroup-DavidCarradinesTaiChiWorkout
+    - TheVistaGroup-TheMethodPilatesAllinOneWorkout
+    - TheVistaGroup-Fit4ChristianWorkoutVideo
+    - jades-dance-workout-2002-uk-vhs
+    - callanetics-1987-uk-vhs
+    - TheVistaGroup-LateralThighTrainerPowerhouseWorkoutVideo
+    - TheVistaGroup-RichardSimmonsNoIfsAndsorButts1997
+  overrides:
+    TheVistaGroup-TotallyFirmWorkoutwithWeights1997:
+      title: "Totally Firm: Workout with Weights"
+      year: 1997
+    TheVistaGroup-DavidCarradinesTaiChiWorkout:
+      title: "David Carradine's Tai Chi Workout"
+      year: 1993
+    TheVistaGroup-TheMethodPilatesAllinOneWorkout:
+      title: "The Method: Pilates All-in-One Workout"
+      year: 1997
+    TheVistaGroup-Fit4ChristianWorkoutVideo:
+      title: "Fit 4: Christian Workout"
+      year: 2000
+    jades-dance-workout-2002-uk-vhs:
+      title: "Jade's Dance Workout"
+      year: 2002
+    callanetics-1987-uk-vhs:
+      title: "Callanetics"
+      year: 1987
+    TheVistaGroup-LateralThighTrainerPowerhouseWorkoutVideo:
+      title: "Lateral Thigh Trainer: Powerhouse Workout"
+      year: 2003
+    TheVistaGroup-RichardSimmonsNoIfsAndsorButts1997:
+      title: "Richard Simmons: No Ifs, Ands, or Butts"
+      year: 1997
   expand_files: false
-  limit: 7
+  limit: 15
 bumpers:
   copy:
     - "count along if you like. nobody is watching."

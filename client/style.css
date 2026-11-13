@@ -253,7 +253,7 @@ button{font:inherit;color:inherit}
 
 /* ------------------------------------------------------------ up next list */
 
-.guide-info-upcoming{margin-top:var(--space-2);padding-top:var(--space-2);overflow:hidden}
+.guide-info-upcoming{margin-top:var(--space-2);padding-top:var(--space-2);overflow:hidden;flex:0 0 auto}
 .theme-neon .guide-info-upcoming{margin-top:calc(var(--epg-text-lh) / 2)}
 .guide-info-upcoming-label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:2px;
   color:var(--text-dim);text-transform:uppercase;margin-bottom:var(--space-1)}
@@ -266,6 +266,13 @@ button{font:inherit;color:inherit}
 .guide-info-upcoming-time{font-family:var(--font-mono);font-size:12px;color:var(--cyan);flex-shrink:0}
 .theme-neon .guide-info-upcoming-time{min-width:90px;color:var(--epg-yellow);font-family:var(--epg-text-f)}
 .guide-info-upcoming-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+/* The info column is wide: pair the next six programmes into three rows so
+   they stay above the reactions without shrinking the guide. */
+@media (min-width: 1100px){
+  .guide-info-upcoming #upNext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px}
+  .guide-info-upcoming-item{min-width:0}
+  .guide-info-upcoming-title{flex:1;min-width:0}
+}
 
 /* -------------------------------------------------------------- tv grid */
 

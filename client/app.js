@@ -657,7 +657,7 @@
     history.replaceState(null, "", `#${ch.id}`);
     document.title = `${chLabel(ch.num)} ${ch.name} — ${SITE.name.toUpperCase()}`;
     $("#standbyNote").textContent = `selected channel: ${chLabel(ch.num)} ${ch.name}`;
-    renderGrid();
+    renderGrid(true);
     if (mode === "playing") applyPosition(); else renderInfo(positionAt(ch.version, contentMs()));
     updateFavUI();
     if (mode !== "standby") showOsd();
@@ -672,9 +672,12 @@
 
   /* =========================================================== guides/grid */
 
-  function renderGrid() {
+  function renderGrid(revealActive = false) {
     const grid = $("#tvGrid");
     const stage = document.querySelector(".stage");
+    // Replacing the rows briefly empties the scroller, which clamps scrollTop to
+    // zero. Keep the reader's place across the periodic rebuild.
+    const keepTop = grid.scrollTop;
     // drop any snapped sizing from the previous pass so we measure the live layout
     grid.style.flex = "";
     grid.style.height = "";
@@ -783,11 +786,12 @@
     // against the status bar. Snap the height to a multiple of the real rendered
     // row height (minus the sticky time header) and let the stage above take the
     // leftover — it grows from a fixed flex-basis.
+    let headH = 0;
     if (rows.length && window.innerWidth > 1100) {
       const firstRow = grid.querySelector(".grid-row");
       // Offset of the first row inside the scroller, i.e. what the sticky
       // time header actually occupies in flow (its rect can overhang).
-      const headH = firstRow
+      headH = firstRow
         ? Math.round(firstRow.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop)
         : 0;
       const ROW_H = firstRow ? Math.round(firstRow.getBoundingClientRect().height) : 56;
@@ -798,6 +802,19 @@
       grid.style.height = `${Math.round(headH + fits * ROW_H)}px`;
       if (remainder > 0 && stage) {
         stage.style.height = `${Math.round(stage.getBoundingClientRect().height + remainder)}px`;
+      }
+    }
+
+    // Restore the reading position after the rebuild, then bring the tuned
+    // channel into view when the change came from the dial rather than the
+    // periodic refresh.
+    grid.scrollTop = keepTop;
+    const activeRow = revealActive ? grid.querySelector(".grid-row.active") : null;
+    if (activeRow) {
+      const rowTop = activeRow.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop;
+      const rowBottom = rowTop + activeRow.getBoundingClientRect().height;
+      if (rowTop < grid.scrollTop + headH || rowBottom > grid.scrollTop + grid.clientHeight) {
+        grid.scrollTop = Math.max(0, rowTop - headH);
       }
     }
   }
@@ -1071,17 +1088,24 @@
     if (reduce) return;
     const grid = $("#tvGrid");
     grid.classList.add("tv-grid--scroll");
-    let paused = false;
-    grid.addEventListener("mouseenter", () => { paused = true; });
-    grid.addEventListener("mouseleave", () => { paused = false; });
+    // Hovering is not an interaction: the guide should keep drifting while the
+    // pointer rests on it. Only a deliberate scroll or key press pauses it, and
+    // then only briefly.
+    let holdUntil = 0;
+    const hold = () => { holdUntil = performance.now() + 15_000; };
+    for (const ev of ["pointerdown", "touchstart", "wheel", "keydown"]) {
+      grid.addEventListener(ev, hold, { passive: true });
+    }
     // Step a whole row at a time: a pixel drift hides the top row under the
     // sticky time header and leaves a sliver of the next row at the bottom.
     setInterval(() => {
-      if (paused || !autoScroll) return;
+      if (!autoScroll || performance.now() < holdUntil) return;
       const row = grid.querySelector(".grid-row");
       const step = row ? row.offsetHeight : 56;
-      if (grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 2) grid.scrollTop = 0;
-      else grid.scrollTop += step;
+      const max = grid.scrollHeight - grid.clientHeight;
+      // Stop at the end instead of snapping back to the top.
+      if (grid.scrollTop >= max - 2) return;
+      grid.scrollTo({ top: Math.min(max, grid.scrollTop + step), behavior: "smooth" });
     }, 5000);
   }
 

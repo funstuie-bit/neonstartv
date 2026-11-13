@@ -1,9 +1,9 @@
 id: scrm
 name: SCRM
-number: 28
+number: 25
 color: "#FF3B6B"
 family: horror
-description: "Classic horror and drive-in features in one channel: silent monsters, mad scientists, atomic mutants and public-domain midnight movies. Three thin film channels were one channel all along."
+description: "Classic horror, atomic creatures and drive-in features in one channel: silent monsters, mad scientists, alien invaders and public-domain midnight movies. The old GHOUL creature features now live here."
 logomark:
   type: pixel
   rows:
@@ -22,6 +22,10 @@ source:
     - TheVampireBat19331
     - voodoo-man-1944
     - mad-scientist-were-wolf-horror-movie-the-mad-monster-1942-
+    - TheBrainFromPlanetArous
+    - HowItConqueredTheWorld
+    - DevilGirlFromMars
+    - CosmoMan59
     - TheCreepingTerror
     - the-city-of-the-dead-1960
     - ManosTheHandsOfFateFullMovie1080p
@@ -34,10 +38,54 @@ source:
     - Drive-inIntermission3
     - Drive-inIntermission4
     - DriveInIntermission20
-    - DriveInIntermission7
-    - DriveInIntermission13
+  overrides:
+    TheVampireBat19331:
+      title: "The Vampire Bat"
+      year: 1933
+    voodoo-man-1944:
+      title: "Voodoo Man"
+      year: 1944
+    mad-scientist-were-wolf-horror-movie-the-mad-monster-1942-:
+      title: "The Mad Monster"
+      year: 1942
+    TheBrainFromPlanetArous:
+      title: "The Brain from Planet Arous"
+      year: 1957
+    HowItConqueredTheWorld:
+      title: "It Conquered the World"
+      year: 1956
+    DevilGirlFromMars:
+      title: "Devil Girl from Mars"
+      year: 1954
+    CosmoMan59:
+      title: "The Cosmic Man"
+      year: 1959
+    TheCreepingTerror:
+      title: "The Creeping Terror"
+      year: 1964
+    the-city-of-the-dead-1960:
+      title: "The City of the Dead"
+      year: 1960
+    ManosTheHandsOfFateFullMovie1080p:
+      title: "Manos: The Hands of Fate"
+      year: 1966
+    DoomedtoDie1940:
+      title: "Doomed to Die"
+      year: 1940
+    TheNakedWitch:
+      title: "The Naked Witch"
+      year: 1961
+    boweryatmidnight1942_201910:
+      title: "Bowery at Midnight"
+      year: 1942
+    my-movie_202208:
+      title: "Seven Chances"
+      year: 1925
+    my-movie_202111:
+      title: "Go West"
+      year: 1925
   expand_files: false
-  limit: 30
+  limit: 20
 bumpers:
   copy:
     - "the door was already open. it is still open."

@@ -26,8 +26,126 @@ source:
     - You_Bet_Your_Life_Clock
     - Wall_1950s-game-show
     - Groucho_Marx_Water
+    # Panel games and quiz shows, then a block of recognisable UK/US formats.
+    - whose-line-is-it-anyway-uk-season-2
+    - taskmaster-series-1
+    - 8outof10catsdoescountdowns18e01
+    - 8outof10catsdoescountdowns18e03
+    - 8outof10catsdoescountdowns18e04
+    - 8outof10catsdoescountdowns18e06
+    - 8OutOf10CatsDoesCountdownS17E05
+    - wheel-september-5-2001
+    - jeopardy-july-18-2002-amy-kate-ron
+    - jeopardy-july-16-2002-molly-neal-beth
+    - s-07-e-007
+    - s-07-e-020
+    - family-feud-13_0017
+    - family-feud-13_0018
+    - tpir-5385d
+    - theweakestlinkoctober292001tvhostsspecialconvertvideoonline.com
+    - WJLA_20010917_010000_Who_Wants_to_Be_a_Millionaire
+    - capture-a-3074
+    - BullseyeDecember101980
+    - BullseyeDecember91980
+    - catchphrase-series-11-3-stephen-vs-nina
+    - catchphrase-series-11-14-brian-vs-allison
+    - blockbusters-1-22-82
+    - blockbusters-12-11-81
+    - pointless-celebrities-s3-e12
+    - pointless-celebrities-s3-e10
+    - qi-s-01e-04-atoms
+    - mock-the-week-s-01e-01-frankie-boyle-linda-smith-rory-bremner-jeremy-hardy-john-oliver
+    - mock-the-week-s-01e-02-frankie-boyle-jo-brand-rory-bremner-andy-parsons-mark-steel
+  overrides:
+    whose-line-is-it-anyway-uk-season-2:
+      title: "Whose Line Is It Anyway?"
+      year: 1989
+    taskmaster-series-1:
+      title: "Taskmaster"
+      year: 2015
+    qi-s-01e-04-atoms:
+      title: "QI"
+      year: 2003
+    8outof10catsdoescountdowns18e01:
+      title: "8 Out of 10 Cats Does Countdown: S18E01"
+      year: 2019
+    8outof10catsdoescountdowns18e03:
+      title: "8 Out of 10 Cats Does Countdown: S18E03"
+      year: 2019
+    8outof10catsdoescountdowns18e04:
+      title: "8 Out of 10 Cats Does Countdown: S18E04"
+      year: 2019
+    8outof10catsdoescountdowns18e06:
+      title: "8 Out of 10 Cats Does Countdown: S18E06"
+      year: 2019
+    8OutOf10CatsDoesCountdownS17E05:
+      title: "8 Out of 10 Cats Does Countdown: S17E05"
+      year: 2019
+    wheel-september-5-2001:
+      title: "Wheel of Fortune: September 5, 2001"
+      year: 2001
+    jeopardy-july-18-2002-amy-kate-ron:
+      title: "Jeopardy!: July 18, 2002"
+      year: 2002
+    jeopardy-july-16-2002-molly-neal-beth:
+      title: "Jeopardy!: July 16, 2002"
+      year: 2002
+    s-07-e-007:
+      title: "The Chase: S07E07"
+      year: 2014
+    s-07-e-020:
+      title: "The Chase: S07E20"
+      year: 2014
+    family-feud-13_0017:
+      title: "Family Feud: Episode 17"
+      year: 2013
+    family-feud-13_0018:
+      title: "Family Feud: Episode 18"
+      year: 2013
+    tpir-5385d:
+      title: "The Price Is Right: Season 12 Finale"
+      year: 1984
+    theweakestlinkoctober292001tvhostsspecialconvertvideoonline.com:
+      title: "The Weakest Link: TV Hosts Special"
+      year: 2001
+    WJLA_20010917_010000_Who_Wants_to_Be_a_Millionaire:
+      title: "Who Wants to Be a Millionaire?: September 16, 2001"
+      year: 2001
+    capture-a-3074:
+      title: "Who Wants to Be a Millionaire?: February 8, 2001"
+      year: 2001
+    BullseyeDecember101980:
+      title: "Bullseye: December 10, 1980"
+      year: 1980
+    BullseyeDecember91980:
+      title: "Bullseye: December 9, 1980"
+      year: 1980
+    catchphrase-series-11-3-stephen-vs-nina:
+      title: "Catchphrase: Stephen vs Nina"
+      year: 1996
+    catchphrase-series-11-14-brian-vs-allison:
+      title: "Catchphrase: Brian vs Allison"
+      year: 1996
+    blockbusters-1-22-82:
+      title: "Blockbusters: Jayne, Pam & Phyllis"
+      year: 1982
+    blockbusters-12-11-81:
+      title: "Blockbusters: Dick, Alan & Jeff"
+      year: 1981
+    pointless-celebrities-s3-e12:
+      title: "Pointless Celebrities: S03E12"
+      year: 2012
+    pointless-celebrities-s3-e10:
+      title: "Pointless Celebrities: S03E10"
+      year: 2012
+    mock-the-week-s-01e-01-frankie-boyle-linda-smith-rory-bremner-jeremy-hardy-john-oliver:
+      title: "Mock the Week: S01E01"
+      year: 2005
+    mock-the-week-s-01e-02-frankie-boyle-jo-brand-rory-bremner-andy-parsons-mark-steel:
+      title: "Mock the Week: S01E02"
+      year: 2005
   expand_files: true
-  limit: 9
+  limit: 80
 bumpers:
   copy:
     - "we now return you to the programme already in progress."

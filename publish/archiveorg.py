@@ -175,6 +175,21 @@ def list_videos(files):
                 if twin in keep:
                     del keep[name]
                 break
+    # Older uploads also publish a `_512kb` (or smaller) transcode beside the
+    # primary MP4. It is the same recording, so the guide must not list it twice.
+    for name in list(keep):
+        lower = name.lower()
+        for ext in _VIDEO_EXTENSIONS:
+            if not lower.endswith(ext):
+                continue
+            stem = name[: -len(ext)]
+            for suffix in ("_512kb", "_256kb", "_64kb"):
+                if stem.lower().endswith(suffix):
+                    twin = stem[: -len(suffix)] + name[-len(ext):]
+                    if twin in keep:
+                        del keep[name]
+                    break
+            break
     return sorted(keep.items(), key=lambda pair: pair[0].lower())
 
 

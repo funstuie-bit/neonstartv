@@ -87,11 +87,12 @@ class PickVideoTests(unittest.TestCase):
             archiveorg.list_videos(
                 [
                     {"name": "B Tape.m4v", "format": "MPEG4", "length": "60"},
-                    {"name": "A Tape.m4v", "format": "MPEG4", "length": "90"},
-                    {"name": "A Tape.ia.m4v", "format": "h.264", "length": "90"},
+                    {"name": "A Tape.mp4", "format": "h.264", "length": "90"},
+                    {"name": "A Tape.ia.mp4", "format": "h.264", "length": "90"},
+                    {"name": "A Tape_512kb.mp4", "format": "h.264", "length": "90"},
                 ]
             ),
-            [("A Tape.m4v", 90.0), ("B Tape.m4v", 60.0)],
+            [("A Tape.mp4", 90.0), ("B Tape.m4v", 60.0)],
         )
 
     def test_empty_files(self):
@@ -838,6 +839,20 @@ class TextCleaningTests(unittest.TestCase):
         # "[incomplete]" is not encoding noise: the viewer should know the tape is short
         self.assertEqual(build.file_title("S02E07 - Episode 19 [incomplete].mp4"), "S02E07 - Episode 19 [incomplete]")
 
+    def test_expanded_file_title_strips_paths_dates_and_downloader_prefixes(self):
+        self.assertEqual(
+            build.file_title("Season 2/Whose Line Is It Anyway UK S02E01.mp4"),
+            "Whose Line Is It Anyway UK S02E01",
+        )
+        self.assertEqual(
+            build.file_title("20191107_Taskmaster_Taskmaster - Series 1, Episode 3 'The poet and the egg'.mp4"),
+            "Taskmaster - S01E03 - The poet and the egg",
+        )
+        self.assertEqual(
+            build.file_title("yt5s.com-Family Fortunes - S1_Ep01!!! (1980)-(480p).mp4"),
+            "Family Fortunes - S1_Ep01!!! (1980)-(480p)",
+        )
+
     def test_expanded_file_title_still_falls_back_for_junk_names(self):
         self.assertEqual(build.file_title("000625 1.mp4", "reel-000625"), "reel 000625")
 
@@ -883,6 +898,54 @@ class TextCleaningTests(unittest.TestCase):
     def test_series_title_drops_the_season_range(self):
         self.assertEqual(build.series_title("Celebrity DeathMatch Season 1-6"), "Celebrity DeathMatch")
         self.assertEqual(build.series_title("Radar Men From The Moon"), "Radar Men From The Moon")
+
+
+class ExpandedEntryTests(unittest.TestCase):
+    def channel(self, **overrides):
+        return {
+            "expandFiles": True,
+            "fileMatch": None,
+            "outS": None,
+            "overrides": overrides,
+        }
+
+    def test_episode_sort_key_orders_numbers_not_text(self):
+        titles = ["Show S01E10.mp4", "Show S01E02.mp4", "Show S01E01.mp4"]
+        self.assertEqual(
+            sorted(titles, key=build.episode_sort_key),
+            ["Show S01E01.mp4", "Show S01E02.mp4", "Show S01E10.mp4"],
+        )
+
+    def test_single_file_uses_display_override(self):
+        meta = {
+            "metadata": {"title": "Wheel (September 5, 2001)"},
+            "files": [
+                {"name": "Wheel (September 5, 2001).mp4", "format": "h.264", "length": "1773"}
+            ],
+        }
+        channel = self.channel(
+            wheel={"title": "Wheel of Fortune: September 5, 2001", "year": "2001"}
+        )
+        items, _, _ = build.entries_for_item("wheel", meta, channel)
+        self.assertEqual(items[0]["title"], "Wheel of Fortune: September 5, 2001")
+        self.assertEqual(items[0]["year"], "2001")
+
+    def test_series_override_keeps_episode_titles_and_adds_year(self):
+        meta = {
+            "metadata": {"title": "Taskmaster Series 1"},
+            "files": [
+                {"name": "Taskmaster - Series 1, Episode 2 'The poet and the egg'.mp4",
+                 "format": "h.264", "length": "1800"},
+                {"name": "Taskmaster - Series 1, Episode 1 'The poet and the egg'.mp4",
+                 "format": "h.264", "length": "1800"},
+            ],
+        }
+        channel = self.channel(task={"title": "Taskmaster", "year": "2015"})
+        items, _, _ = build.entries_for_item("task", meta, channel)
+        self.assertEqual([item["title"] for item in items],
+                         ["Taskmaster - S01E01 - The poet and the egg",
+                          "Taskmaster - S01E02 - The poet and the egg"])
+        self.assertTrue(all(item["year"] == "2015" for item in items))
 
 
 if __name__ == "__main__":

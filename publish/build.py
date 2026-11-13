@@ -184,6 +184,13 @@ _SERIES_SUFFIX_RE = re.compile(
 _EPISODE_CODE_RE = re.compile(r"^([Ss]\d+[Ee]\d+)\b[^A-Za-z0-9]*(.*)$")
 _EPISODE_NOISE_RE = re.compile(r"^episode\s+0*\d+$", re.I)
 _EPISODE_LABEL_RE = re.compile(r"^(?:pilot|pilot episodes?|preview)$", re.I)
+# Uploaders prefix the date and their own name, or a downloader host, to the
+# actual programme name. Neither describes the programme.
+_FILE_PREFIX_RE = re.compile(r"^(?:\d{8}[_-][^_/]+[_-]|yt5s\.com[-_])", re.I)
+_SERIES_EPISODE_RE = re.compile(r"\bSeries\s+(\d+)\s*,\s*Episode\s+(\d+)\b", re.I)
+_QUOTED_TAIL_RE = re.compile(r"\s*['\"]([^'\"]+)['\"]\s*$")
+_EPISODE_SORT_RE = re.compile(r"\bS(\d{1,3})\s*[._ -]?\s*E(?:p(?:isode)?\s*)?(\d{1,4})\b", re.I)
+_SEASON_X_EPISODE_RE = re.compile(r"\b(\d{1,3})x(\d{1,3})\b")
 
 
 def clean_text(value, limit=1200):
@@ -788,6 +795,13 @@ def file_title(name, identifier=""):
     Dates and bare reel numbers still fall back to the identifier.
     """
     stem = re.sub(r"\.[^.]+$", "", name)
+    stem = stem.rsplit("/", 1)[-1]
+    stem = _FILE_PREFIX_RE.sub("", stem)
+    stem = _SERIES_EPISODE_RE.sub(
+        lambda match: "S%02dE%02d" % (int(match.group(1)), int(match.group(2))),
+        stem,
+    )
+    stem = _QUOTED_TAIL_RE.sub(lambda match: " - " + match.group(1), stem)
     return clean_title(_NOISE_TAG_RE.sub(" ", stem), identifier)
 
 
@@ -825,6 +839,20 @@ def episode_title(series, name, identifier=""):
     return "%s - %s%s" % (series, code, (" - " + rest) if rest else "")
 
 
+def episode_sort_key(title):
+    """Order expanded files by season/episode when the name carries a code.
+
+    Archive.org sorts by the full path, and uploaders often put a random video
+    ID in that path, so a series can otherwise start at episode 3. Named files
+    without a code fall back to alphabetical order after all coded episodes.
+    """
+    for pattern in (_EPISODE_SORT_RE, _SEASON_X_EPISODE_RE):
+        match = pattern.search(title)
+        if match:
+            return (0, int(match.group(1)), int(match.group(2)), title.casefold())
+    return (1, 0, 0, title.casefold())
+
+
 def entries_for_item(identifier, meta, channel):
     """Return ``(items, details, warnings)`` for one archive.org item.
 
@@ -853,13 +881,21 @@ def entries_for_item(identifier, meta, channel):
     series = series_title(md.get("title"), identifier)
     if override and override.get("title"):
         series = override["title"]
+    single = len(files) == 1
+    files.sort(key=lambda pair: episode_sort_key(file_title(pair[0], identifier)))
     for name, length in files:
-        items.append({
+        title = episode_title(series, name, identifier)
+        if single and override and override.get("title"):
+            title = override["title"]
+        item = {
             "id": identifier,
             "mp4": name,
             "duration": int(round(length)),
-            "title": episode_title(series, name, identifier),
-        })
+            "title": title,
+        }
+        if override and override.get("year"):
+            item["year"] = override["year"]
+        items.append(item)
         detail = {"description": clean_text(md.get("description"))}
         licenseurl = _text(md.get("licenseurl"))
         if licenseurl:
