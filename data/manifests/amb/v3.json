@@ -1,0 +1,173 @@
+{
+  "engine": 2,
+  "channel": "amb",
+  "version": 3,
+  "items": [
+    {
+      "id": "blind-date-chris-brenda-2000",
+      "mp4": "Blind Date - Andrea and Rick - 2000.ia.mp4",
+      "duration": 1244,
+      "title": "Blind Date: Andrea & Rick",
+      "year": "2000"
+    },
+    {
+      "id": "elimidate-fabulous-over-fifty-2004",
+      "mp4": "Elimidate - Atlanta Chris - 2001.ia.mp4",
+      "duration": 1142,
+      "title": "Elimidate: Atlanta Chris",
+      "year": "2001"
+    },
+    {
+      "id": "theallnewdatinggamewithjeffmacgregor",
+      "mp4": "Doug Miller on The Dating Game 1987.mp4",
+      "duration": 1507,
+      "title": "The All New Dating Game: Doug Miller",
+      "year": "1987"
+    },
+    {
+      "id": "mtv-ne-xt.-stephanie-evan.-season-2",
+      "mp4": "MTV NeXt. STEPHANIE - Evan. Season 2.ia.mp4",
+      "duration": 1264,
+      "title": "MTV NeXt: Stephanie & Evan",
+      "year": "2000"
+    },
+    {
+      "id": "felix-the-cat-the-movie-1988-the-disney-channel",
+      "mp4": "FelixTheCat-TheMovie(1988)(TheDisneyChannel).mp4",
+      "duration": 4939,
+      "title": "Felix the Cat: The Movie",
+      "year": "1988"
+    },
+    {
+      "id": "love-connection-1.1",
+      "mp4": "Love Connection - 1.1.ia.mp4",
+      "duration": 2582,
+      "title": "Love Connection",
+      "year": "1985"
+    },
+    {
+      "id": "loveconnection1998-bmp",
+      "mp4": "S01E001_Love_Connection_1999_02_15.mp4",
+      "duration": 1731,
+      "title": "Love Connection",
+      "year": "1998"
+    },
+    {
+      "id": "newlywedgame19880729",
+      "mp4": "The New Newlywed Game - 1988-07-29.ia.mp4",
+      "duration": 1338,
+      "title": "The New Newlywed Game: 1988-07-29",
+      "year": "1988"
+    },
+    {
+      "id": "newlywedgame96-bmp",
+      "mp4": "S01E001_The_Newlywed_Game_001.ia.mp4",
+      "duration": 1236,
+      "title": "The Newlywed Game: S01E01",
+      "year": "1996"
+    },
+    {
+      "id": "the-newlywed-game-1_1015",
+      "mp4": "BUZZR20221117_203000.ia.mp4",
+      "duration": 1711,
+      "title": "The Newlywed Game: 1996-10-04",
+      "year": "1996"
+    },
+    {
+      "id": "the-newlywed-game-1_1037",
+      "mp4": "BUZZR20221201_203000.ia.mp4",
+      "duration": 1683,
+      "title": "The Newlywed Game: 1996-11-05",
+      "year": "1996"
+    },
+    {
+      "id": "the-newlywed-game-1002",
+      "mp4": "The Newlywed Game #1002.mp4",
+      "duration": 1203,
+      "title": "The Newlywed Game #1002",
+      "year": "1996"
+    },
+    {
+      "id": "shipmates-natasha-jeff-2000",
+      "mp4": "Shipmates - Abe & Lisa - 2004.ia.mp4",
+      "duration": 1084,
+      "title": "Shipmates: Abe & Lisa",
+      "year": "2004"
+    },
+    {
+      "id": "tales-from-the-darkside-s01-en",
+      "mp4": "Tales from the Darkside - S01E00 - Trick or Treat (Pilot) [EN].mp4",
+      "duration": 1337,
+      "title": "Tales from the Darkside: Trick or Treat",
+      "year": "1983"
+    },
+    {
+      "id": "tales-from-the-darkside-se-2-ep-07-the-devils-advocate-hd-watch",
+      "mp4": "Tales From the Darkside - Se2 - Ep07 - The Devil's Advocate HD Watch.mp4",
+      "duration": 1291,
+      "title": "Tales from the Darkside: The Devil's Advocate",
+      "year": "1985"
+    },
+    {
+      "id": "disneys-return-of-the-big-cat-1974",
+      "mp4": "Disney's Return of the Big Cat Part 1 Season 21 Ep 4.ia.mp4",
+      "duration": 2945,
+      "title": "Disney's Return of the Big Cat: Part 1",
+      "year": "1974"
+    },
+    {
+      "id": "TrilogyOfTerror1975",
+      "mp4": "Trilogy Of Terror 1975).mp4",
+      "duration": 4319,
+      "title": "Trilogy of Terror",
+      "year": "1975"
+    },
+    {
+      "id": "kolchak-the-night-stalker-1972",
+      "mp4": "Kolchak - The Night Stalker (1972).ia.mp4",
+      "duration": 4482,
+      "title": "Kolchak: The Night Stalker",
+      "year": "1972"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "amb-bumper-0",
+      "slides": [
+        {
+          "text": "the door was already open. it is still open."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "amb-bumper-1",
+      "slides": [
+        {
+          "text": "the effects are practical and the scream is a real one."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "amb-bumper-2",
+      "slides": [
+        {
+          "text": "keep the lights as they are. it works better."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "amb-bumper-3",
+      "slides": [
+        {
+          "text": "[horror]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

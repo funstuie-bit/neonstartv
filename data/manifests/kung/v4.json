@@ -1,7 +1,7 @@
 {
   "engine": 2,
   "channel": "kung",
-  "version": 3,
+  "version": 4,
   "items": [
     {
       "id": "ReturnOfTheKungFuDragon",
@@ -142,6 +142,90 @@
       "duration": 5658,
       "title": "Shaolin vs Lama",
       "year": "1983"
+    },
+    {
+      "id": "snake-in-the-eagles-shadow-1978",
+      "mp4": "Snake In The Eagle's Shadow [1978].mp4",
+      "duration": 5547,
+      "title": "Snake in the Eagle's Shadow",
+      "year": "1978"
+    },
+    {
+      "id": "drunken-master-uncut",
+      "mp4": "Drunken Master (uncut).ia.mp4",
+      "duration": 6482,
+      "title": "Drunken Master",
+      "year": "1978"
+    },
+    {
+      "id": "challenge-of-the-masters-1976",
+      "mp4": "Challenge Of The Masters [1976].mp4",
+      "duration": 5807,
+      "title": "Challenge of the Masters",
+      "year": "1976"
+    },
+    {
+      "id": "executioners-from-shaolin-1977",
+      "mp4": "Executioners From Shaolin [1977].mp4",
+      "duration": 6023,
+      "title": "Executioners from Shaolin",
+      "year": "1977"
+    },
+    {
+      "id": "heroes-of-the-east-1978",
+      "mp4": "Heroes of the East (1978).mp4",
+      "duration": 6297,
+      "title": "Heroes of the East",
+      "year": "1978"
+    },
+    {
+      "id": "the-kid-with-the-golden-arm-1979",
+      "mp4": "The Kid With The Golden Arm [1979].mp4",
+      "duration": 5097,
+      "title": "The Kid with the Golden Arm",
+      "year": "1979"
+    },
+    {
+      "id": "mad-monkey-kung-fu-1979",
+      "mp4": "Mad Monkey Kung Fu [1979].mp4",
+      "duration": 6936,
+      "title": "Mad Monkey Kung Fu",
+      "year": "1979"
+    },
+    {
+      "id": "dirty-ho-1979",
+      "mp4": "Dirty Ho (1979).mp4",
+      "duration": 6208,
+      "title": "Dirty Ho",
+      "year": "1979"
+    },
+    {
+      "id": "the-crippled-masters-720-hd-1979",
+      "mp4": "The Crippled Masters [720]_HD_(1979).mp4",
+      "duration": 5489,
+      "title": "The Crippled Masters",
+      "year": "1979"
+    },
+    {
+      "id": "return-to-the-36th-chamber-720-hd-1980",
+      "mp4": "Return To The 36th Chamber [720]_HD_(1980).mp4",
+      "duration": 6067,
+      "title": "Return to the 36th Chamber",
+      "year": "1980"
+    },
+    {
+      "id": "disciples-of-the-36th-chamber-1080-hd-1985",
+      "mp4": "Disciples of The 36th Chamber [1080]_HD_(1985).mp4",
+      "duration": 5598,
+      "title": "Disciples of the 36th Chamber",
+      "year": "1985"
+    },
+    {
+      "id": "legend-of-the-red-dragon-directed-by-wong-jing-jet-li-does-lone-wolf-and-cub",
+      "mp4": "Legend of the Red Dragon [Directed by Wong Jing] (Jet Li does Lone Wolf and Cub).ia.mp4",
+      "duration": 5668,
+      "title": "Legend of the Red Dragon",
+      "year": "1994"
     }
   ],
   "bumps": [
