@@ -11,7 +11,7 @@ you own.
 
 This repository is a **complete instance**, not a starter: `channels/`,
 `site.yaml` and the baked `data/` are committed, so a fresh clone serves this
-network’s 43-channel lineup without baking anything. A starter export (no
+network’s 40-channel lineup without baking anything. A starter export (no
 channels, no data) is produced by `make template`; the instructions below cover
 both.
 

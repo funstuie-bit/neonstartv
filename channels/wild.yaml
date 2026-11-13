@@ -1,6 +1,6 @@
 id: wild
 name: WILD
-number: 22
+number: 20
 color: "#8DFF6A"
 family: nature
 description: "Wildlife, wild places and nature documentaries from the 1980s to the 2000s, when the score was still orchestral."
@@ -43,8 +43,58 @@ source:
     - PrivateL1947
     - NyalaWE-MaanyeletiLionOnBuffaloKill
     - konradlorenzanintimateportrait
+    # BBC/PBS nature hours and single documentaries; series expand in order.
+    - planetearth2006_202301
+    - PrehistoricAmerica
+    - NatureTheGreatRift
+    - HippoBeach
+    - ChasingBigCats
+    - NOVACrocodiles
+    - IntheLionsDenwithAnthonyHopkins
+    - PredatorsOfTheWIld
+    - AnimalsBehavingWorse
+    - TheUltimateGuideBigCats
+    - TheUltimateGuideWhales
+    - whales_201705
+  overrides:
+    planetearth2006_202301:
+      title: "Planet Earth"
+      year: 2006
+    PrehistoricAmerica:
+      title: "Prehistoric America"
+      year: 2002
+    NatureTheGreatRift:
+      title: "The Great Rift"
+      year: 1989
+    HippoBeach:
+      title: "Hippo Beach"
+      year: 2003
+    ChasingBigCats:
+      title: "Chasing Big Cats"
+      year: 2004
+    NOVACrocodiles:
+      title: "Crocodiles!"
+      year: 1998
+    IntheLionsDenwithAnthonyHopkins:
+      title: "In the Lion's Den with Anthony Hopkins"
+      year: 1994
+    PredatorsOfTheWIld:
+      title: "Predators of the Wild: Hunters & the Hunted"
+      year: 1992
+    AnimalsBehavingWorse:
+      title: "Animals Behaving Worse"
+      year: 2006
+    TheUltimateGuideBigCats:
+      title: "The Ultimate Guide: Big Cats"
+      year: 1996
+    TheUltimateGuideWhales:
+      title: "The Ultimate Guide: Whales"
+      year: 1997
+    whales_201705:
+      title: "The Undersea World of Jacques Cousteau: Whales"
+      year: 1968
   expand_files: true
-  limit: 31
+  limit: 70
 bumpers:
   copy:
     - "the animals were not told to do that. somebody waited a long time."

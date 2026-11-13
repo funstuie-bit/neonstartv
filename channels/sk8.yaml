@@ -1,6 +1,6 @@
 id: sk8
 name: SK8
-number: 31
+number: 28
 color: "#FF7A00"
 family: sport
 description: "Old-school skate videos: street sessions, skate crews and independent tapes passed hand to hand."
@@ -21,8 +21,42 @@ source:
     - EditedToHellSkateboardFilm
     - toogoodskatevid
     - Jart_Skateboards-NowOrNever-2007
+    # 1990s skate tapes and team videos, one complete video per item.
+    - 411-vm-issue-18
+    - 411vm-issue-4
+    - 411-vm-12
+    - heavy-metal-toy-machine
+    - PlanBQuestionableVideo1993
+    - mouse_201911
+    - misled-youth
+    - 1995-chocolate-skateboards-las-nueve-vidas-de-paco
+  overrides:
+    411-vm-issue-18:
+      title: "411VM: Issue 18"
+      year: 1996
+    411vm-issue-4:
+      title: "411VM: Issue 4"
+      year: 1994
+    411-vm-12:
+      title: "411VM: Issue 12"
+      year: 1995
+    heavy-metal-toy-machine:
+      title: "Toy Machine: Heavy Metal"
+      year: 1995
+    PlanBQuestionableVideo1993:
+      title: "Plan B: Questionable"
+      year: 1993
+    mouse_201911:
+      title: "Girl Skateboards: Mouse"
+      year: 1996
+    misled-youth:
+      title: "Zero Skateboards: Misled Youth"
+      year: 1999
+    1995-chocolate-skateboards-las-nueve-vidas-de-paco:
+      title: "Chocolate: Las Nueve Vidas de Paco"
+      year: 1995
   expand_files: false
-  limit: 3
+  limit: 11
 bumpers:
   copy:
     - "the tape has been rewound more times than the match lasted."

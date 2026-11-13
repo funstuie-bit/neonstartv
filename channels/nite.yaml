@@ -1,6 +1,6 @@
 id: nite
 name: NITE
-number: 39
+number: 36
 color: "#8A7CFF"
 family: access
 description: "Late-night shorts and oddities: the things that used to run after the news and before the test card."
@@ -21,8 +21,42 @@ source:
     - OutofThi1954
     - celebrity_deathmatch_season1
     - RadarMenFromTheMoon
-  expand_files: true
-  limit: 7
+    # One complete late-night broadcast per item.
+    - portland-cable-access-1989-tape-1
+    - joe71889
+    - love-connection-1.1
+    - jonathan-bell-casual-show-part-3
+    - ueit20022809
+    - TheChronicRiftEpisode23
+    - coco-colos-show-1993
+    - Midnight_Tales_-_Face_at_the_Window
+  overrides:
+    portland-cable-access-1989-tape-1:
+      title: "Portland Cable Access 1989, Tape 1"
+      year: 1989
+    joe71889:
+      title: "The Joe Franklin Show, July 1989"
+      year: 1989
+    love-connection-1.1:
+      title: "Love Connection"
+      year: 1985
+    jonathan-bell-casual-show-part-3:
+      title: "Jonathan Bell: The Screaming Preacher"
+      year: 1990
+    ueit20022809:
+      title: "UEIT Test Card"
+      year: 2002
+    TheChronicRiftEpisode23:
+      title: "The Chronic Rift: Beauty and the Beast"
+      year: 1991
+    coco-colos-show-1993:
+      title: "The Coco Colos Show"
+      year: 1993
+    Midnight_Tales_-_Face_at_the_Window:
+      title: "Midnight Tales: Face at the Window"
+      year: 1988
+  expand_files: false
+  limit: 11
 bumpers:
   copy:
     - "public access. the access was the point."

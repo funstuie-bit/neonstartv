@@ -1,6 +1,6 @@
 id: mtv-90s
 name: MTV 90S
-number: 35
+number: 32
 color: "#C6FF00"
 family: mtv
 description: "Music television from the 1990s: MTV, VH1, Headbangers Ball and the last years of the music-video block."
@@ -32,6 +32,13 @@ source:
     - TheVistaGroup-MTVBarenakedCountdownIncomplete
     - vh1s-pop-up-video-s02e04-the-big-80s-1998.01.22
     - vh1s-pop-up-video-rock-n-roll-heaven-1999.10.20
+    # Full off-air blocks, one tape per item.
+    - 1990.07.07-mtv-headbangers-ball-hosted-by-riki-rachtman-on-the-road-with-winger-july-7th-1990
+    - mtv-headbangers-ball-3-hours-riki-rachtman-hosts-banging-in-the-new-year-with-sl
+    - mtv-broadcast-june-1992-compressed
+    - classic-mtv-block-1993-part-1-
+    - 1994.08.09-mtv-headbangers-ball-hosted-by-riki-rachtman-movie-premier-of-airhead
+    - eagle-eye-cherry-1998
   overrides:
     1990.11.23_MTV_Thanksgiving_VJ_Reunion_Weekend_2_Hours_Part_1_November_23rd_25th:
       title: "MTV: Thanksgiving VJ Reunion"
@@ -72,8 +79,26 @@ source:
     vh1s-pop-up-video-rock-n-roll-heaven-1999.10.20:
       title: "VH1 Pop-Up Video: Rock 'n Roll Heaven"
       year: 1999
+    1990.07.07-mtv-headbangers-ball-hosted-by-riki-rachtman-on-the-road-with-winger-july-7th-1990:
+      title: "MTV Headbangers Ball: On the Road with Winger"
+      year: 1990
+    mtv-headbangers-ball-3-hours-riki-rachtman-hosts-banging-in-the-new-year-with-sl:
+      title: "MTV Headbangers Ball: New Year with Slayer"
+      year: 1992
+    mtv-broadcast-june-1992-compressed:
+      title: "MTV: June 1992"
+      year: 1992
+    classic-mtv-block-1993-part-1-:
+      title: "MTV: Classic Block 1993"
+      year: 1993
+    1994.08.09-mtv-headbangers-ball-hosted-by-riki-rachtman-movie-premier-of-airhead:
+      title: "MTV Headbangers Ball: Airheads Premiere"
+      year: 1994
+    eagle-eye-cherry-1998:
+      title: "MTV 120 Minutes: August 1998"
+      year: 1998
   expand_files: false
-  limit: 13
+  limit: 19
 bumpers:
   copy:
     - "the decade is a font choice and a colour grade."

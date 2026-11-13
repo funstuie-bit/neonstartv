@@ -1,6 +1,6 @@
 id: musc
 name: MUSC
-number: 33
+number: 30
 color: "#D96BFF"
 family: music
 description: "Historical music performances and lounge sets: one take, a real audience, house lights up."
@@ -24,8 +24,39 @@ source:
     - The_Liberace_Show_1955
     - Liberace-MusicOfTheDances
     - theLiberaceShow-GreatPersonalities
-  expand_files: true
-  limit: 7
+    # One complete broadcast per item; no expanded Liberace runs.
+    - vintage-vhs-ralph-gleasons-jazz-casual-john-coltrane
+    - vintage-vhs-soundstage-three-dog-night
+    - beat-club-season-01-episode-70-july-08-1971
+    - the-old-grey-whistle-test-i-linda-ronstadt-new-victoria-theatre-london-1976
+    - soul-train-season-1-episode-22-restored
+    - AmericanBandstandOctober51968
+    - grandoleopry16mar1994
+    - vintage-vhs-the-lawrence-welk-show-county-fair
+  overrides:
+    vintage-vhs-ralph-gleasons-jazz-casual-john-coltrane:
+      title: "Jazz Casual: John Coltrane"
+    vintage-vhs-soundstage-three-dog-night:
+      title: "Soundstage: Three Dog Night"
+    beat-club-season-01-episode-70-july-08-1971:
+      title: "Beat Club: Episode 70"
+      year: 1971
+    the-old-grey-whistle-test-i-linda-ronstadt-new-victoria-theatre-london-1976:
+      title: "The Old Grey Whistle Test: Linda Ronstadt"
+      year: 1976
+    soul-train-season-1-episode-22-restored:
+      title: "Soul Train: Four Tops / Jackie Wilson"
+      year: 1972
+    AmericanBandstandOctober51968:
+      title: "American Bandstand: October 5, 1968"
+      year: 1968
+    grandoleopry16mar1994:
+      title: "Grand Ole Opry Live"
+      year: 1994
+    vintage-vhs-the-lawrence-welk-show-county-fair:
+      title: "The Lawrence Welk Show: County Fair"
+  expand_files: false
+  limit: 14
 bumpers:
   copy:
     - "the audience is right there. you can hear them."

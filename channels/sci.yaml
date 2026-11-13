@@ -1,9 +1,9 @@
 id: sci
 name: SCI
-number: 20
+number: 19
 color: "#63D2FF"
 family: science
-description: "Science and space-race films: Apollo press conferences, NASA 16mm, classroom reels and the odd confident diagram."
+description: "Science and space-race films in one channel: Apollo press conferences, NASA 16mm, shuttle films, classroom reels and the odd confident diagram. NASA FEED and SPACE now live here."
 logomark:
   type: pixel
   rows:
@@ -16,17 +16,132 @@ logomark:
     - "c.c..c.c"
     - "..c..c.."
 source:
-  # Ported from latefeetv SCI + SPCE playlist(s); order preserved.
+  # NASA FEED + SCI + SPACE merged: mission films, press conferences and
+  # classroom science, one programme per item.
   identifiers:
+    - gov.archives.arc.1257628
+    - gov.archives.arc.45017
+    - WithinThisDecade
+    - gov.ntis.ava03129vnb1
+    - HoustonWeveGotAProblem
+    - Apollo_9__Three_To_Make_Ready
+    - Jsc-498FlightOfApollo7.wmv
+    - Jsc-580Apollo16-NothingSoHidden.wmv_417
+    - Apollo17-OnTheShouldersOfGiants
+    - MissionOfApollo-soyuz
+    - JSC315_Fly_Me_To_The_Moon_And_Back.wmv
+    - HQ167_Assignment_Shoot_The_Moon_Episode5.wmv
+    - Jsc-0180_projectMercurySummation.wmv
+    - JSC344_Lunar_Orbit_Rendezvous.wmv
+    - JSC345_Apollo_Atmospheric_Entry_Phase.wmv
     - gov.ntis.ava18245vnb1
+    - 0808_Computer_Calculator_for_Math_and_Science_05_28_16_00
+    - way_stations_in_space
+    - bell-science-series-our-mr.-sun-1956-complete
+    - bell-science-series-the-strange-case-of-the-cosmic-rays-1957
     - NASA_360_program1_HD
     - NASA_360_program2_HD
-    - NASA_360_program3_HD
-    - NASA_360_program4_HD
-    - 0808_Computer_Calculator_for_Math_and_Science_05_28_16_00
-    - gov.archives.arc.45017
+    - the-space-shuttle-narrated-by-william-shatner-SvaG0xDdP8g
+    - Apollo07And0816mmOnboardFilm
+    - Apollo1116mmOnboardFilm
+    - Apollo1216mmOnboardFilm
+    - Apollo1416mmOnboardFilm
+    - Apollo16And1716mmOnboardFilm
+    - VJSC_1425B
+    - VJSC_1425L
+  overrides:
+    gov.archives.arc.1257628:
+      title: "Moonwalk One"
+      year: 1970
+    gov.archives.arc.45017:
+      title: "The Eagle Has Landed: The Flight of Apollo 11"
+      year: 1969
+    WithinThisDecade:
+      title: "Within This Decade: America in Space"
+      year: 1969
+    gov.ntis.ava03129vnb1:
+      title: "Time of Apollo"
+      year: 1975
+    HoustonWeveGotAProblem:
+      title: "Apollo 13: Houston, We've Got a Problem"
+      year: 1972
+    Apollo_9__Three_To_Make_Ready:
+      title: "Apollo 9: Three to Make Ready"
+      year: 1969
+    Jsc-498FlightOfApollo7.wmv:
+      title: "Flight of Apollo 7"
+      year: 1968
+    Jsc-580Apollo16-NothingSoHidden.wmv_417:
+      title: "Apollo 16: Nothing So Hidden"
+      year: 1972
+    Apollo17-OnTheShouldersOfGiants:
+      title: "Apollo 17: On the Shoulders of Giants"
+      year: 1972
+    MissionOfApollo-soyuz:
+      title: "Mission of Apollo-Soyuz"
+      year: 1975
+    JSC315_Fly_Me_To_The_Moon_And_Back.wmv:
+      title: "Fly Me to the Moon and Back"
+      year: 1994
+    HQ167_Assignment_Shoot_The_Moon_Episode5.wmv:
+      title: "Assignment: Shoot the Moon, Episode 5"
+      year: 1969
+    Jsc-0180_projectMercurySummation.wmv:
+      title: "Project Mercury Summation"
+      year: 1963
+    JSC344_Lunar_Orbit_Rendezvous.wmv:
+      title: "Lunar Orbit Rendezvous"
+      year: 1968
+    JSC345_Apollo_Atmospheric_Entry_Phase.wmv:
+      title: "Apollo Atmospheric Entry Phase"
+      year: 1968
+    gov.ntis.ava18245vnb1:
+      title: "Space Flight: Application of Orbital Mechanics"
+      year: 1968
+    0808_Computer_Calculator_for_Math_and_Science_05_28_16_00:
+      title: "Computer Calculator for Math and Science"
+      year: 1968
+    way_stations_in_space:
+      title: "Way Stations in Space"
+      year: 1961
+    bell-science-series-our-mr.-sun-1956-complete:
+      title: "Our Mr. Sun"
+      year: 1956
+    bell-science-series-the-strange-case-of-the-cosmic-rays-1957:
+      title: "The Strange Case of the Cosmic Rays"
+      year: 1957
+    NASA_360_program1_HD:
+      title: "NASA 360: Episode 1"
+      year: 2008
+    NASA_360_program2_HD:
+      title: "NASA 360: Episode 2"
+      year: 2008
+    the-space-shuttle-narrated-by-william-shatner-SvaG0xDdP8g:
+      title: "The Space Shuttle"
+      year: 1994
+    Apollo07And0816mmOnboardFilm:
+      title: "Apollo 7 and 8: 16mm Onboard Film"
+      year: 1968
+    Apollo1116mmOnboardFilm:
+      title: "Apollo 11: 16mm Onboard Film"
+      year: 1969
+    Apollo1216mmOnboardFilm:
+      title: "Apollo 12: 16mm Onboard Film"
+      year: 1969
+    Apollo1416mmOnboardFilm:
+      title: "Apollo 14: 16mm Onboard Film"
+      year: 1971
+    Apollo16And1716mmOnboardFilm:
+      title: "Apollo 16 and 17: 16mm Onboard Film"
+      year: 1972
+    VJSC_1425B:
+      title: "Apollo 11: Pre-Launch and Launch"
+      year: 1969
+    VJSC_1425L:
+      title: "Apollo 11: First Moonwalks"
+      year: 1969
   expand_files: false
-  limit: 12
+  limit: 30
 bumpers:
   copy:
     - "an experiment you can repeat. the film is the record."

@@ -1,6 +1,6 @@
 id: train
 name: TRAIN
-number: 23
+number: 21
 color: "#FFB3A7"
 family: industrial
 description: "Corporate, workplace and safety training films, screened once at 9am and then filed forever."
@@ -27,8 +27,50 @@ source:
     - gov.ntis.ava19313vnb1
     - gov.dod.dimoc.504496
     - gov.dot.fhwa.ttp.vh-48e
+    # Corporate and industrial training reels, one complete film per item.
+    - ShakeHan1970
+    - SpecialD1963
+    - MantoMan1947
+    - Hired1940
+    - McDonalds.Employee.Training.VHS.1972
+    - 6038_Farm_Tractor_Safety_A_Family_Affair_01_24_05_00
+    - S.S.KresgeTraining-StopShrinkage
+    - S.S.KresgeTraining-ShadeTalk
+    - S.S.KresgeTraining-TheFinishingTouch
+    - WheelsofTragedy
+  overrides:
+    ShakeHan1970:
+      title: "Shake Hands with Danger"
+      year: 1970
+    SpecialD1963:
+      title: "Special Delivery"
+      year: 1963
+    MantoMan1947:
+      title: "Man to Man"
+      year: 1947
+    Hired1940:
+      title: "Hired!"
+      year: 1940
+    McDonalds.Employee.Training.VHS.1972:
+      title: "McDonald's Employee Training"
+      year: 1972
+    6038_Farm_Tractor_Safety_A_Family_Affair_01_24_05_00:
+      title: "Farm Tractor Safety: A Family Affair"
+      year: 1975
+    S.S.KresgeTraining-StopShrinkage:
+      title: "S. S. Kresge Training: Stop Shrinkage"
+      year: 1965
+    S.S.KresgeTraining-ShadeTalk:
+      title: "S. S. Kresge Training: Shade Talk"
+      year: 1963
+    S.S.KresgeTraining-TheFinishingTouch:
+      title: "S. S. Kresge Training: The Finishing Touch"
+      year: 1965
+    WheelsofTragedy:
+      title: "Wheels of Tragedy"
+      year: 1963
   expand_files: false
-  limit: 9
+  limit: 19
 bumpers:
   copy:
     - "this film was shown to staff at 9am and then never again."

@@ -1,0 +1,124 @@
+{
+  "engine": 2,
+  "channel": "nite",
+  "version": 4,
+  "items": [
+    {
+      "id": "OutofThi1954",
+      "mp4": "OutofThi1954.mp4",
+      "duration": 1350,
+      "title": "Out of This World",
+      "year": "1954"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E00 - Pilot Episodes [dummy].mp4",
+      "duration": 1112,
+      "title": "Celebrity DeathMatch Season 1-6",
+      "year": "1998"
+    },
+    {
+      "id": "RadarMenFromTheMoon",
+      "mp4": "Radar_Men_From_The_Moon.mp4",
+      "duration": 1204,
+      "title": "Radar Men From The Moon",
+      "year": "2015"
+    },
+    {
+      "id": "portland-cable-access-1989-tape-1",
+      "mp4": "PortlandCableAccess1989-Tape1.ia.mp4",
+      "duration": 2400,
+      "title": "Portland Cable Access 1989, Tape 1",
+      "year": "1989"
+    },
+    {
+      "id": "joe71889",
+      "mp4": "joe71889.mp4",
+      "duration": 3037,
+      "title": "The Joe Franklin Show, July 1989",
+      "year": "1989"
+    },
+    {
+      "id": "love-connection-1.1",
+      "mp4": "Love Connection - 1.1.ia.mp4",
+      "duration": 2582,
+      "title": "Love Connection",
+      "year": "1985"
+    },
+    {
+      "id": "jonathan-bell-casual-show-part-3",
+      "mp4": "Jonathan Bell (Formal Show).ia.mp4",
+      "duration": 2620,
+      "title": "Jonathan Bell: The Screaming Preacher",
+      "year": "1990"
+    },
+    {
+      "id": "ueit20022809",
+      "mp4": "videoplayback.mp4",
+      "duration": 2881,
+      "title": "UEIT Test Card",
+      "year": "2002"
+    },
+    {
+      "id": "TheChronicRiftEpisode23",
+      "mp4": "The Chronic Rift - Episode 23.mp4",
+      "duration": 1762,
+      "title": "The Chronic Rift: Beauty and the Beast",
+      "year": "1991"
+    },
+    {
+      "id": "coco-colos-show-1993",
+      "mp4": "Coco Colos Show 1993.mp4",
+      "duration": 1413,
+      "title": "The Coco Colos Show",
+      "year": "1993"
+    },
+    {
+      "id": "Midnight_Tales_-_Face_at_the_Window",
+      "mp4": "Midnight_Tales_-_Face_at_the_Window.mp4",
+      "duration": 1411,
+      "title": "Midnight Tales: Face at the Window",
+      "year": "1988"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "nite-bumper-0",
+      "slides": [
+        {
+          "text": "public access. the access was the point."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "nite-bumper-1",
+      "slides": [
+        {
+          "text": "shot on a camcorder in a room above a shop."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "nite-bumper-2",
+      "slides": [
+        {
+          "text": "no budget, no notes, no committee."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "nite-bumper-3",
+      "slides": [
+        {
+          "text": "[access]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [],
+  "platform": "platform/neon.json"
+}

@@ -3,7 +3,7 @@ name: KUNG
 number: 15
 color: "#FF8A3D"
 family: cinema
-description: "Four martial-arts features from the drive-in end of the aisle. Dubbed, scratched and better for it."
+description: "Twenty martial-arts features from the drive-in end of the aisle: Shaw wuxia, samurai, ninja and bruceploitation. Dubbed, scratched and better for it."
 logomark:
   type: pixel
   rows:
@@ -22,8 +22,86 @@ source:
     - The_Blazing_Ninja
     - theotherdragon
     - kemtic_orginis_of_martialArts
+    # Shaw, wuxia, samurai, bruceploitation and ninja features; one film per item.
+    - come-drink-with-me-1966
+    - the-one-armed-swordsman-dutch-vhs-rip
+    - zatoichi-versus-the-one-armed-swordsman
+    - lone.-wolf..-cub.-1.-.-sword.of.-vengeance.-kozure.-okami.-1.-1972.-dvdxvid-southsi-de
+    - SisterStreetfighter1974
+    - clones-of-bruce-lee
+    - master-of-the-flying-guillotine
+    - BruceLeeFightsBackFromTheGrave1976
+    - DeathMachines
+    - the-magic-blade-1976
+    - the-five-deadly-venoms-1978
+    - master-killer
+    - police_story_english_dub
+    - police-assassins-1985
+    - Streetfighter_778
+    - shaolin-vs-lama-1080-hd-1983
+  overrides:
+    ReturnOfTheKungFuDragon:
+      title: "Return of the Kung Fu Dragon"
+      year: 1976
+    The_Blazing_Ninja:
+      title: "The Blazing Ninja"
+      year: 1973
+    theotherdragon:
+      title: "The Other Dragon"
+      year: 1974
+    kemtic_orginis_of_martialArts:
+      title: "The Kemetic Origins of Martial Arts"
+      year: 2005
+    come-drink-with-me-1966:
+      title: "Come Drink with Me"
+      year: 1966
+    the-one-armed-swordsman-dutch-vhs-rip:
+      title: "The One-Armed Swordsman"
+      year: 1967
+    zatoichi-versus-the-one-armed-swordsman:
+      title: "Zatoichi vs the One-Armed Swordsman"
+      year: 1971
+    lone.-wolf..-cub.-1.-.-sword.of.-vengeance.-kozure.-okami.-1.-1972.-dvdxvid-southsi-de:
+      title: "Lone Wolf and Cub: Sword of Vengeance"
+      year: 1972
+    SisterStreetfighter1974:
+      title: "Sister Street Fighter"
+      year: 1974
+    clones-of-bruce-lee:
+      title: "Clones of Bruce Lee"
+      year: 1975
+    master-of-the-flying-guillotine:
+      title: "Master of the Flying Guillotine"
+      year: 1976
+    BruceLeeFightsBackFromTheGrave1976:
+      title: "Bruce Lee Fights Back from the Grave"
+      year: 1976
+    DeathMachines:
+      title: "Death Machines"
+      year: 1976
+    the-magic-blade-1976:
+      title: "The Magic Blade"
+      year: 1976
+    the-five-deadly-venoms-1978:
+      title: "The Five Deadly Venoms"
+      year: 1978
+    master-killer:
+      title: "The 36th Chamber of Shaolin"
+      year: 1978
+    police_story_english_dub:
+      title: "Police Story"
+      year: 1985
+    police-assassins-1985:
+      title: "Police Assassins"
+      year: 1985
+    Streetfighter_778:
+      title: "The Street Fighter"
+      year: 1974
+    shaolin-vs-lama-1080-hd-1983:
+      title: "Shaolin vs Lama"
+      year: 1983
   expand_files: false
-  limit: 4
+  limit: 20
 bumpers:
   copy:
     - "the print is what it is. we did not touch the grain."
