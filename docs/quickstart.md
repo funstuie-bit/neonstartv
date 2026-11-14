@@ -48,9 +48,9 @@ python3 publish/init.py --name "My TV"    # or: make init NAME="My TV"
 ```
 
 That writes `site.yaml` (your branding) and `channels/first-channel.yaml` (a
-channel that is watchable immediately). It never overwrites, so on a populated
-checkout it leaves the existing network alone. Edit `site.yaml` to change the
-network name, tagline, colours, skin and reactions, then re-run `make publish`.
+channel that is watchable immediately). Existing files are never overwritten,
+but on a populated checkout it will still add the starter channel. To change
+branding only, create or edit `site.yaml` directly. Then re-run `make publish`.
 
 ## Add content
 
