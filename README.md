@@ -9,11 +9,12 @@ beginning. There is no accounts system, no server-side database and no feed to
 poll — just a directory of generated JSON and a set of channel definition files
 you own.
 
-This repository is a **complete instance**, not a starter: `channels/`,
-`site.yaml` and the baked `data/` are committed, so a fresh clone serves this
-network’s 40-channel lineup without baking anything. A starter export (no
-channels, no data) is produced by `make template`; the instructions below cover
-both.
+This repository is a **complete instance**, not a starter: `channels/` and the
+baked `data/` are committed, so a fresh clone serves this network’s 40-channel
+lineup without baking anything. Branding falls back to the built-in NeonStarTV
+defaults; add a `site.yaml` only when you want to change them. A starter export
+(no channels, no data) is produced by `make template`; the instructions below
+cover both.
 
 ## Run it as-is
 
@@ -26,9 +27,6 @@ nothing is fetched and archive.org is only contacted when a programme plays.
 If `channels/` and `data/` are missing, this is a starter export — scaffold first
 (see [Make it your own](#make-it-your-own)).
 
-Do **not** run `make dist` on the always-on instance, where `dist/` is a symlink
-into `releases/`; `make refresh` bakes and swaps it atomically instead.
-
 ## Refresh the lineup
 
 ```sh
@@ -36,17 +34,16 @@ make publish    # re-resolve every channel against archive.org, rewrite data/
 make dist       # assemble the new tree
 ```
 
-Query channels can gain or lose items between bakes, so a scheduled refresh keeps
-the guide current. `make refresh` does the same in one step against `releases/`
-and swaps `dist/` without touching the committed `data/` — that is what the
-nightly job runs.
+Query channels can gain or lose items between bakes, so re-run `make publish`
+when you want the guide to pick up archive.org changes.
 
 ## Make it your own
 
 Branding and channels are configuration, not source edits.
 
-* **Keep the lineup, rebrand it** — edit `site.yaml` (`name`, straplines, colours,
-  skin), then `make publish`.
+* **Keep the lineup, rebrand it** — add a `site.yaml` (`name`, straplines,
+  colours, skin), then `make publish`. Without one, the built-in NeonStarTV
+  defaults apply.
 * **Keep only what you like** — delete unwanted `channels/<id>.yaml` files, then
   `make publish`.
 * **Start clean** — remove the instance and scaffold:
@@ -146,22 +143,9 @@ behind it you are. Favourites and the snow toggle are stored in `localStorage`.
 | `client/`            | The static front end (guide UI, player).                         |
 | `assets/`            | Fonts and brand assets.                                          |
 | `serve.py`           | Stdlib static server with accurate `Date` and range requests.    |
-| `publish/nightly.py` | Bakes and swaps in a fresh release without touching `data/`.     |
-| `publish/launchd.py` | Installs the serve + nightly-bake LaunchAgents.                 |
 | `tests/`             | Test suite.                                                      |
 | `docs/`              | Quickstart, content discovery, channel authoring, deployment and licensing. |
-| `Makefile`           | `publish`, `dist`, `serve`, `refresh`, `install-agents`, `check`. |
-| `brag-output-2026-10-16-221101/` | Launch video, GIF, poster, share copy and its HyperFrames source. |
-
-## Launch video
-
-`brag-output-2026-10-16-221101/brag.mp4` is the 18-second launch film
-(1920×1080, 30 fps) built with HyperFrames from the real guide UI and a real
-GAMESMASTER frame off archive.org. `brag.jpg` is the poster, baked in as frame
-zero so every player grabs the same thumbnail; `brag.gif` is the same film as a
-960×540 looping GIF (216 frames, 6.7 MB) for places that will not take a video;
-`share-copy.txt` is the caption to post with it. The editable source is
-`composition/` — `make` targets do not touch it.
+| `Makefile`           | `publish`, `dist`, `serve`, `check`, `template`.                 |
 
 ## Authoring your own channel
 
