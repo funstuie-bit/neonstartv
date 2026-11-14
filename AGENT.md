@@ -30,10 +30,6 @@ make dist          # assemble dist/ from the committed data/ (nothing fetched)
 make serve         # http://127.0.0.1:8899/
 ```
 
-If `dist/` is a symlink (the always-on transmitter), **never** run `make dist` —
-it deletes its target. Use `make refresh` instead, which bakes into `releases/`
-and swaps the symlink atomically.
-
 Then prove it: open the guide, tune a channel, confirm the now-playing title and a
 non-zero `readyState`, and report the channel count from `dist/data/lineup.json`.
 A rebake (`make publish`) is only needed when the human asks for fresh archive.org
@@ -60,8 +56,9 @@ above comes first when the intent is a new network.
 
 ## Make it yours
 
-Edit `site.yaml` at the repo root. Every field is optional; a missing or invalid
-value falls back to the built-in default with a warning on stderr.
+Create or edit `site.yaml` at the repo root. Every field is optional; a missing
+file or invalid value falls back to the built-in default (with a warning on
+stderr for an invalid value).
 
 | Key            | Meaning                                                       |
 | -------------- | ------------------------------------------------------------- |

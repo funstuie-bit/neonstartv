@@ -29,32 +29,6 @@ You can also rsync it to a remote host:
 rsync -a --delete dist/ user@example.com:/var/www/neonstartv/
 ```
 
-## Always-on instance on a Mac (launchd)
-
-Two user LaunchAgents turn a Mac into the house transmitter:
-
-| Agent | When | What |
-| --- | --- | --- |
-| `com.example.neonstartv-serve` | at login, restarted on exit | `serve.py` on `0.0.0.0:8899` |
-| `com.example.neonstartv-bake` | daily at 04:15 | `publish/nightly.py` |
-
-```sh
-make install-agents     # write and load both agents
-make uninstall-agents   # unload and remove them
-```
-
-`make refresh` is the same bake run by hand. It publishes into
-`.cache/nightly-data` instead of `data/`, so an unattended run never dirties the
-working tree, assembles `releases/<UTC stamp>/`, and points the `dist` symlink at
-it with one atomic rename. A running server keeps serving the previous release
-until that instant, then serves the new one; the three newest releases are kept.
-Logs land in `~/Library/Logs/neonstartv-serve.log` and
-`~/Library/Logs/neonstartv-bake.log`.
-
-Because the nightly job does not update `data/`, the committed snapshot stays as
-you last baked it. Run `make publish && make dist` yourself when you want the
-repository's own copy to match what is on air.
-
 ## The clock
 
 The client syncs its clock to the **`Date` response header** sent by whatever

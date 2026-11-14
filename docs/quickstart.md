@@ -40,8 +40,8 @@ make init NAME="My TV"
 
 ## Make it yours
 
-The name, straplines and colours are configuration, not code. On a full checkout,
-edit the existing `site.yaml`; on a starter export, create one:
+The name, straplines and colours are configuration, not code. The checkout has
+built-in defaults; create a `site.yaml` to override them:
 
 ```sh
 python3 publish/init.py --name "My TV"    # or: make init NAME="My TV"
