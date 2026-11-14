@@ -559,7 +559,7 @@
     else slate.hidden = true;
   }
 
-  // A baked file can vanish from archive.org after the nightly bake. Instead of a
+  // A baked file can vanish from archive.org after a later bake. Instead of a
   // black screen the tuning slate stays up and says so until the schedule moves on.
   function slateNote(text) {
     const note = $("#tuningNote");
