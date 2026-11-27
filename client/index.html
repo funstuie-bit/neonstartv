@@ -34,6 +34,8 @@
   })(document, window);
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/brand/mark.svg">
+<link rel="apple-touch-icon" href="assets/brand/mark.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -45,9 +47,12 @@
       <button type="button" class="header-nav-item" data-nav="about">ABOUT</button>
       <button type="button" class="header-nav-item" data-nav="updates">UPDATES</button>
     </div>
+    <div class="header-search-wrap">
+      <input type="search" id="channelSearch" class="header-search" placeholder="Search (/)" aria-label="Search channels or shows on now" autocomplete="off" spellcheck="false">
+      <button type="button" class="header-search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+    </div>
     <div class="header-spacer"></div>
     <span class="header-live"><span class="header-live-dot"></span>LIVE</span>
-    <span class="header-viewers" id="viewers"><span class="header-viewers-num">1</span> WATCHING</span>
     <span class="epg-header-clock" id="clock">--:--:--</span>
   </div>
 
@@ -70,6 +75,7 @@
               <div class="tuning-slate-sub">PLEASE STAND BY<span class="tuning-dots"><span>.</span><span>.</span><span>.</span><span>.</span></span></div>
               <div class="tuning-slate-ch" id="tuningCh">CH 00</div>
               <div class="tuning-slate-note" id="tuningNote" hidden></div>
+              <button type="button" class="bbtn bbtn-gold tuning-slate-action" id="tuningNext" hidden>NEXT CHANNEL ►</button>
             </div>
           </div>
 
@@ -112,14 +118,20 @@
           <button type="button" class="bbtn bbtn-outline" id="chDown" title="previous channel">◄ CH</button>
           <button type="button" class="guide-ctrl-ch" id="ctrlCh" title="type a channel number, or open the pad">CH 01</button>
           <button type="button" class="bbtn bbtn-outline" id="chUp" title="next channel">CH ►</button>
+          <button type="button" class="bbtn bbtn-outline" id="lastBtn" title="previous channel watched (Q)" disabled>LAST</button>
+          <button type="button" class="bbtn bbtn-outline" id="surfBtn" title="random channel (X)">SURF</button>
           <button type="button" class="bbtn bbtn-gold" id="playBtn" title="play / pause">PAUSE</button>
           <button type="button" class="bbtn bbtn-outline" id="stopBtn" title="stop and return to standby">STOP</button>
           <button type="button" class="bbtn bbtn-outline" id="rewBtn" title="rewind 30 seconds (R)">↺ 30</button>
           <button type="button" class="bbtn bbtn-outline live-btn" id="liveBtn" title="return to the live edge (L)"><span class="live-dot"></span>LIVE</button>
           <span class="behind" id="behind" hidden>−0:00</span>
+          <span class="vol-group">
+            <button type="button" class="bbtn bbtn-outline fx-btn" id="muteBtn" aria-pressed="false" title="mute / unmute (M)">VOL</button>
+            <input type="range" class="vol-range" id="volRange" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+          </span>
           <button type="button" class="bbtn bbtn-outline fs-btn" id="fsBtn" aria-pressed="false" title="fullscreen (V) — Esc leaves">⛶ FULL</button>
           <button type="button" class="bbtn bbtn-outline fx-btn" id="staticBtn" aria-pressed="false" title="CRT snow overlay (S)">STATIC OFF</button>
-          <button type="button" class="bbtn bbtn-outline fx-btn" id="favFilter" aria-pressed="false" title="show favourite channels only">★ FAVS</button>
+          <button type="button" class="bbtn bbtn-outline fx-btn" id="favFilter" aria-pressed="false" title="show favourite channels only (Shift+F)">★ FAVS</button>
           <span class="guide-ctrl-url">NEONSTAR TV</span>
 
           <!-- on-screen keypad for devices without a keyboard -->
@@ -207,7 +219,14 @@
     </div>
   </main>
 
-  <div class="overlay" id="ov-directory"><div class="directory-grid"></div></div>
+  <div class="overlay" id="ov-directory">
+    <div class="directory-wrap">
+      <div class="directory-toolbar" id="dirToolbar">
+        <div class="directory-pills" id="dirPills" role="group" aria-label="Filter by genre"></div>
+      </div>
+      <div class="directory-grid"></div>
+    </div>
+  </div>
 
   <div class="overlay" id="ov-about">
     <div class="prose">
@@ -227,17 +246,30 @@
       the picture, and <strong>★ FAVS</strong> filters the guide to the channels you
       starred.</p>
       <p>The whole thing has a remote: type a channel number to tune straight to it,
-      arrow keys step, space pauses, <strong>R</strong> rewinds, <strong>L</strong> goes
-      live, <strong>S</strong> toggles the snow, <strong>F</strong> stars the channel,
-      <strong>I</strong> shows the on-screen display and <strong>G</strong> opens the
-      guide. Reactions are deliberately local-only in this build — they live in your
-      browser, with no backend.</p>
+      arrow keys step, <strong>Q</strong> returns to the last channel, <strong>X</strong>
+      surfs to a random channel, space pauses, <strong>M</strong> mutes, <strong>R</strong>
+      rewinds, <strong>L</strong> goes live, <strong>V</strong> toggles fullscreen,
+      <strong>S</strong> toggles the snow, <strong>F</strong> stars the channel,
+      <strong>/</strong> searches channels and shows on now, <strong>I</strong> shows the
+      on-screen display and <strong>G</strong> opens the guide. Reactions are deliberately
+      local-only in this build — they live in your browser, with no backend.</p>
     </div>
   </div>
 
   <div class="overlay" id="ov-updates">
     <div class="prose">
       <h1>UPDATES</h1>
+      <p><strong>2026-11-27 — resilience &amp; remote upgrades</strong>. Parallel startup
+      loading with lazy episode details, mute (<strong>M</strong>) and persisted volume
+      across video and station-ID beds, Media Session integration for hardware media keys,
+      <strong>LAST</strong> (<strong>Q</strong>) and <strong>SURF</strong> (<strong>X</strong>)
+      buttons, live channel/programme search (<strong>/</strong>) with genre pills in the
+      directory, automatic archive.org metadata recovery when a baked filename moves, and
+      an installable PWA manifest.</p>
+      <p><strong>2026-11-13 — 40-channel genre dial &amp; STAGE</strong>. Expanded the dial
+      into 40 genre-clustered channels including dedicated 80S/90S/Y2K era TV, MTV 80S/90S
+      and STAGE complete concerts; added station-ID music beds, fullscreen idle-fading
+      controls and removed local chat.</p>
       <p><strong>2026-11-08 — cable box</strong>. A remote: digits dial a channel
       directly (with an on-screen keypad for touch), <strong>R</strong> rewinds thirty
       seconds within the programme on air and <strong>L</strong> returns to the live
@@ -249,13 +281,6 @@
       <p><strong>2026-10-13 — v0.1</strong>. First standalone release: unbranded engine,
       own fonts (Orbitron / Rajdhani, OFL), NeonStar skin, bundled publisher that builds
       channels from archive.org queries, no third-party dependencies.</p>
-      <p><strong>2026-10-14</strong> — typography softened: Orbitron for headings and
-      numbers, Rajdhani for programme text, and hard outlined text shadows replaced with
-      soft ones.</p>
-      <p><strong>2026-10-14</strong> — visual pass: uploader HTML stripped from episode
-      descriptions, unlabelled archive.org reels labelled “Untitled …”, guide cells no
-      longer show clipped text fragments, overlay pages centred, and the guide snaps to
-      whole rows so no half-row sits against the footer.</p>
       <p>To change what is on air, edit <code>channels/*.yaml</code> and re-run
       <code>make publish</code>.</p>
     </div>

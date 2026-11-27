@@ -1,0 +1,151 @@
+{
+  "engine": 2,
+  "channel": "musc",
+  "version": 3,
+  "items": [
+    {
+      "id": "0751_Soundies_Black_Music_15_01_07_00",
+      "mp4": "0751_Soundies_Black_Music_15_01_07_00_3mb.mp4",
+      "duration": 1685,
+      "title": "Soundies: Black Music",
+      "year": "1940"
+    },
+    {
+      "id": "one-on-one-w-john-tesh",
+      "mp4": "One on One  - Barbara Mandrell Smokey Robinson - 1991.ia.mp4",
+      "duration": 1070,
+      "title": "One On One with John Tesh - John Tesh",
+      "year": "1991"
+    },
+    {
+      "id": "540117TheJackBennyProgramS04e07LiberaceShow",
+      "mp4": "54-01-17  The Jack Benny Program  s04e07  Liberace Show.mp4",
+      "duration": 1479,
+      "title": "54 01 17 The Jack Benny Program S 04e 07 Liberace Show",
+      "year": "1954"
+    },
+    {
+      "id": "The_Liberace_Show_1955",
+      "mp4": "The_Liberace_Show_1955.mp4",
+      "duration": 1777,
+      "title": "The Liberace Show From 1955",
+      "year": "2008"
+    },
+    {
+      "id": "Liberace-MusicOfTheDances",
+      "mp4": "LiberaceShow-MusicOfTheDances1956.mp4",
+      "duration": 1548,
+      "title": "Liberace - Music of the Dances",
+      "year": "2009"
+    },
+    {
+      "id": "theLiberaceShow-GreatPersonalities",
+      "mp4": "TheLiberaceShow-GreatPersonalities.mp4",
+      "duration": 1599,
+      "title": "''The Liberace Show'' - Great Personalities",
+      "year": "1954"
+    },
+    {
+      "id": "vintage-vhs-ralph-gleasons-jazz-casual-john-coltrane",
+      "mp4": "ralph_gleasons_jazz_casual_john_coltrane_01.mp4",
+      "duration": 2272,
+      "title": "Jazz Casual: John Coltrane",
+      "year": "2025"
+    },
+    {
+      "id": "vintage-vhs-soundstage-three-dog-night",
+      "mp4": "soundstage_three_dog_night_01.mp4",
+      "duration": 3625,
+      "title": "Soundstage: Three Dog Night",
+      "year": "2025"
+    },
+    {
+      "id": "beat-club-season-01-episode-70-july-08-1971",
+      "mp4": "Beat Club - Season 01 Episode 70 (July 08, 1971).ia.mp4",
+      "duration": 3554,
+      "title": "Beat Club: Episode 70",
+      "year": "1971"
+    },
+    {
+      "id": "the-old-grey-whistle-test-i-linda-ronstadt-new-victoria-theatre-london-1976",
+      "mp4": "The Old Grey Whistle Test I Linda Ronstadt (New Victoria Theatre, London, 1976).ia.mp4",
+      "duration": 2912,
+      "title": "The Old Grey Whistle Test: Linda Ronstadt",
+      "year": "1976"
+    },
+    {
+      "id": "soul-train-season-1-episode-22-restored",
+      "mp4": "Soul Train (Season 1, Episode 22)(Restored).ia.mp4",
+      "duration": 2694,
+      "title": "Soul Train: Four Tops / Jackie Wilson",
+      "year": "1972"
+    },
+    {
+      "id": "AmericanBandstandOctober51968",
+      "mp4": "American-Bandstand-October-5_-1968.mp4",
+      "duration": 2291,
+      "title": "American Bandstand: October 5, 1968",
+      "year": "1968"
+    },
+    {
+      "id": "grandoleopry16mar1994",
+      "mp4": "GrandOleOpry-16March1994.mp4",
+      "duration": 1307,
+      "title": "Grand Ole Opry Live",
+      "year": "1994"
+    },
+    {
+      "id": "vintage-vhs-the-lawrence-welk-show-county-fair",
+      "mp4": "lawrence_welk_country_fair_01.ia.mp4",
+      "duration": 2951,
+      "title": "The Lawrence Welk Show: County Fair",
+      "year": "2024"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "musc-bumper-0",
+      "slides": [
+        {
+          "text": "the audience is right there. you can hear them."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "musc-bumper-1",
+      "slides": [
+        {
+          "text": "one take, house lights up, no overdubs to speak of."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "musc-bumper-2",
+      "slides": [
+        {
+          "text": "the sound drops out. the performance does not."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "musc-bumper-3",
+      "slides": [
+        {
+          "text": "[music]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-musc-audio-1",
+      "filename": "01 - The Faithful 1989 4-Track Garage Master (85 BPM Half-Time Feel).mp3",
+      "title": "The Faithful 1989 4-Track Garage Master (85 BPM Half-Time Feel)"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

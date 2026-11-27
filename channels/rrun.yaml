@@ -16,18 +16,80 @@ logomark:
     - "cccccccc"
     - "...cc..."
 source:
-  # Ported from latefeetv RRUN playlist(s); order preserved.
+  # Classic television reruns (HTTP 206 verified).
   identifiers:
     - s02e03_Grannys_Garden
     - Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil
     - Beverly_Hillbillies_Ep13_Home_For_Christmas
     - Beverly_Hillbillies_Ep07_The_Servants
     - Beverly_Hillbillies_Ep06_Trick_Or_Treat
-    - celebrity_deathmatch_season1
     - Beverly_Hillbillies_Ep02_Getting_Settled
+    - DragnetEpisode18TheBigSeventeenwcommercials
+    - DragnetTheHumanBomb
+    - Lucy_Show_Main_Street
+    - The_Dick_van_Dyke_Show
+    - dick_van_dyke_show_31_never_name_a_duck
+    - Andy-Griffith-Show_Andy-Discovers-America
+    - Andy_Griffith_The_Bighouse
+    - jack_benny_03_04_62
+    - Jack_Benny_11_04_1951
+    - OSB-TheBridePossessed
+    - S1E6Epilogue_201804
+    - PetticoatJunction
+    - PJ_Spurline
+    - Bonanza_-_The_Trail_Gang
+    - Bonanza-BitterWater
+    - celebrity_deathmatch_season1
+  overrides:
+    DragnetEpisode18TheBigSeventeenwcommercials:
+      title: "Dragnet: The Big Seventeen"
+      year: 1952
+    DragnetTheHumanBomb:
+      title: "Dragnet: The Human Bomb"
+      year: 1951
+    Lucy_Show_Main_Street:
+      title: "The Lucy Show: Main Street U.S.A."
+      year: 1967
+    The_Dick_van_Dyke_Show:
+      title: "The Dick Van Dyke Show"
+      year: 1961
+    dick_van_dyke_show_31_never_name_a_duck:
+      title: "The Dick Van Dyke Show: Never Name a Duck"
+      year: 1962
+    Andy-Griffith-Show_Andy-Discovers-America:
+      title: "The Andy Griffith Show: Andy Discovers America"
+      year: 1963
+    Andy_Griffith_The_Bighouse:
+      title: "The Andy Griffith Show: The Big House"
+      year: 1962
+    jack_benny_03_04_62:
+      title: "The Jack Benny Program (Mar 4, 1962)"
+      year: 1962
+    Jack_Benny_11_04_1951:
+      title: "The Jack Benny Program (Nov 4, 1951)"
+      year: 1951
+    OSB-TheBridePossessed:
+      title: "One Step Beyond: The Bride Possessed"
+      year: 1959
+    S1E6Epilogue_201804:
+      title: "One Step Beyond: Epilogue"
+      year: 1959
+    PetticoatJunction:
+      title: "Petticoat Junction"
+      year: 1964
+    PJ_Spurline:
+      title: "Petticoat Junction: Spur Line to Shady Rest"
+      year: 1963
+    Bonanza_-_The_Trail_Gang:
+      title: "Bonanza: The Trail Gang"
+      year: 1960
+    Bonanza-BitterWater:
+      title: "Bonanza: Bitter Water"
+      year: 1960
   expand_files: true
-  limit: 11
+  limit: 27
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "we now return you to the programme already in progress."
     - "this one was recorded off air, adverts included, tape wobble intact."

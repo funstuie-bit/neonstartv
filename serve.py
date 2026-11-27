@@ -3,15 +3,20 @@
 
 Serves a directory of static files over HTTP (stdlib only, Python 3.9+).
 The client syncs its clock to the server's ``Date`` header, so every response
-carries an accurate HTTP-date. ``Range`` requests are honoured, which lets a
-browser seek within locally served ``.mp4`` files.
+carries an accurate HTTP-date. ``Range`` requests are honoured (streamed in
+chunks), text/JSON assets support ``ETag`` / ``If-Modified-Since`` (304) and
+on-the-fly ``gzip`` compression, and abrupt client disconnects are ignored
+instead of filling the server log with tracebacks.
 
 Usage:
     python3 serve.py [--dir dist] [--port 8899] [--host 127.0.0.1]
 """
 
 import argparse
+import email.utils
+import gzip
 import os
+import re
 import socket
 import sys
 from datetime import datetime, timezone
@@ -46,11 +51,8 @@ CONTENT_TYPES = {
     ".map": "application/json; charset=utf-8",
 }
 
-
-def _guess_type(path):
-    ext = os.path.splitext(path)[1].lower()
-    return CONTENT_TYPES.get(ext, "application/octet-stream")
-
+CHUNK_SIZE = 65536
+MIN_GZIP_SIZE = 256
 
 # The guide is updated by replacing the whole build behind a symlink, so cached
 # manifests would otherwise pin an old schedule (and old titles) in the browser.
@@ -58,10 +60,80 @@ REVALIDATE_TYPES = {
     ".html", ".htm", ".css", ".js", ".mjs", ".json", ".webmanifest", ".map",
 }
 
+COMPRESSIBLE_TYPES = {
+    ".html", ".htm", ".css", ".js", ".mjs", ".json", ".svg", ".txt", ".webmanifest", ".map",
+}
+
+_DISCONNECT_ERRORS = (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError)
+_GZIP_ACCEPT_RE = re.compile(r"(?:^|,)\s*gzip\s*(?:;\s*q\s*=\s*([0-9.]+))?(?:\s*,|$)", re.I)
+
+
+def _guess_type(path):
+    ext = os.path.splitext(path)[1].lower()
+    return CONTENT_TYPES.get(ext, "application/octet-stream")
+
 
 def _cache_control(path):
     ext = os.path.splitext(path)[1].lower()
     return [("Cache-Control", "no-cache")] if ext in REVALIDATE_TYPES else []
+
+
+def _is_compressible(path, size):
+    ext = os.path.splitext(path)[1].lower()
+    return ext in COMPRESSIBLE_TYPES and size >= MIN_GZIP_SIZE
+
+
+def _accepts_gzip(header):
+    if not header:
+        return False
+    match = _GZIP_ACCEPT_RE.search(header)
+    if not match:
+        return False
+    q = match.group(1)
+    if q is None:
+        return True
+    try:
+        return float(q) > 0
+    except ValueError:
+        return False
+
+
+def _make_etag(size, mtime_ns, compressed=False):
+    tag = "%x-%x" % (mtime_ns, size)
+    if compressed:
+        tag += "-gzip"
+    return '"%s"' % tag
+
+
+def _etag_matches(header, etag):
+    if not header:
+        return False
+    target = etag.strip()
+    if target.startswith("W/"):
+        target = target[2:]
+    for token in header.split(","):
+        cand = token.strip()
+        if cand == "*":
+            return True
+        if cand.startswith("W/"):
+            cand = cand[2:]
+        if cand == target:
+            return True
+    return False
+
+
+def _not_modified_since(header, mtime):
+    if not header:
+        return False
+    try:
+        since = email.utils.parsedate_to_datetime(header)
+    except (TypeError, ValueError, IndexError):
+        return False
+    if since is None:
+        return False
+    if since.tzinfo is None:
+        since = since.replace(tzinfo=timezone.utc)
+    return int(mtime) <= int(since.timestamp())
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -91,7 +163,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response_only(status)
         self.send_header("Server", self.version_string())
         self.send_header("Date", self._http_date())
-        self.send_header("Content-Type", ctype)
+        if ctype is not None:
+            self.send_header("Content-Type", ctype)
         for key, value in extra:
             self.send_header(key, value)
         self.end_headers()
@@ -115,13 +188,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def _not_found(self):
         body = b"404 Not Found\n"
-        self._send_headers(
-            404,
-            "text/plain; charset=utf-8",
-            [("Content-Length", str(len(body)))],
-        )
-        if self.command != "HEAD":
-            self.wfile.write(body)
+        try:
+            self._send_headers(
+                404,
+                "text/plain; charset=utf-8",
+                [("Content-Length", str(len(body)))],
+            )
+            if self.command != "HEAD":
+                self.wfile.write(body)
+        except _DISCONNECT_ERRORS:
+            pass
 
     def _parse_range(self, header, size):
         """Parse a single-range ``bytes=`` header. Returns (start, end) or None."""
@@ -148,10 +224,20 @@ class Handler(BaseHTTPRequestHandler):
             return None
         return start, min(end, size - 1)
 
+    def _stream_bytes(self, fh, remaining):
+        while remaining > 0:
+            chunk = fh.read(min(CHUNK_SIZE, remaining))
+            if not chunk:
+                break
+            self.wfile.write(chunk)
+            remaining -= len(chunk)
+
     def _serve_file(self, absolute, head_only=False):
         try:
-            size = os.path.getsize(absolute)
-            mtime = os.path.getmtime(absolute)
+            st = os.stat(absolute)
+            size = st.st_size
+            mtime = st.st_mtime
+            mtime_ns = getattr(st, "st_mtime_ns", int(mtime * 1e9))
         except OSError:
             self._not_found()
             return
@@ -163,43 +249,80 @@ class Handler(BaseHTTPRequestHandler):
 
         if range_header and rng is None:
             # Unsatisfiable range.
-            self._send_headers(
-                416,
-                "text/plain; charset=utf-8",
-                [("Content-Range", "bytes */%d" % size), ("Content-Length", "0")],
-            )
+            try:
+                self._send_headers(
+                    416,
+                    "text/plain; charset=utf-8",
+                    [("Content-Range", "bytes */%d" % size), ("Content-Length", "0")],
+                )
+            except _DISCONNECT_ERRORS:
+                pass
             return
+
+        compressible = _is_compressible(absolute, size)
+        use_gzip = rng is None and compressible and _accepts_gzip(self.headers.get("Accept-Encoding"))
+        etag = _make_etag(size, mtime_ns, compressed=use_gzip)
+        last_mod = self.date_time_string(mtime)
+
+        if rng is None:
+            inm = self.headers.get("If-None-Match")
+            ims = self.headers.get("If-Modified-Since")
+            matched = _etag_matches(inm, etag) if inm else _not_modified_since(ims, mtime)
+            if matched:
+                extra = [
+                    ("ETag", etag),
+                    ("Last-Modified", last_mod),
+                ] + _cache_control(absolute)
+                if compressible:
+                    extra.append(("Vary", "Accept-Encoding"))
+                try:
+                    self._send_headers(304, None, extra)
+                except _DISCONNECT_ERRORS:
+                    pass
+                return
 
         try:
             with open(absolute, "rb") as fh:
-                if rng is None:
-                    self._send_headers(
-                        200,
-                        _guess_type(absolute),
-                        [
-                            ("Content-Length", str(size)),
-                            ("Accept-Ranges", "bytes"),
-                            ("Last-Modified", self.date_time_string(mtime)),
-                        ] + _cache_control(absolute),
-                    )
+                if rng is None and use_gzip:
+                    payload = gzip.compress(fh.read(), compresslevel=6)
+                    extra = [
+                        ("Content-Length", str(len(payload))),
+                        ("Content-Encoding", "gzip"),
+                        ("Vary", "Accept-Encoding"),
+                        ("ETag", etag),
+                        ("Last-Modified", last_mod),
+                    ] + _cache_control(absolute)
+                    self._send_headers(200, _guess_type(absolute), extra)
                     if send_body:
-                        self.wfile.write(fh.read(size))
+                        self.wfile.write(payload)
+                elif rng is None:
+                    extra = [
+                        ("Content-Length", str(size)),
+                        ("Accept-Ranges", "bytes"),
+                        ("ETag", etag),
+                        ("Last-Modified", last_mod),
+                    ] + _cache_control(absolute)
+                    if compressible:
+                        extra.append(("Vary", "Accept-Encoding"))
+                    self._send_headers(200, _guess_type(absolute), extra)
+                    if send_body:
+                        self._stream_bytes(fh, size)
                 else:
                     start, end = rng
+                    length = end - start + 1
                     fh.seek(start)
-                    chunk = fh.read(end - start + 1)
-                    self._send_headers(
-                        206,
-                        _guess_type(absolute),
-                        [
-                            ("Content-Length", str(len(chunk))),
-                            ("Accept-Ranges", "bytes"),
-                            ("Content-Range", "bytes %d-%d/%d" % (start, end, size)),
-                            ("Last-Modified", self.date_time_string(mtime)),
-                        ] + _cache_control(absolute),
-                    )
+                    extra = [
+                        ("Content-Length", str(length)),
+                        ("Accept-Ranges", "bytes"),
+                        ("Content-Range", "bytes %d-%d/%d" % (start, end, size)),
+                        ("ETag", _make_etag(size, mtime_ns, compressed=False)),
+                        ("Last-Modified", last_mod),
+                    ] + _cache_control(absolute)
+                    self._send_headers(206, _guess_type(absolute), extra)
                     if send_body:
-                        self.wfile.write(chunk)
+                        self._stream_bytes(fh, length)
+        except _DISCONNECT_ERRORS:
+            return
         except OSError:
             self._not_found()
 
@@ -226,6 +349,14 @@ class Server(ThreadingHTTPServer):
     def __init__(self, address, root):
         self.root = root
         super().__init__(address, Handler)
+
+    def handle_error(self, request, client_address):
+        # Browsers routinely cancel Range/fetch connections on channel switches;
+        # ignore client-side disconnects instead of filling the log with tracebacks.
+        _, exc, _ = sys.exc_info()
+        if isinstance(exc, _DISCONNECT_ERRORS):
+            return
+        super().handle_error(request, client_address)
 
 
 def main(argv=None):

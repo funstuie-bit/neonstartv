@@ -143,6 +143,7 @@ source:
   expand_files: false
   limit: 30
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "an experiment you can repeat. the film is the record."
     - "the narration is confident and one of the numbers is wrong."

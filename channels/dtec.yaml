@@ -23,6 +23,7 @@ source:
   expand_files: true
   limit: 24
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "we now return you to the programme already in progress."
     - "this one was recorded off air, adverts included, tape wobble intact."

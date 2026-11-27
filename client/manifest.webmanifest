@@ -1,0 +1,18 @@
+{
+  "name": "NeonStarTV",
+  "short_name": "NeonStarTV",
+  "description": "24/7 archive TV channels running on one shared clock.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0416",
+  "theme_color": "#0B0416",
+  "icons": [
+    {
+      "src": "assets/brand/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

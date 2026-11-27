@@ -35,7 +35,10 @@ make dist       # assemble the new tree
 ```
 
 Query channels can gain or lose items between bakes, so re-run `make publish`
-when you want the guide to pick up archive.org changes.
+with `--query-ttl` / `--cache-ttl` when you want the guide to pick up archive.org
+changes (e.g. `make publish PUBLISH_FLAGS="--query-ttl 86400 --cache-ttl 1209600"`).
+Run `make check-media` (or `make check-media PROBE_FLAGS="--sample 5"`) to probe
+baked archive.org URLs with lightweight HTTP Range requests.
 
 ## Make it your own
 
@@ -120,18 +123,27 @@ media player. Tune in, then:
 | ----- | ------ |
 | digits (keyboard or on-screen keypad) | dial a channel number directly |
 | `↑` / `↓`, `◄ CH` / `CH ►` | step through the line-up |
+| `Q`, `LAST` | jump back to the previous channel watched |
+| `X`, `SURF` | tune to a random channel |
 | `Space`, `PAUSE` | freeze the picture; resuming continues from the held frame |
+| `M`, `VOL` / slider | mute or adjust volume across video and station-ID beds |
 | `R`, `↺ 30` | rewind thirty seconds within the programme that is on air |
 | `L`, `LIVE` | jump back to the live edge of the shared clock |
 | `I` | on-screen display: channel, now, next, position |
 | `S`, `STATIC` | CRT snow and scanlines over the picture |
 | `V`, `⛶ FULL` | fullscreen the player; controls fade after three minutes of playback and return on pointer or key input, `Esc` (or `⛶ EXIT`) leaves |
-| `F`, `☆` | favourite the channel; `★ FAVS` filters the guide to favourites |
+| `F`, `☆` | favourite the channel; `Shift+F` / `★ FAVS` filters the guide to favourites |
+| `/` | search channels, genres, and currently airing programme titles |
 | `G` / `Esc` | open the guide overlay |
 
 Pause and rewind are client-side time-shift, not server-side DVR: the schedule
 keeps running on the shared clock, and the badge next to `LIVE` reports how far
-behind it you are. Favourites and the snow toggle are stored in `localStorage`.
+behind it you are. Favourites, volume, mute and the snow toggle are stored in
+`localStorage`, hardware media keys integrate via the browser Media Session API,
+and the bundled `manifest.webmanifest` allows installing NeonStarTV as a
+standalone app. If a baked archive.org filename disappears after a bake, the
+player checks `archive.org/metadata/<id>` once to re-resolve a playable file
+before showing the retune slate with a quick `NEXT CHANNEL` button.
 
 ## Repo layout
 
@@ -142,10 +154,10 @@ behind it you are. Favourites and the snow toggle are stored in `localStorage`.
 | `data/`              | Generated lineup, manifests, details and platform bumps.         |
 | `client/`            | The static front end (guide UI, player).                         |
 | `assets/`            | Fonts and brand assets.                                          |
-| `serve.py`           | Stdlib static server with accurate `Date` and range requests.    |
+| `serve.py`           | Stdlib static server with accurate `Date`, chunked range requests, `ETag`/304 and gzip. |
 | `tests/`             | Test suite.                                                      |
 | `docs/`              | Quickstart, content discovery, channel authoring, deployment and licensing. |
-| `Makefile`           | `publish`, `dist`, `serve`, `check`, `template`.                 |
+| `Makefile`           | `publish`, `dist`, `serve`, `check`, `check-media`, `template`.  |
 
 ## Authoring your own channel
 

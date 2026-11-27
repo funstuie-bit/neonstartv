@@ -22,6 +22,7 @@ source:
 skim:
   outS: null
 bumpers:
+  music: "assets/bumpers/music/02 - *.mp3"
   copy:
     - "a man in a cape will judge you shortly."
     - "this tape contains adverts, and we have kept them."

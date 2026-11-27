@@ -1,0 +1,389 @@
+{
+  "engine": 2,
+  "channel": "shok",
+  "version": 3,
+  "items": [
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E01 Beware This Woman.mp4",
+      "duration": 1279,
+      "title": "Lights Out S01 E01 Beware This Woman"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E02 Curtain Call.mp4",
+      "duration": 1411,
+      "title": "Lights Out S01 E02 Curtain Call"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E03 The Mad Dullaghan.mp4",
+      "duration": 1291,
+      "title": "Lights Out S01 E03 The Mad Dullaghan"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E05 The Pattern.mp4",
+      "duration": 1235,
+      "title": "Lights Out S01 E05 The Pattern"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E06 The Passage Beyond.mp4",
+      "duration": 1381,
+      "title": "Lights Out S01 E06 The Passage Beyond"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E07 The Devil in Glencairn.mp4",
+      "duration": 1280,
+      "title": "Lights Out S01 E07 The Devil in Glencairn"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E08 The Man With the Watch.mp4",
+      "duration": 1306,
+      "title": "Lights Out S01 E08 The Man With the Watch"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E09 I Spy.mp4",
+      "duration": 1288,
+      "title": "Lights Out S01 E09 I Spy"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E10 The Silent Supper.mp4",
+      "duration": 1272,
+      "title": "Lights Out S01 E10 The Silent Supper"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E11 The Fonceville Curse.mp4",
+      "duration": 1438,
+      "title": "Lights Out S01 E11 The Fonceville Curse"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E12 The Cats Cradle.mp4",
+      "duration": 1282,
+      "title": "Lights Out S01 E12 The Cats Cradle"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E13 Will O the Wisp.mp4",
+      "duration": 1273,
+      "title": "Lights Out S01 E13 Will O the Wisp"
+    },
+    {
+      "id": "lights-out-tv-series",
+      "mp4": "Lights Out S01 E14 The Upstairs Floor.mp4",
+      "duration": 1252,
+      "title": "Lights Out S01 E14 The Upstairs Floor"
+    },
+    {
+      "id": "LightsOut-AnotherCountry",
+      "mp4": "Lights_out_Another_country_03_24_1952.mp4",
+      "duration": 1336,
+      "title": "Lights_out_Another_country_03_24_1952"
+    },
+    {
+      "id": "LightsOut-DeadMansCoat",
+      "mp4": "LightsOut-DeadMansCoat.mp4",
+      "duration": 1338,
+      "title": "LightsOut DeadMansCoat"
+    },
+    {
+      "id": "LightsOut-JustWhatHappened",
+      "mp4": "Lights_out_Just_what_happened_10_09_1950.mp4",
+      "duration": 1654,
+      "title": "Lights_out_Just_what_happened_10_09_1950"
+    },
+    {
+      "id": "LightsOut-MartianEyes",
+      "mp4": "Lights_out_Martian_eyes_10_30_1950.mp4",
+      "duration": 1336,
+      "title": "Lights_out_Martian_eyes_10_30_1950"
+    },
+    {
+      "id": "LightsOut-StrangeLegacy",
+      "mp4": "Lights_Out-S3E26-Strange_Legacy-19_February_1951.mp4",
+      "duration": 1340,
+      "title": "Lights_Out-S3E26-Strange_Legacy-19_February_1951"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "S01E01_The_Bride_Possessed_480.mp4",
+      "duration": 1542,
+      "title": "S01E01_The_Bride_Possessed_480"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e02_Night-of-April-14th-720p.mp4",
+      "duration": 1558,
+      "title": "s01e02_Night-of-April-14th-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e06_Epilogue-720p.mp4",
+      "duration": 1497,
+      "title": "s01e06_Epilogue-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e07_The-Dream-720p.mp4",
+      "duration": 1526,
+      "title": "s01e07_The-Dream-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e09_The-Dead-Part-of-the-House-720p.mp4",
+      "duration": 1509,
+      "title": "s01e09_The-Dead-Part-of-the-House-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e10_The-Vision-720p.mp4",
+      "duration": 1507,
+      "title": "s01e10_The-Vision-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e11_The-Devils-Laughter-720p.mp4",
+      "duration": 1440,
+      "title": "s01e11_The-Devils-Laughter-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e12_The-Return-of-Mitchell-Campion-720p.mp4",
+      "duration": 1503,
+      "title": "s01e12_The-Return-of-Mitchell-Campion-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e14_The-Secret-720p.mp4",
+      "duration": 1491,
+      "title": "s01e14_The-Secret-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e15_The-Aerialist-720p.mp4",
+      "duration": 1460,
+      "title": "s01e15_The-Aerialist-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s01e16_The-Burning-Girl-720p.mp4",
+      "duration": 1495,
+      "title": "s01e16_The-Burning-Girl-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s02e15_The-Hand-720p.mp4",
+      "duration": 1490,
+      "title": "s02e15_The-Hand-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s02e23_VanishingPoint-720p.mp4",
+      "duration": 1503,
+      "title": "s02e23_VanishingPoint-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s02e24_TheMask-720p.mp4",
+      "duration": 1493,
+      "title": "s02e24_TheMask-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s02e35_Contact.mp4",
+      "duration": 1348,
+      "title": "s02e35_Contact"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s02e37_House-of-the-Dead-720p.mp4",
+      "duration": 1510,
+      "title": "s02e37_House-of-the-Dead-720p"
+    },
+    {
+      "id": "one-step-beyond-collection",
+      "mp4": "s02e38_Goodbye-Grandpa-720p.mp4",
+      "duration": 1481,
+      "title": "s02e38_Goodbye-Grandpa-720p"
+    },
+    {
+      "id": "OSB-77_The_Last_Round",
+      "mp4": "OSB-77_The_Last_Round.mp4",
+      "duration": 1497,
+      "title": "OSB 77 The Last Round"
+    },
+    {
+      "id": "OneStepBeyondEarthquake",
+      "mp4": "OneStepBeyondEarthquake.mp4",
+      "duration": 1491,
+      "title": "OneStepBeyondEarthquake"
+    },
+    {
+      "id": "OneStepBeyondTheDream",
+      "mp4": "OneStepBeyondTheDream.mp4",
+      "duration": 1478,
+      "title": "OneStepBeyondTheDream"
+    },
+    {
+      "id": "OneStepBeyondTheRiddle",
+      "mp4": "OneStepBeyondTheRiddle.mp4",
+      "duration": 1297,
+      "title": "OneStepBeyondTheRiddle"
+    },
+    {
+      "id": "S1E3EMERGENCYONLY",
+      "mp4": "S1E3 -  EMERGENCY ONLY.mp4",
+      "duration": 1530,
+      "title": "S1E3 - EMERGENCY ONLY"
+    },
+    {
+      "id": "TheVeil-BorisKarloff",
+      "mp4": "WeeWeeWee.mp4",
+      "duration": 1582,
+      "title": "WeeWeeWee"
+    },
+    {
+      "id": "TheVeil-BorisKarloff_294",
+      "mp4": "HubbaHubba.mp4",
+      "duration": 1527,
+      "title": "HubbaHubba"
+    },
+    {
+      "id": "TheVeil-BorisKarloff_294",
+      "mp4": "WahWahWah.mp4",
+      "duration": 1581,
+      "title": "WahWahWah"
+    },
+    {
+      "id": "TheVeil-BorisKarloff_474",
+      "mp4": "jackierippy.mp4",
+      "duration": 1547,
+      "title": "jackierippy"
+    },
+    {
+      "id": "TheVeil-BorisKarloff_769",
+      "mp4": "HaveAStogie.mp4",
+      "duration": 1584,
+      "title": "HaveAStogie"
+    },
+    {
+      "id": "TheVeil-BorisKarloff_783",
+      "mp4": "BeLikeMe.mp4",
+      "duration": 1581,
+      "title": "BeLikeMe"
+    },
+    {
+      "id": "TheVeil-BorisKarloff_783",
+      "mp4": "ImNervous.mp4",
+      "duration": 1753,
+      "title": "ImNervous"
+    },
+    {
+      "id": "TheVeil-BorisKarloff_919",
+      "mp4": "YouJerk.mp4",
+      "duration": 1583,
+      "title": "YouJerk"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales Of Tomorrow S01 E01 Verdict From Space.mp4",
+      "duration": 1593,
+      "title": "Tales Of Tomorrow S01 E01 Verdict From Space"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales of Tomorrow S01 E02 Blunder.mp4",
+      "duration": 1770,
+      "title": "Tales of Tomorrow S01 E02 Blunder"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales Of Tomorrow S01 E09 The Crystal Egg.mp4",
+      "duration": 1572,
+      "title": "Tales Of Tomorrow S01 E09 The Crystal Egg"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales of tomorrow S01 E10 Test Flight.mp4",
+      "duration": 1564,
+      "title": "Tales of tomorrow S01 E10 Test Flight"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales of Tomorrow S01 E11 Search for the Flying Saucers.mp4",
+      "duration": 1639,
+      "title": "Tales of Tomorrow S01 E11 Search for the Flying Saucers"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales of Tomorrow S01 E13 Sneak Attack.mp4",
+      "duration": 1611,
+      "title": "Tales of Tomorrow S01 E13 Sneak Attack"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales Of Tomorrow S01 E16 Frankenstein.mp4",
+      "duration": 1219,
+      "title": "Tales Of Tomorrow S01 E16 Frankenstein"
+    },
+    {
+      "id": "tales-of-tomorrow",
+      "mp4": "Tales of Tomorrow S01 E19 What You Need.mp4",
+      "duration": 1596,
+      "title": "Tales of Tomorrow S01 E19 What You Need"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "shok-bumper-0",
+      "slides": [
+        {
+          "text": "the door was already open. it is still open."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "shok-bumper-1",
+      "slides": [
+        {
+          "text": "the effects are practical and the scream is a real one."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "shok-bumper-2",
+      "slides": [
+        {
+          "text": "keep the lights as they are. it works better."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "shok-bumper-3",
+      "slides": [
+        {
+          "text": "[horror]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-shok-audio-1",
+      "filename": "05 - The 1989 Nocturnal Synthwave - Outrun Cruiser.mp3",
+      "title": "The 1989 Nocturnal Synthwave - Outrun Cruiser"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

@@ -96,6 +96,7 @@ source:
   expand_files: true
   limit: 70
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "the animals were not told to do that. somebody waited a long time."
     - "shot on film, in a place that is harder to reach now."

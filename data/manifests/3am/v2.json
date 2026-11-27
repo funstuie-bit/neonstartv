@@ -1,0 +1,151 @@
+{
+  "engine": 2,
+  "channel": "3am",
+  "version": 2,
+  "items": [
+    {
+      "id": "THS_112_TheHappinessCoachingInfomercial_500kb_wmv",
+      "mp4": "THS_112_The_Happiness_Coaching_Infomercial_500kb_512kb.mp4",
+      "duration": 1685,
+      "title": "THS 112. The Happiness Coaching Infomercial (Taped 07-25-05) 500kb wmv",
+      "year": "2005"
+    },
+    {
+      "id": "OutofThi1954",
+      "mp4": "OutofThi1954.mp4",
+      "duration": 1350,
+      "title": "Out of This World",
+      "year": "1954"
+    },
+    {
+      "id": "FreedomH1956",
+      "mp4": "FreedomH1956.mp4",
+      "duration": 1265,
+      "title": "Freedom Highway (Part I)",
+      "year": "1956"
+    },
+    {
+      "id": "TheVistaGroup-MakeADateTVInfomercial",
+      "mp4": "Make A Date TV Infomercial • 60 FPS 1994.ia.mp4",
+      "duration": 1728,
+      "title": "Make A Date TV Infomercial",
+      "year": "1994"
+    },
+    {
+      "id": "2007-infomercial-for-the-ultimate-rock-ballads-collection",
+      "mp4": "2007 infomercial for The Ultimate Rock Ballads Collection.ia.mp4",
+      "duration": 1715,
+      "title": "Time-Life: The Ultimate Rock Ballads Collection",
+      "year": "2007"
+    },
+    {
+      "id": "2008-infomercial-for-80s-music-explosion",
+      "mp4": "2008 infomercial for 80s Music Explosion.ia.mp4",
+      "duration": 1735,
+      "title": "Time-Life: '80s Music Explosion",
+      "year": "2008"
+    },
+    {
+      "id": "2007-infomercial-for-flavorwave-turbo-oven",
+      "mp4": "2007 infomercial for Flavorwave Turbo Oven.ia.mp4",
+      "duration": 1801,
+      "title": "Flavorwave Turbo Oven Infomercial",
+      "year": "2007"
+    },
+    {
+      "id": "infomercial-for-h-2-o-mop",
+      "mp4": "Infomercial for H2O Mop.ia.mp4",
+      "duration": 1796,
+      "title": "H2O Mop Infomercial",
+      "year": "2023"
+    },
+    {
+      "id": "Law_of_Success_infomercial",
+      "mp4": "Law_of_Success_512kb.mp4",
+      "duration": 1716,
+      "title": "The Law of Success Infomercial",
+      "year": "2010"
+    },
+    {
+      "id": "ButWaitTheresMore1-TiddyBear_592",
+      "mp4": "Bwtm1-TiddyBear.mp4",
+      "duration": 975,
+      "title": "But Wait, There's More #1: Tiddy Bear",
+      "year": "2014"
+    },
+    {
+      "id": "scm-583834-drmoze-infomercial",
+      "mp4": "dr_moze_infomercial_16_8_03.mp4",
+      "duration": 1680,
+      "title": "Dr. Moze Infomercial",
+      "year": "2016"
+    },
+    {
+      "id": "Magic_Clown_1951",
+      "mp4": "TheMagicClown1951.mp4",
+      "duration": 867,
+      "title": "The Magic Clown (Infomercial)",
+      "year": "1951"
+    },
+    {
+      "id": "1002BargainBasementClip",
+      "mp4": "1002_Bargain_Basement_Clip.mp4",
+      "duration": 951,
+      "title": "Bargain Basement",
+      "year": "2017"
+    },
+    {
+      "id": "uanvideo",
+      "mp4": "2000 Systemax PC Infomercial.ia.mp4",
+      "duration": 1711,
+      "title": "Up All Night Video Archives",
+      "year": "2019"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "3am-bumper-0",
+      "slides": [
+        {
+          "text": "public access. the access was the point."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "3am-bumper-1",
+      "slides": [
+        {
+          "text": "shot on a camcorder in a room above a shop."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "3am-bumper-2",
+      "slides": [
+        {
+          "text": "no budget, no notes, no committee."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "3am-bumper-3",
+      "slides": [
+        {
+          "text": "[access]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-3am-audio-1",
+      "filename": "03 - The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition.mp3",
+      "title": "The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

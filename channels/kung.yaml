@@ -152,6 +152,7 @@ source:
   expand_files: false
   limit: 32
 bumpers:
+  music: "assets/bumpers/music/01 - *.mp3"
   copy:
     - "the print is what it is. we did not touch the grain."
     - "one feature. no adverts. no restoration notes."

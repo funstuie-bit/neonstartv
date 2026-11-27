@@ -1,0 +1,235 @@
+{
+  "engine": 2,
+  "channel": "pba",
+  "version": 2,
+  "items": [
+    {
+      "id": "THS_112_TheHappinessCoachingInfomercial_500kb_wmv",
+      "mp4": "THS_112_The_Happiness_Coaching_Infomercial_500kb_512kb.mp4",
+      "duration": 1685,
+      "title": "THS 112. The Happiness Coaching Infomercial (Taped 07-25-05) 500kb wmv",
+      "year": "2005"
+    },
+    {
+      "id": "syr-pub-access",
+      "mp4": "syr pub access.mp4",
+      "duration": 863,
+      "title": "Syracuse Public Access (2000)",
+      "year": "2000"
+    },
+    {
+      "id": "DuckandC1951",
+      "mp4": "DuckandC1951.ia.mp4",
+      "duration": 555,
+      "title": "Duck and Cover",
+      "year": "1951"
+    },
+    {
+      "id": "Designfo1956",
+      "mp4": "Designfo1956.mp4",
+      "duration": 557,
+      "title": "Design for Dreaming",
+      "year": "1956"
+    },
+    {
+      "id": "kerry06",
+      "mp4": "kerry06lo.mp4",
+      "duration": 97,
+      "title": "Senator Kerry on Public Access, June 12, 2006",
+      "year": "2006"
+    },
+    {
+      "id": "atom_and_biological_science",
+      "mp4": "atom_and_biological_science.mp4",
+      "duration": 690,
+      "title": "Atom and Biological Science, The",
+      "year": "1952"
+    },
+    {
+      "id": "Practici1953",
+      "mp4": "Practici1953.mp4",
+      "duration": 1245,
+      "title": "Practicing Democracy in the Classroom",
+      "year": "1953"
+    },
+    {
+      "id": "Maintain1947",
+      "mp4": "Maintain1947.mp4",
+      "duration": 824,
+      "title": "Maintaining Classroom Discipline",
+      "year": "1947"
+    },
+    {
+      "id": "safety_in_offices",
+      "mp4": "safety_in_offices.mp4",
+      "duration": 586,
+      "title": "Safety in Offices",
+      "year": "1944"
+    },
+    {
+      "id": "WhyStudy1955_2",
+      "mp4": "WhyStudy1955_2.mp4",
+      "duration": 710,
+      "title": "Why Study Science?",
+      "year": "1955"
+    },
+    {
+      "id": "Communic1927",
+      "mp4": "Communic1927.mp4",
+      "duration": 784,
+      "title": "Communication: A Film Lesson in General Science / Development of Communication",
+      "year": "1927"
+    },
+    {
+      "id": "HowtoUse1963",
+      "mp4": "HowtoUse1963.mp4",
+      "duration": 862,
+      "title": "How to Use Classroom Films",
+      "year": "1963"
+    },
+    {
+      "id": "Choosing1963",
+      "mp4": "Choosing1963.mp4",
+      "duration": 1178,
+      "title": "Choosing a Classroom Film",
+      "year": "1963"
+    },
+    {
+      "id": "vgam-ep-12",
+      "mp4": "VGAM_EP12.mp4",
+      "duration": 3090,
+      "title": "Video Games and More — Episode #12",
+      "year": "1996"
+    },
+    {
+      "id": "AV_179-THE_WAR_GAME-_THE_REALITY_OF_NUCLEAR_WAR",
+      "mp4": "AV-179_512kb.mp4",
+      "duration": 3552,
+      "title": "Alternative Views #179: The War Game",
+      "year": "1983"
+    },
+    {
+      "id": "AV_483_484-THE_MAFIA_THE_CIA_AND_GEORGE_BUSH",
+      "mp4": "AV-483_512kb.mp4",
+      "duration": 3541,
+      "title": "Alternative Views #483–484",
+      "year": "1992"
+    },
+    {
+      "id": "20150315_Under_the_Dome",
+      "mp4": "20150315_Under_the_Dome.mp4",
+      "duration": 3465,
+      "title": "Under the Dome (Public Access)",
+      "year": "2015"
+    },
+    {
+      "id": "Governor_William_H_Upham_House_Upham_Mansion_Rose_Garden",
+      "mp4": "Governor_William_H_Upham_House_Upham_Mansion_Rose_Garden.mp4",
+      "duration": 696,
+      "title": "Upham Mansion Rose Garden",
+      "year": "2015"
+    },
+    {
+      "id": "mmtvvt-Jericho_Town_Tea_-_Honoring_School_Cooks_the_Art_of_Food",
+      "mp4": "Jericho_Town_Tea_-_Honoring_School_Cooks_the_Art_of_Food.HD.mp4",
+      "duration": 820,
+      "title": "Jericho Town Tea: Honoring School Cooks",
+      "year": "2019"
+    },
+    {
+      "id": "bacteria_friend_and_foe",
+      "mp4": "bacteria_friend_and_foe.mp4",
+      "duration": 615,
+      "title": "Bacteria: Friend and Foe",
+      "year": "2003"
+    },
+    {
+      "id": "DateWith1950",
+      "mp4": "DateWith1950.mp4",
+      "duration": 600,
+      "title": "A Date With Your Family",
+      "year": "1950"
+    },
+    {
+      "id": "DatingDo1949",
+      "mp4": "DatingDo1949.mp4",
+      "duration": 745,
+      "title": "Dating: Do's and Don'ts",
+      "year": "1949"
+    },
+    {
+      "id": "HowtoBeW1949",
+      "mp4": "HowtoBeW1949.mp4",
+      "duration": 641,
+      "title": "How to Be Well Groomed",
+      "year": "1949"
+    },
+    {
+      "id": "GoodTabl1951",
+      "mp4": "GoodTabl1951.mp4",
+      "duration": 620,
+      "title": "Good Table Manners",
+      "year": "1951"
+    },
+    {
+      "id": "AsBoysGr1957",
+      "mp4": "AsBoysGr1957.mp4",
+      "duration": 977,
+      "title": "As Boys Grow",
+      "year": "1957"
+    },
+    {
+      "id": "MollyGro1953",
+      "mp4": "MollyGro1953.mp4",
+      "duration": 860,
+      "title": "Molly Grows Up",
+      "year": "1953"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "pba-bumper-0",
+      "slides": [
+        {
+          "text": "public access. the access was the point."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "pba-bumper-1",
+      "slides": [
+        {
+          "text": "shot on a camcorder in a room above a shop."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "pba-bumper-2",
+      "slides": [
+        {
+          "text": "no budget, no notes, no committee."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "pba-bumper-3",
+      "slides": [
+        {
+          "text": "[access]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-pba-audio-1",
+      "filename": "03 - The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition.mp3",
+      "title": "The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

@@ -8,7 +8,7 @@ CACHE   ?= .cache
 DIST    ?= dist
 PORT    ?= 8899
 
-.PHONY: all publish dist serve check clean init new-channel check-channels template
+.PHONY: all publish dist serve check clean init new-channel check-channels check-media template
 
 all: publish dist
 
@@ -26,6 +26,10 @@ new-channel:
 check-channels:
 	$(PYTHON) publish/channel_tool.py --check
 
+# Probe baked archive.org media URLs (override PROBE_FLAGS="--sample 5" etc.).
+check-media:
+	$(PYTHON) publish/probe_media.py --data $(OUT) $(PROBE_FLAGS)
+
 # Export a clean starter tree to release (your channels stay yours):
 #   make template TEMPLATE_OUT=../mytv-template
 TEMPLATE_OUT ?= ../neonstartv-template
@@ -35,7 +39,7 @@ template:
 
 # Bake every channel into data/ (manifests, details, lineup, platform).
 publish:
-	$(PYTHON) publish/build.py --channels $(CHANNELS) --out $(OUT) --cache $(CACHE)
+	$(PYTHON) publish/build.py --channels $(CHANNELS) --out $(OUT) --cache $(CACHE) $(PUBLISH_FLAGS)
 
 # Assemble the static deployment tree: client at the root, plus assets/ and data/.
 dist:

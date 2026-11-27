@@ -248,40 +248,66 @@
   let channels = [];
   let channelTagMap = {};
   let tuned = null;
+  let lastChannelId = null;
   let lastPos = null;
+  let searchQuery = "";
+  let dirFamily = "all";
 
   const itemSeconds = (it) =>
     Number.isInteger(it.outS) && it.outS > 0 && it.outS < it.duration ? it.outS : it.duration;
 
+  async function fetchDataJson(path) {
+    try {
+      const res = await fetch(`${CONFIG.dataBase}/${path}`, { cache: "no-cache" });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function ensureDetails(ch) {
+    if (!ch || !ch.version || ch.version.detailsLoaded || !ch.version.detailsPath) return Promise.resolve();
+    if (ch.version.detailsPromise) return ch.version.detailsPromise;
+    ch.version.detailsPromise = fetchDataJson(ch.version.detailsPath).then((details) => {
+      ch.version.detailsLoaded = true;
+      const detailItems = details && Array.isArray(details.items) ? details.items : [];
+      ch.version.items.forEach((it, idx) => { it.detail = detailItems[idx] || null; });
+      if (tuned && tuned.id === ch.id) renderInfo(lastPos || positionAt(ch.version, contentMs()));
+    });
+    return ch.version.detailsPromise;
+  }
+
   async function loadData() {
-    const lineup = await (await fetch(`${CONFIG.dataBase}/lineup.json`, { cache: "no-store" })).json();
+    const lineup = await fetchDataJson("lineup.json");
+    if (!lineup || !Array.isArray(lineup.channels)) return;
     if (typeof lineup.audioBase === "string" && lineup.audioBase) audioBase = lineup.audioBase;
     const debug = /(^|&)debug(=|&|$)/.test(location.search.replace(/^\?/, ""));
 
-    const platformCache = new Map();
-    const getJson = async (path) => {
-      try { return await (await fetch(`${CONFIG.dataBase}/${path}`, { cache: "no-store" })).json(); }
-      catch (_) { return null; }
-    };
+    const [siteDoc, manifests] = await Promise.all([
+      fetchDataJson("site.json"),
+      Promise.all(lineup.channels.map((ch) => {
+        const ptr = ch.versions && ch.versions[0];
+        return ptr && ptr.manifest ? fetchDataJson(ptr.manifest) : Promise.resolve(null);
+      })),
+    ]);
+    applySite(siteDoc);
 
-    applySite(await getJson("site.json"));
+    const platformPaths = [...new Set(manifests.map((m) => m && m.platform).filter(Boolean))];
+    const platformDocs = await Promise.all(platformPaths.map((p) => fetchDataJson(p)));
+    const platformCache = new Map();
+    platformPaths.forEach((p, idx) => platformCache.set(p, platformDocs[idx]));
 
     const out = [];
     for (let i = 0; i < lineup.channels.length; i++) {
       const ch = lineup.channels[i];
-      const ptr = ch.versions[0];
-      const manifest = await getJson(ptr.manifest);
-      if (!manifest) continue;
-      const details = ptr.details ? await getJson(ptr.details) : null;
-      const detailItems = details && Array.isArray(details.items) ? details.items : [];
-      const items = manifest.items.map((it, idx) => ({
-        ...it, seconds: itemSeconds(it), detail: detailItems[idx] || null,
+      const ptr = ch.versions && ch.versions[0];
+      const manifest = manifests[i];
+      if (!ptr || !manifest) continue;
+      const items = manifest.items.map((it) => ({
+        ...it, seconds: itemSeconds(it), detail: null,
       }));
-      let platform = null;
-      if (manifest.platform) {
-        if (!platformCache.has(manifest.platform)) platformCache.set(manifest.platform, await getJson(manifest.platform));
-        platform = platformCache.get(manifest.platform);
-      }
+      const platform = manifest.platform ? platformCache.get(manifest.platform) : null;
       out.push({
         id: ch.id, num: Number.isInteger(ch.number) ? ch.number : i + 1,
         name: ch.name, emoji: ch.emoji || "", color: ch.color || null,
@@ -291,6 +317,7 @@
         version: {
           v: ptr.v, items, startIndex: ptr.startIndex || 0, channelId: ch.id,
           epochMs: ptr.epochMs, effectiveAtMs: ptr.effectiveAtMs ?? ptr.epochMs,
+          detailsPath: ptr.details || null, detailsLoaded: false, detailsPromise: null,
           bumps: manifest.bumps || [], audio: manifest.audio || [],
           block: manifest.block || null,
           platformBumps: (platform && platform.bumps) || [],
@@ -437,13 +464,60 @@
   const audioA = new Audio(), audioB = new Audio();
   audioA.preload = audioB.preload = "none";
   let audioToken = 0;
+  let activeAudioKey = null;
   let audioMuted = false;
+  let audioVolume = 1;
+  try {
+    const savedVol = parseFloat(localStorage.getItem(CONFIG.storagePrefix + "volume"));
+    if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1) audioVolume = savedVol;
+    audioMuted = localStorage.getItem(CONFIG.storagePrefix + "muted") === "1";
+  } catch (_) {}
 
   function audioUrl(track) {
     const file = track && (track.filename || track.track);
     return file ? audioBase + encodeURIComponent(file) : null;
   }
-  function stopAudio() { audioToken++; audioA.pause(); audioB.pause(); }
+  function stopAudio() { audioToken++; activeAudioKey = null; audioA.pause(); audioB.pause(); }
+
+  function syncAudioLevels() {
+    const v = $("#video");
+    for (const el of [v, audioA, audioB]) {
+      if (!el) continue;
+      el.muted = audioMuted;
+      el.volume = audioVolume;
+    }
+    const muteBtn = $("#muteBtn");
+    if (muteBtn) {
+      const silent = audioMuted || audioVolume === 0;
+      muteBtn.setAttribute("aria-pressed", String(silent));
+      muteBtn.classList.toggle("on", silent);
+      muteBtn.textContent = silent ? "MUTE" : "VOL";
+    }
+    const range = $("#volRange");
+    if (range) range.value = String(audioMuted ? 0 : audioVolume);
+  }
+
+  function setVolume(level) {
+    const clamped = Math.max(0, Math.min(1, Number(level)));
+    if (!Number.isFinite(clamped)) return;
+    audioVolume = clamped;
+    audioMuted = clamped === 0;
+    try {
+      localStorage.setItem(CONFIG.storagePrefix + "volume", String(audioVolume));
+      localStorage.setItem(CONFIG.storagePrefix + "muted", audioMuted ? "1" : "0");
+    } catch (_) {}
+    syncAudioLevels();
+  }
+
+  function setMuted(muted) {
+    audioMuted = !!muted;
+    if (!audioMuted && audioVolume === 0) audioVolume = 0.7;
+    try {
+      localStorage.setItem(CONFIG.storagePrefix + "muted", audioMuted ? "1" : "0");
+      localStorage.setItem(CONFIG.storagePrefix + "volume", String(audioVolume));
+    } catch (_) {}
+    syncAudioLevels();
+  }
 
   function playTrack(el, track, fromSec, forMs) {
     const url = audioUrl(track);
@@ -451,6 +525,7 @@
     const token = audioToken;
     el.src = url;
     el.muted = audioMuted;
+    el.volume = audioVolume;
     el.loop = true;
     const onMeta = () => {
       if (token !== audioToken) return;
@@ -522,15 +597,22 @@
   function audioForSegment(seg, pos) {
     const tMs = contentMs() - pos.startMs;
     if (seg.type === "up-next" && seg.sting) {
+      const key = `${tuned ? tuned.id : ""}:up:${seg.breakIndex}`;
+      if (activeAudioKey === key) return;
+      activeAudioKey = key;
       playTrack(audioA, seg.sting, (seg.sting.startMs || 0) / 1000, seg.sting.lengthMs || 4000);
       return;
     }
     if (seg.type !== "bump") return stopAudio();
     const ph = bumpPhase(seg, tMs);
     const channelTrack = seg.channelAudio || seg.platformAudio;
+    const key = `${tuned ? tuned.id : ""}:bump:${seg.breakIndex}:${ph.phase}`;
+    if (activeAudioKey === key) return;
     if (ph.phase === "channel" && channelTrack) {
+      activeAudioKey = key;
       playTrack(audioA, channelTrack, channelTrack.startOffset || 0, seg.durationMs);
     } else if (ph.phase === "platform" && seg.platformAudio) {
+      activeAudioKey = key;
       playTrack(audioB, seg.platformAudio, seg.platformAudio.startOffset || 0, seg.durationMs);
     }
   }
@@ -559,13 +641,74 @@
     else slate.hidden = true;
   }
 
-  // A baked file can vanish from archive.org after a later bake. Instead of a
-  // black screen the tuning slate stays up and says so until the schedule moves on.
-  function slateNote(text) {
+  // A baked file can vanish or rename on archive.org after a bake. On error we
+  // try one live metadata lookup to re-resolve a playable MP4/M4V; if the item
+  // is genuinely gone, the tuning slate stays up with a quick NEXT CHANNEL button.
+  const recoveryTried = new Set();
+
+  function pickArchiveVideo(files) {
+    const list = [];
+    for (const f of files || []) {
+      if (!f || typeof f !== "object") continue;
+      const name = String(f.name || "");
+      const lower = name.toLowerCase();
+      if (!lower.endsWith(".mp4") && !lower.endsWith(".m4v")) continue;
+      const len = parseFloat(f.length);
+      if (!Number.isFinite(len) || len <= 0) continue;
+      const fmt = String(f.format || "").toLowerCase();
+      const isMp4 = lower.endsWith(".mp4");
+      const preferred = fmt.includes("h.264") || fmt.includes("mpeg4");
+      const tier = isMp4 && preferred ? 0 : !isMp4 && preferred ? 1 : isMp4 ? 2 : 3;
+      list.push({ name, tier });
+    }
+    list.sort((a, b) => a.tier - b.tier);
+    return list.length ? list[0].name : null;
+  }
+
+  function slateNote(text, showNext = false) {
     const note = $("#tuningNote");
-    if (!note) return;
-    note.textContent = text || "";
-    note.hidden = !text;
+    if (note) {
+      note.textContent = text || "";
+      note.hidden = !text;
+    }
+    const nextBtn = $("#tuningNext");
+    if (nextBtn) nextBtn.hidden = !showNext;
+  }
+
+  async function tryRecoverMedia(ch, it) {
+    const attemptKey = `${ch.id}/${it.id}/${it.mp4 || it.file || ""}`;
+    if (recoveryTried.has(attemptKey)) {
+      slateNote("media unavailable · the tape is missing", true);
+      return;
+    }
+    recoveryTried.add(attemptKey);
+    slateNote("retuning · checking archive.org…", false);
+    try {
+      const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(it.id)}`);
+      if (!res.ok) throw new Error("metadata status " + res.status);
+      const meta = await res.json();
+      const candidate = pickArchiveVideo(meta && meta.files);
+      if (mode !== "playing" || !tuned || tuned.id !== ch.id || video.dataset.item !== it.id) return;
+      if (candidate && candidate !== (it.mp4 || it.file)) {
+        it.mp4 = candidate;
+        const freshPos = positionAt(ch.version, contentMs());
+        if (freshPos.seg.type === "video" && freshPos.seg.item.id === it.id) {
+          video.src = fileUrl(it);
+          video.load();
+          video.addEventListener("loadedmetadata", () => {
+            if (video.dataset.item === it.id) {
+              try { video.currentTime = freshPos.offsetSec; } catch (_) {}
+              video.play().catch(() => {});
+            }
+          }, { once: true });
+          video.addEventListener("playing", () => { slateNote("", false); showTuning(false); }, { once: true });
+          return;
+        }
+      }
+    } catch (_) {}
+    if (mode === "playing" && tuned && tuned.id === ch.id && video.dataset.item === it.id) {
+      slateNote("media unavailable · the tape is missing", true);
+    }
   }
 
   video.addEventListener("error", () => {
@@ -575,7 +718,7 @@
     if (video.error && video.error.code === MediaError.MEDIA_ERR_ABORTED) return;
     clearTimeout(tuningTimer);
     showTuning(true);
-    slateNote("media unavailable · the tape is missing");
+    tryRecoverMedia(tuned, seg.item);
   });
 
   function setMode(next) {
@@ -649,10 +792,16 @@
   function tune(id) {
     const ch = channels.find((c) => c.id === id);
     if (!ch) return;
+    if (tuned && tuned.id !== ch.id) {
+      lastChannelId = tuned.id;
+      const lb = $("#lastBtn");
+      if (lb) lb.disabled = false;
+    }
     tuned = ch;
     currentKey = null;
     shiftMs = 0; heldAtMs = null;
     stopAudio();
+    ensureDetails(ch);
     try { localStorage.setItem(CONFIG.storagePrefix + "channel", ch.id); } catch (_) {}
     history.replaceState(null, "", `#${ch.id}`);
     document.title = `${chLabel(ch.num)} ${ch.name} — ${SITE.name.toUpperCase()}`;
@@ -663,11 +812,38 @@
     if (mode !== "standby") showOsd();
   }
 
+  function tuneLast() {
+    if (!lastChannelId || (tuned && lastChannelId === tuned.id)) return;
+    tune(lastChannelId);
+  }
+
+  function surfRandom() {
+    const pool = channels.filter((c) => !c.hidden && (!tuned || c.id !== tuned.id));
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    openOverlay("guide");
+    tune(pick.id);
+    if (mode === "standby") tuneIn();
+  }
+
   function step(delta) {
     const visible = channels.filter((c) => !c.hidden);
     if (!visible.length) return;
     const i = Math.max(0, visible.findIndex((c) => tuned && c.id === tuned.id));
     tune(visible[(i + delta + visible.length) % visible.length].id);
+  }
+
+  function channelMatchesSearch(ch, query, now) {
+    if (!query) return true;
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    if (ch.name.toLowerCase().includes(q) || ch.id.toLowerCase().includes(q)) return true;
+    if (String(ch.num) === q || pad2(ch.num) === q) return true;
+    if ((ch.family || "").toLowerCase().includes(q)) return true;
+    if ((ch.description || "").toLowerCase().includes(q)) return true;
+    const pos = positionAt(ch.version, now);
+    if (pos && pos.seg.type === "video" && (pos.seg.item.title || "").toLowerCase().includes(q)) return true;
+    return false;
   }
 
   /* =========================================================== guides/grid */
@@ -717,7 +893,7 @@
     const MICRO = 44;
     const TIGHT = 84;
 
-    const rows = channels.filter((c) => !c.hidden && (!favOnly || favs.has(c.id)));
+    const rows = channels.filter((c) => !c.hidden && (!favOnly || favs.has(c.id)) && channelMatchesSearch(c, searchQuery, now));
     for (const ch of rows) {
       const row = document.createElement("div");
       row.className = "grid-row" + (tuned && tuned.id === ch.id ? " active" : "");
@@ -778,7 +954,17 @@
     if (!rows.length) {
       const empty = document.createElement("div");
       empty.className = "grid-empty";
-      empty.textContent = "NO FAVOURITES YET — STAR A CHANNEL WITH F, OR FROM THE DIRECTORY.";
+      if (searchQuery.trim()) {
+        empty.textContent = `NO CHANNELS MATCH “${searchQuery.trim().toUpperCase()}”.`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "grid-empty-btn";
+        btn.textContent = "CLEAR";
+        btn.addEventListener("click", () => setSearch(""));
+        empty.appendChild(btn);
+      } else {
+        empty.textContent = "NO FAVOURITES YET — STAR A CHANNEL WITH F, OR FROM THE DIRECTORY.";
+      }
       grid.appendChild(empty);
     }
 
@@ -903,16 +1089,43 @@
     }
     renderSocial(pos, it);
     renderOsd(pos);
+    updateMediaSession(pos);
+  }
+
+  function updateMediaSession(pos) {
+    if (!("mediaSession" in navigator) || !tuned || !pos) return;
+    const title = pos.seg.type === "video" ? pos.seg.item.title
+      : pos.seg.type === "bump" ? "Station Identification" : "Up Next";
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title,
+        artist: `${chLabel(tuned.num)} · ${tuned.name}`,
+        album: SITE.name,
+        artwork: [{ src: new URL("assets/brand/mark.svg", location.href).href, sizes: "any", type: "image/svg+xml" }],
+      });
+      navigator.mediaSession.playbackState = mode === "playing" ? "playing" : mode === "paused" ? "paused" : "none";
+    } catch (_) {}
   }
 
   /* =============================================================== social */
   // deliberately local-only: no backend, everything in this browser
   let REACTIONS = [["laugh", "😂"], ["skull", "💀"], ["shocked", "😱"], ["fire", "🔥"],
                    ["question", "❓"], ["poo", "💩"], ["heart", "❤️"]];
-  const LS_REACT = "local-archive-tv:reactions";
+  const LS_REACT = CONFIG.storagePrefix + "reactions";
+  const LS_REACT_LEGACY = "local-archive-tv:reactions";
 
   const socialKey = (pos, item) => `${tuned.id}/${item ? item.id : "break"}`;
-  const readStore = (key) => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (_) { return {}; } };
+  const readStore = (key) => {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) return JSON.parse(raw);
+      if (key === LS_REACT) {
+        const legacy = localStorage.getItem(LS_REACT_LEGACY);
+        if (legacy) return JSON.parse(legacy);
+      }
+      return {};
+    } catch (_) { return {}; }
+  };
   const writeStore = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} };
 
   function renderSocial(pos, item) {
@@ -953,12 +1166,34 @@
 
   /* ============================================================= directory */
 
+  function buildDirectoryPills() {
+    const bar = $("#dirPills");
+    if (!bar) return;
+    const families = [...new Set(channels.filter((c) => !c.hidden && c.family).map((c) => c.family))].sort();
+    bar.replaceChildren();
+    for (const fam of ["all", ...families]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dir-pill" + (dirFamily === fam ? " on" : "");
+      b.dataset.family = fam;
+      b.textContent = fam === "all" ? `ALL (${channels.filter((c) => !c.hidden).length})` : fam;
+      b.addEventListener("click", () => { dirFamily = fam; buildDirectory(); });
+      bar.appendChild(b);
+    }
+  }
+
   function buildDirectory() {
+    buildDirectoryPills();
     const grid = $("#ov-directory .directory-grid");
     grid.replaceChildren();
+    const now = nowMs();
+    let count = 0;
     for (const ch of channels) {
       if (ch.hidden) continue;
-      const pos = positionAt(ch.version, nowMs());
+      if (dirFamily !== "all" && ch.family !== dirFamily) continue;
+      if (!channelMatchesSearch(ch, searchQuery, now)) continue;
+      count++;
+      const pos = positionAt(ch.version, now);
       const it = pos.seg.type === "video" ? pos.seg.item : null;
       const card = document.createElement("div");
       card.className = "directory-card";
@@ -988,6 +1223,22 @@
       card.addEventListener("click", () => { openOverlay("guide"); tune(ch.id); });
       grid.appendChild(card);
     }
+    if (!count) {
+      const empty = document.createElement("div");
+      empty.className = "grid-empty";
+      empty.textContent = "NO CHANNELS MATCH THIS FILTER.";
+      grid.appendChild(empty);
+    }
+  }
+
+  function setSearch(text) {
+    searchQuery = String(text || "");
+    const input = $("#channelSearch");
+    if (input && input.value !== searchQuery) input.value = searchQuery;
+    const clearBtn = $("#searchClear");
+    if (clearBtn) clearBtn.hidden = !searchQuery;
+    renderGrid();
+    buildDirectory();
   }
 
   /* ================================================================== site */
@@ -1099,7 +1350,7 @@
     // Step a whole row at a time: a pixel drift hides the top row under the
     // sticky time header and leaves a sliver of the next row at the bottom.
     setInterval(() => {
-      if (!autoScroll || performance.now() < holdUntil) return;
+      if (!autoScroll || searchQuery.trim() || favOnly || performance.now() < holdUntil) return;
       const row = grid.querySelector(".grid-row");
       const step = row ? row.offsetHeight : 56;
       const max = grid.scrollHeight - grid.clientHeight;
@@ -1421,6 +1672,20 @@
 
   $("#chUp").addEventListener("click", () => step(1));
   $("#chDown").addEventListener("click", () => step(-1));
+  $("#lastBtn").addEventListener("click", tuneLast);
+  $("#surfBtn").addEventListener("click", surfRandom);
+  $("#tuningNext").addEventListener("click", () => step(1));
+  $("#muteBtn").addEventListener("click", () => setMuted(!audioMuted));
+  $("#volRange").addEventListener("input", (e) => setVolume(e.target.value));
+  $("#channelSearch").addEventListener("input", (e) => setSearch(e.target.value));
+  $("#channelSearch").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (searchQuery) setSearch("");
+      else e.target.blur();
+    }
+  });
+  $("#searchClear").addEventListener("click", () => { setSearch(""); $("#channelSearch").focus(); });
   $("#stopBtn").addEventListener("click", () => setMode("standby"));
   $("#playBtn").addEventListener("click", togglePlay);
   $("#rewBtn").addEventListener("click", () => rewind(30));
@@ -1449,10 +1714,14 @@
     if ((k === "Backspace" || k === "Delete") && dialBuf) { e.preventDefault(); dialPush("del"); return; }
     if (k === "Enter" && dialBuf) { e.preventDefault(); dialCommit(); return; }
     if (k === "Escape") { if (isFullscreen()) return; if (dialBuf) closeDial(); else openOverlay("guide"); return; }
+    if (k === "/") { e.preventDefault(); const inp = $("#channelSearch"); if (inp) { inp.focus(); inp.select(); } return; }
     if (k === "i" || k === "I") { toggleOsd(); return; }
     if (k === "s" || k === "S") { setStatic(!staticOn); return; }
-    if (k === "f" || k === "F") { if (tuned) toggleFav(tuned.id); return; }
-    if (k === "/") { e.preventDefault(); toggleFavFilter(); return; }
+    if (k === "m" || k === "M") { setMuted(!audioMuted); return; }
+    if (k === "q" || k === "Q") { tuneLast(); return; }
+    if (k === "x" || k === "X") { surfRandom(); return; }
+    if (k === "F") { toggleFavFilter(); return; }
+    if (k === "f") { if (tuned) toggleFav(tuned.id); return; }
     if (k === "g" || k === "G") { openOverlay("guide"); return; }
     if (k === "r" || k === "R") { rewind(30); return; }
     if (k === "l" || k === "L") { goLive(); return; }
@@ -1465,9 +1734,24 @@
   for (const ev of ["pointermove", "pointerdown", "touchstart", "wheel"]) {
     document.addEventListener(ev, () => { if (isFullscreen()) showFsChrome(); }, { passive: true });
   }
-  for (const b of document.querySelectorAll(".header-nav-item")) b.addEventListener("click", () => openOverlay(b.dataset.nav));
+  for (const b of document.querySelectorAll(".header-nav-item")) {
+    b.addEventListener("click", () => {
+      if (b.dataset.nav === "directory") buildDirectory();
+      openOverlay(b.dataset.nav);
+    });
+  }
   for (const b of document.querySelectorAll(".skin-switch-opt")) b.addEventListener("click", () => setSkin(b.dataset.skin));
   window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id) tune(id); });
+
+  if ("mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler("play", () => { if (mode !== "playing") togglePlay(); });
+      navigator.mediaSession.setActionHandler("pause", () => { if (mode === "playing") togglePlay(); });
+      navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+      navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
+      navigator.mediaSession.setActionHandler("seekbackward", () => rewind(30));
+    } catch (_) {}
+  }
 
   setInterval(() => {
     $("#clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
@@ -1487,6 +1771,7 @@
     renderGrid();
     applySkinUI();
     updateFavUI();
+    syncAudioLevels();
     setStatic(false);
     startAutoScroll();
 
@@ -1507,9 +1792,13 @@
       window.latv = {
         get channels() { return channels; },
         get tuned() { return tuned; },
-        nowMs, positionAt, cycleOf, segmentsInWindow, bumpPhase, pickBump, expand,
+        get lastChannelId() { return lastChannelId; },
+        get muted() { return audioMuted; },
+        get volume() { return audioVolume; },
+        get searchQuery() { return searchQuery; },
+        nowMs, positionAt, cycleOf, segmentsInWindow, bumpPhase, pickBump, expand, pickArchiveVideo,
         get mode() { return mode; },
-        setMode, tune,
+        setMode, tune, tuneLast, surfRandom, setMuted, setVolume, setSearch,
         get shiftMs() { return shiftMs; },
         get contentMs() { return contentMs(); },
         get behindMs() { return behindNow(); },

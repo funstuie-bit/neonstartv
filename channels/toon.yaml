@@ -92,6 +92,7 @@ source:
   expand_files: true
   limit: 73
 bumpers:
+  music: "assets/bumpers/music/02 - *.mp3"
   copy:
     - "after these messages we will be right back with the good one."
     - "no adverts. the cartoons were only ever twenty minutes long."

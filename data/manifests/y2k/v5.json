@@ -1,0 +1,193 @@
+{
+  "engine": 2,
+  "channel": "y2k",
+  "version": 5,
+  "items": [
+    {
+      "id": "the-thick-of-it",
+      "mp4": "The Thick Of It.mp4",
+      "duration": 2117,
+      "title": "The Thick of It",
+      "year": "2000"
+    },
+    {
+      "id": "01x01_202009",
+      "mp4": "Malcolm in the Middle - 1x01 - Pilot.mp4",
+      "duration": 1356,
+      "title": "Malcolm in the Middle",
+      "year": "2000"
+    },
+    {
+      "id": "yes-dear",
+      "mp4": "Yes, Dear - S01E01 - Pilot.ia.mp4",
+      "duration": 1243,
+      "title": "Yes, Dear",
+      "year": "2000"
+    },
+    {
+      "id": "lizzie-mcguire-season-1",
+      "mp4": "Episode 01 - Rumors.mp4",
+      "duration": 1353,
+      "title": "Lizzie McGuire",
+      "year": "2001"
+    },
+    {
+      "id": "the-office-2001",
+      "mp4": "The.Office.2001.S01E01.Downsize.mp4",
+      "duration": 1784,
+      "title": "The Office",
+      "year": "2001"
+    },
+    {
+      "id": "a-nero-wolfe-mystery-s-01",
+      "mp4": "A Nero Wolfe  Golden Spiders S01 E00 Mystery.ia.mp4",
+      "duration": 5596,
+      "title": "A Nero Wolfe Mystery",
+      "year": "2001"
+    },
+    {
+      "id": "the-blue-planet_202601",
+      "mp4": "The Blue Planet  E01 - Ocean World.ia.mp4",
+      "duration": 3077,
+      "title": "The Blue Planet",
+      "year": "2001"
+    },
+    {
+      "id": "according-to-jim",
+      "mp4": "According To Jim - Pilot.mp4",
+      "duration": 1308,
+      "title": "According to Jim",
+      "year": "2001"
+    },
+    {
+      "id": "american-idol-season-1-episode-1-audition",
+      "mp4": "American Idol Season 1 Episode 1 (Audition).mp4",
+      "duration": 4751,
+      "title": "American Idol",
+      "year": "2002"
+    },
+    {
+      "id": "still-standing-season-1",
+      "mp4": "still_standing-_season_01_-_episode_01_Pilot.mp4",
+      "duration": 1207,
+      "title": "Still Standing",
+      "year": "2002"
+    },
+    {
+      "id": "mythbusters-season-1",
+      "mp4": "Mythbusters - Barrel Of Bricks - Third Rail - Eel Skin Wallet.ia.mp4",
+      "duration": 2979,
+      "title": "MythBusters",
+      "year": "2003"
+    },
+    {
+      "id": "TheApprenticeUSSeason1",
+      "mp4": "The Apprentice (US) S01E01 - Meet the Billionaire.ia.mp4",
+      "duration": 3508,
+      "title": "The Apprentice",
+      "year": "2004"
+    },
+    {
+      "id": "doctor-who-series-1-rose",
+      "mp4": "Doctor Who, Series 1, Rose.ia.mp4",
+      "duration": 2653,
+      "title": "Doctor Who: Rose",
+      "year": "2005"
+    },
+    {
+      "id": "h2ojustaddwater2",
+      "mp4": "Season 1 Episode 2_ Pool Party (full episode) _ H2O - just add water_240p.ia.mp4",
+      "duration": 1456,
+      "title": "H2O: Just Add Water",
+      "year": "2006"
+    },
+    {
+      "id": "planetearth2006_202301",
+      "mp4": "(01) From Pole to Pole.ia.mp4",
+      "duration": 3539,
+      "title": "Planet Earth",
+      "year": "2006"
+    },
+    {
+      "id": "20250604_20250604_1031",
+      "mp4": "Series 1 [50fps]/1. Everything Changes [50fps].ia.mp4",
+      "duration": 3069,
+      "title": "Torchwood",
+      "year": "2006"
+    },
+    {
+      "id": "burn-notice",
+      "mp4": "Burn Notice.mp4",
+      "duration": 4598,
+      "title": "Burn Notice",
+      "year": "2007"
+    },
+    {
+      "id": "deal-or-no-deal-s-02-e-190-2nd-april-2007",
+      "mp4": "Deal or No Deal S02E190 2nd April 2007.ia.mp4",
+      "duration": 2069,
+      "title": "Deal or No Deal",
+      "year": "2007"
+    },
+    {
+      "id": "the-inbetweeners-series1",
+      "mp4": "The Inbetweeners 1x01 First Day.mp4",
+      "duration": 1307,
+      "title": "The Inbetweeners",
+      "year": "2008"
+    },
+    {
+      "id": "terminator-the-sarah-connor-chronicles",
+      "mp4": "Terminator The Sarah Connor Chronicles S1 E01 - Pilot.ia.mp4",
+      "duration": 2800,
+      "title": "Terminator: The Sarah Connor Chronicles",
+      "year": "2008"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "y2k-bumper-0",
+      "slides": [
+        {
+          "text": "the future arrived with a dial-up tone."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "y2k-bumper-1",
+      "slides": [
+        {
+          "text": "reality television before it knew what it was."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "y2k-bumper-2",
+      "slides": [
+        {
+          "text": "the logo is shiny. the picture is not."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "y2k-bumper-3",
+      "slides": [
+        {
+          "text": "[decade]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-y2k-audio-1",
+      "filename": "04 - The Lo-Fi Chillhop - Study Beats Flip (-Opus Study Session-).mp3",
+      "title": "The Lo-Fi Chillhop - Study Beats Flip (-Opus Study Session-)"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

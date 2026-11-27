@@ -16,14 +16,55 @@ logomark:
     - "..cccc.."
     - "........"
 source:
-  # Ported from latefeetv 3AM playlist(s); order preserved.
+  # Curated vintage infomercials and late-night weirdness (HTTP 206 verified).
   identifiers:
     - THS_112_TheHappinessCoachingInfomercial_500kb_wmv
     - OutofThi1954
     - FreedomH1956
+    - TheVistaGroup-MakeADateTVInfomercial
+    - 2007-infomercial-for-the-ultimate-rock-ballads-collection
+    - 2008-infomercial-for-80s-music-explosion
+    - 2007-infomercial-for-flavorwave-turbo-oven
+    - infomercial-for-h-2-o-mop
+    - Law_of_Success_infomercial
+    - ButWaitTheresMore1-TiddyBear_592
+    - scm-583834-drmoze-infomercial
+    - Magic_Clown_1951
+    - 1002BargainBasementClip
+    - uanvideo
+  overrides:
+    TheVistaGroup-MakeADateTVInfomercial:
+      title: "Make A Date TV Infomercial"
+      year: 1994
+    2007-infomercial-for-the-ultimate-rock-ballads-collection:
+      title: "Time-Life: The Ultimate Rock Ballads Collection"
+      year: 2007
+    2008-infomercial-for-80s-music-explosion:
+      title: "Time-Life: '80s Music Explosion"
+      year: 2008
+    2007-infomercial-for-flavorwave-turbo-oven:
+      title: "Flavorwave Turbo Oven Infomercial"
+      year: 2007
+    infomercial-for-h-2-o-mop:
+      title: "H2O Mop Infomercial"
+    Law_of_Success_infomercial:
+      title: "The Law of Success Infomercial"
+    ButWaitTheresMore1-TiddyBear_592:
+      title: "But Wait, There's More #1: Tiddy Bear"
+    scm-583834-drmoze-infomercial:
+      title: "Dr. Moze Infomercial"
+      year: 2016
+    Magic_Clown_1951:
+      title: "The Magic Clown (Infomercial)"
+      year: 1951
+    1002BargainBasementClip:
+      title: "Bargain Basement"
+    uanvideo:
+      title: "Up All Night Video Archives"
   expand_files: false
-  limit: 3
+  limit: 14
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "public access. the access was the point."
     - "shot on a camcorder in a room above a shop."

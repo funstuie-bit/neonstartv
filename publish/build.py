@@ -685,7 +685,7 @@ def load_site(site_path="site.yaml"):
     return site
 
 
-def resolve_identifiers(channel, cache_dir, offline):
+def resolve_identifiers(channel, cache_dir, offline, query_ttl=None):
     """Return the ordered identifier list for a channel."""
     if channel["identifiers"]:
         return [i for i in channel["identifiers"] if i not in channel["exclude"]]
@@ -703,6 +703,7 @@ def resolve_identifiers(channel, cache_dir, offline):
             sort=channel["sort"],
             cache_dir=cache_dir,
             offline=offline,
+            max_age=query_ttl,
         )
         if not docs:
             break
@@ -911,10 +912,14 @@ def entries_for_item(identifier, meta, channel):
     return items, details, warnings
 
 
-def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, warn, keep_versions=1, root=None):
+def process_channel(
+    channel, out_dir, cache_dir, offline, engine, platform_id, warn,
+    keep_versions=1, root=None, cache_ttl=None, query_ttl=None,
+):
     """Bake one channel; return its summary dict, or ``None`` if skipped."""
+    effective_query_ttl = query_ttl if query_ttl is not None else cache_ttl
     try:
-        identifiers = resolve_identifiers(channel, cache_dir, offline)
+        identifiers = resolve_identifiers(channel, cache_dir, offline, query_ttl=effective_query_ttl)
     except archiveorg.ArchiveOrgError as exc:
         warn("channel %s: %s" % (channel["id"], exc))
         return None
@@ -927,7 +932,7 @@ def process_channel(channel, out_dir, cache_dir, offline, engine, platform_id, w
 
     for identifier in identifiers:
         try:
-            meta = archiveorg.metadata(identifier, cache_dir=cache_dir, offline=offline)
+            meta = archiveorg.metadata(identifier, cache_dir=cache_dir, offline=offline, max_age=cache_ttl)
         except archiveorg.ArchiveOrgError as exc:
             warn("channel %s: %s: %s" % (channel["id"], identifier, exc))
             skipped += 1
@@ -1079,11 +1084,15 @@ def run(args, warn=None):
     out_dir = args.out
     os.makedirs(out_dir, exist_ok=True)
 
+    cache_ttl = getattr(args, "cache_ttl", None)
+    query_ttl = getattr(args, "query_ttl", None)
+    prune_cache_age = getattr(args, "prune_cache", None)
+
     lineup_channels = []
     for channel in channels:
         summary = process_channel(
             channel, out_dir, args.cache, args.offline, args.engine, args.platform_id, warn,
-            args.keep_versions, project_root,
+            args.keep_versions, project_root, cache_ttl=cache_ttl, query_ttl=query_ttl,
         )
         if summary is None:
             continue
@@ -1107,6 +1116,11 @@ def run(args, warn=None):
     }
     write_json(os.path.join(out_dir, "platform", "%s.json" % args.platform_id), platform_doc)
 
+    if prune_cache_age is not None and not args.offline:
+        removed = archiveorg.prune_cache(args.cache, prune_cache_age)
+        if removed:
+            sys.stdout.write("pruned %d stale cache file(s)\n" % removed)
+
     return 0
 
 
@@ -1122,6 +1136,12 @@ def build_parser():
                         help="bake only this channel id (repeatable)")
     parser.add_argument("--offline", action="store_true",
                         help="refuse network access; use the cache only")
+    parser.add_argument("--cache-ttl", type=int, default=None, metavar="SECONDS",
+                        help="re-fetch cached archive.org responses older than SECONDS")
+    parser.add_argument("--query-ttl", type=int, default=None, metavar="SECONDS",
+                        help="re-fetch cached search query pages older than SECONDS (defaults to --cache-ttl)")
+    parser.add_argument("--prune-cache", type=int, default=None, metavar="SECONDS",
+                        help="delete cached JSON files older than SECONDS after baking")
     parser.add_argument("--platform-id", default=DEFAULT_PLATFORM_ID,
                         help="platform id used for platform/<id>.json")
     parser.add_argument("--engine", type=int, default=DEFAULT_ENGINE,
