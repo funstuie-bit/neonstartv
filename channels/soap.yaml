@@ -46,6 +46,7 @@ schedule:
   anchor: 2026-01-01T00:00:00Z
   start_index: 0
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "the organ is still playing. we have not cut it."
     - "yesterday's episode is not coming back. keep watching."

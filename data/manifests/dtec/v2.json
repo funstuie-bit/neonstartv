@@ -1,0 +1,197 @@
+{
+  "engine": 2,
+  "channel": "dtec",
+  "version": 2,
+  "items": [
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 01 The Case of the Cunningham Heritage.mp4",
+      "duration": 1629,
+      "title": "Sherlock Holmes 01 The Case of the Cunningham Heritage"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 02 The Case Of Lady Beryl.mp4",
+      "duration": 1613,
+      "title": "Sherlock Holmes 02 The Case Of Lady Beryl"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 03 The Case of the Pennsylvania Gun.mp4",
+      "duration": 1594,
+      "title": "Sherlock Holmes 03 The Case of the Pennsylvania Gun"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 04 The Case Of The Texas Cowgirl.mp4",
+      "duration": 1623,
+      "title": "Sherlock Holmes 04 The Case Of The Texas Cowgirl"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 05 The Case Of The Belligerent Ghost.mp4",
+      "duration": 1604,
+      "title": "Sherlock Holmes 05 The Case Of The Belligerent Ghost"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 06 The Case Of The Shy Ballerina.mp4",
+      "duration": 1563,
+      "title": "Sherlock Holmes 06 The Case Of The Shy Ballerina"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 07 The Case Of The Winthrop Legend.mp4",
+      "duration": 1615,
+      "title": "Sherlock Holmes 07 The Case Of The Winthrop Legend"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 08 The Case Of The Blind Man's Bluff.mp4",
+      "duration": 1597,
+      "title": "Sherlock Holmes 08 The Case Of The Blind Man's Bluff"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 09 The Case Of Harry Crocker.mp4",
+      "duration": 1567,
+      "title": "Sherlock Holmes 09 The Case Of Harry Crocker"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 10 Mother Hubbard.mp4",
+      "duration": 1590,
+      "title": "Sherlock Holmes 10 Mother Hubbard"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 11 Red Headed League.mp4",
+      "duration": 1612,
+      "title": "Sherlock Holmes 11 Red Headed League"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 12 Shoeless Engineer.mp4",
+      "duration": 1593,
+      "title": "Sherlock Holmes 12 Shoeless Engineer"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 13 Split Ticket.mp4",
+      "duration": 1599,
+      "title": "Sherlock Holmes 13 Split Ticket"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 14 French Interpreter.mp4",
+      "duration": 1609,
+      "title": "Sherlock Holmes 14 French Interpreter"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 15 Singing Violin.mp4",
+      "duration": 1594,
+      "title": "Sherlock Holmes 15 Singing Violin"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 16 The Case Of The Greystone Insription.mp4",
+      "duration": 1605,
+      "title": "Sherlock Holmes 16 The Case Of The Greystone Insription"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 17 The Case Of The Laughing Mummy.mp4",
+      "duration": 1606,
+      "title": "Sherlock Holmes 17 The Case Of The Laughing Mummy"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 18 The Case Of The Thistle Killer.mp4",
+      "duration": 1590,
+      "title": "Sherlock Holmes 18 The Case Of The Thistle Killer"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 19 The Case Of The Vanished Detective.mp4",
+      "duration": 1597,
+      "title": "Sherlock Holmes 19 The Case Of The Vanished Detective"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 20 The Case Of The Careless Suffragette.mp4",
+      "duration": 1602,
+      "title": "Sherlock Holmes 20 The Case Of The Careless Suffragette"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 21 The Case Of The Reluctant Carpenter.mp4",
+      "duration": 1607,
+      "title": "Sherlock Holmes 21 The Case Of The Reluctant Carpenter"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 22 The Case Of The Deadly Prophecy.mp4",
+      "duration": 1596,
+      "title": "Sherlock Holmes 22 The Case Of The Deadly Prophecy"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 23 The Case Of The Deadly Pudding.mp4",
+      "duration": 1598,
+      "title": "Sherlock Holmes 23 The Case Of The Deadly Pudding"
+    },
+    {
+      "id": "SherlockHolmes1954",
+      "mp4": "Sherlock Holmes 24 The Case Of The Night Train Riddle.mp4",
+      "duration": 1608,
+      "title": "Sherlock Holmes 24 The Case Of The Night Train Riddle"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "dtec-bumper-0",
+      "slides": [
+        {
+          "text": "we now return you to the programme already in progress."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "dtec-bumper-1",
+      "slides": [
+        {
+          "text": "this one was recorded off air, adverts included, tape wobble intact."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "dtec-bumper-2",
+      "slides": [
+        {
+          "text": "the schedule was a promise. this is the promise."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "dtec-bumper-3",
+      "slides": [
+        {
+          "text": "[tv]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-dtec-audio-1",
+      "filename": "03 - The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition.mp3",
+      "title": "The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

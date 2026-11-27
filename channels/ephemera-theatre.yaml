@@ -22,6 +22,7 @@ source:
 skim:
   outS: null
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "a corporation made this to explain itself to you."
     - "the narrator is confident about things that did not happen."

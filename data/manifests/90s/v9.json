@@ -1,0 +1,193 @@
+{
+  "engine": 2,
+  "channel": "90s",
+  "version": 9,
+  "items": [
+    {
+      "id": "the-flash-1990-complete-tv-series-thegoodone",
+      "mp4": "The Flash S01E01 Pilot.mp4",
+      "duration": 5628,
+      "title": "The Flash",
+      "year": "1990"
+    },
+    {
+      "id": "northern-exposure-season-1",
+      "mp4": "Northern Exposure (1990) - S01E01 - Pilot [bluray].mp4",
+      "duration": 2874,
+      "title": "Northern Exposure",
+      "year": "1990"
+    },
+    {
+      "id": "the-ben-stiller-show-complete-series",
+      "mp4": "Episode 1 - Pilot.ia.mp4",
+      "duration": 1367,
+      "title": "The Ben Stiller Show",
+      "year": "1992"
+    },
+    {
+      "id": "seaquest-dsv",
+      "mp4": "SeaQuest DSV (1993) - S01E01 - S01E02 - To Be Or Not To Be (Blu-ray).mp4",
+      "duration": 5399,
+      "title": "SeaQuest DSV",
+      "year": "1993"
+    },
+    {
+      "id": "nypd-blue-s01-dvdrip",
+      "mp4": "NYPD.Blue.S01/NYPD.Blue.S01E01.DVDRip.XviD-LOL.mp4",
+      "duration": 2907,
+      "title": "NYPD Blue",
+      "year": "1993"
+    },
+    {
+      "id": "babylon-5-season-1",
+      "mp4": "001 - 1x00 - The Gathering.mp4",
+      "duration": 5682,
+      "title": "Babylon 5",
+      "year": "1993"
+    },
+    {
+      "id": "star-trek-voyager-1995",
+      "mp4": "Star Trek - Voyager (1995) - S01E01 - S01E02 - Caretaker (DVD) (No Intro) (HEVC).mp4",
+      "duration": 5413,
+      "title": "Star Trek: Voyager",
+      "year": "1995"
+    },
+    {
+      "id": "newsradio-1995-99",
+      "mp4": "Newsradio Season 1 - all 7 eps/NewsRadio  Season 1 Ep 1 Pilot ( Better Copy).mp4",
+      "duration": 1397,
+      "title": "NewsRadio",
+      "year": "1995"
+    },
+    {
+      "id": "sliders-1-1",
+      "mp4": "SLIDERS 1 - 1.ia.mp4",
+      "duration": 3551,
+      "title": "Sliders",
+      "year": "1995"
+    },
+    {
+      "id": "madtv-s-01-e-10",
+      "mp4": "MADtv - S01 E01 .mp4",
+      "duration": 2547,
+      "title": "MADtv",
+      "year": "1995"
+    },
+    {
+      "id": "moesha-season-1-202312",
+      "mp4": "Moesha S01E01.mp4",
+      "duration": 1374,
+      "title": "Moesha",
+      "year": "1996"
+    },
+    {
+      "id": "smart-guy-s-01-e-01-pilot",
+      "mp4": "Smart Guy - S01E01 - Pilot.ia.mp4",
+      "duration": 1350,
+      "title": "Smart Guy",
+      "year": "1997"
+    },
+    {
+      "id": "king-of-the-hill-s-01.-e-01-pilot",
+      "mp4": "King Of The Hill [S01.E01] - Pilot.ia.mp4",
+      "duration": 1344,
+      "title": "King of the Hill",
+      "year": "1997"
+    },
+    {
+      "id": "la-femme-nikita-1997-complete-series",
+      "mp4": "La Femme Nikita 1997/Season 1/S01 E01 Nikita.ia.mp4",
+      "duration": 2687,
+      "title": "La Femme Nikita",
+      "year": "1997"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E00 - Pilot Episodes [dummy].mp4",
+      "duration": 1112,
+      "title": "Celebrity Deathmatch",
+      "year": "1998"
+    },
+    {
+      "id": "popular-1999-2001",
+      "mp4": "+Popular Season 1 Episode 01 - yt- Sito Vision.mp4",
+      "duration": 2627,
+      "title": "Popular",
+      "year": "1999"
+    },
+    {
+      "id": "shasta_mcnasty",
+      "mp4": "Shasta Mcnasty S00E01.mp4",
+      "duration": 1171,
+      "title": "Shasta McNasty",
+      "year": "1999"
+    },
+    {
+      "id": "that-70s-show-season-1",
+      "mp4": "That 70's Show -101- That 70's Pilot.mp4",
+      "duration": 1318,
+      "title": "That '70s Show",
+      "year": "1998"
+    },
+    {
+      "id": "walking-with-dinosaurs",
+      "mp4": "Episode 1 - New Blood.mp4",
+      "duration": 1757,
+      "title": "Walking with Dinosaurs",
+      "year": "1999"
+    },
+    {
+      "id": "queer-as-folk",
+      "mp4": "Queer as Folk S01E01.mp4",
+      "duration": 1917,
+      "title": "Queer as Folk",
+      "year": "1999"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "90s-bumper-0",
+      "slides": [
+        {
+          "text": "must-see TV, if you were home."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "90s-bumper-1",
+      "slides": [
+        {
+          "text": "the credits are long enough to make a cup of tea."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "90s-bumper-2",
+      "slides": [
+        {
+          "text": "another tape from the shelf."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "90s-bumper-3",
+      "slides": [
+        {
+          "text": "[decade]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-90s-audio-1",
+      "filename": "05 - The 1989 Nocturnal Synthwave - Outrun Cruiser.mp3",
+      "title": "The 1989 Nocturnal Synthwave - Outrun Cruiser"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

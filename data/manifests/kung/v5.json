@@ -1,0 +1,277 @@
+{
+  "engine": 2,
+  "channel": "kung",
+  "version": 5,
+  "items": [
+    {
+      "id": "ReturnOfTheKungFuDragon",
+      "mp4": "ReturnoftheKungFuDragon.mp4",
+      "duration": 4972,
+      "title": "Return of the Kung Fu Dragon",
+      "year": "1976"
+    },
+    {
+      "id": "The_Blazing_Ninja",
+      "mp4": "videoplayback (3).mp4",
+      "duration": 4623,
+      "title": "The Blazing Ninja",
+      "year": "1973"
+    },
+    {
+      "id": "theotherdragon",
+      "mp4": "theotherdragon.mp4",
+      "duration": 1404,
+      "title": "The Other Dragon",
+      "year": "1974"
+    },
+    {
+      "id": "kemtic_orginis_of_martialArts",
+      "mp4": "kemetic_orgins_of_martialArts_512kb.mp4",
+      "duration": 2380,
+      "title": "The Kemetic Origins of Martial Arts",
+      "year": "2005"
+    },
+    {
+      "id": "come-drink-with-me-1966",
+      "mp4": "Come Drink with Me (1966) BluRay 720p x264 AC3 CMCT.mp4",
+      "duration": 5690,
+      "title": "Come Drink with Me",
+      "year": "1966"
+    },
+    {
+      "id": "the-one-armed-swordsman-dutch-vhs-rip",
+      "mp4": "The One Armed Swordsman Dutch VHS rip.mp4",
+      "duration": 6711,
+      "title": "The One-Armed Swordsman",
+      "year": "1967"
+    },
+    {
+      "id": "zatoichi-versus-the-one-armed-swordsman",
+      "mp4": "Zatoichi Versus The OneArmed Swordsman.ia.mp4",
+      "duration": 6249,
+      "title": "Zatoichi vs the One-Armed Swordsman",
+      "year": "1971"
+    },
+    {
+      "id": "lone.-wolf..-cub.-1.-.-sword.of.-vengeance.-kozure.-okami.-1.-1972.-dvdxvid-southsi-de",
+      "mp4": "Lone.Wolf.&.Cub.1.-.Sword.of.Vengeance.(Kozure.Okami.1).1972.DVDXvid-SOUTHSiDE.mp4",
+      "duration": 4999,
+      "title": "Lone Wolf and Cub: Sword of Vengeance",
+      "year": "1972"
+    },
+    {
+      "id": "SisterStreetfighter1974",
+      "mp4": "SisterStreetFighter.MP4",
+      "duration": 4839,
+      "title": "Sister Street Fighter",
+      "year": "1974"
+    },
+    {
+      "id": "clones-of-bruce-lee",
+      "mp4": "Clones Of Bruce Lee.ia.mp4",
+      "duration": 5070,
+      "title": "Clones of Bruce Lee",
+      "year": "1975"
+    },
+    {
+      "id": "master-of-the-flying-guillotine",
+      "mp4": "Master of the Flying Guillotine.mp4",
+      "duration": 5591,
+      "title": "Master of the Flying Guillotine",
+      "year": "1976"
+    },
+    {
+      "id": "BruceLeeFightsBackFromTheGrave1976",
+      "mp4": "bruceleefightsback.mp4",
+      "duration": 5067,
+      "title": "Bruce Lee Fights Back from the Grave",
+      "year": "1976"
+    },
+    {
+      "id": "DeathMachines",
+      "mp4": "DeathMachines.mp4",
+      "duration": 5580,
+      "title": "Death Machines",
+      "year": "1976"
+    },
+    {
+      "id": "the-magic-blade-1976",
+      "mp4": "The Magic Blade [1976].mp4",
+      "duration": 5810,
+      "title": "The Magic Blade",
+      "year": "1976"
+    },
+    {
+      "id": "the-five-deadly-venoms-1978",
+      "mp4": "The Five Deadly Venoms [1978].mp4",
+      "duration": 6095,
+      "title": "The Five Deadly Venoms",
+      "year": "1978"
+    },
+    {
+      "id": "master-killer",
+      "mp4": "Master Killer.mp4",
+      "duration": 6896,
+      "title": "The 36th Chamber of Shaolin",
+      "year": "1978"
+    },
+    {
+      "id": "police_story_english_dub",
+      "mp4": "Video 394.ia.mp4",
+      "duration": 6032,
+      "title": "Police Story",
+      "year": "1985"
+    },
+    {
+      "id": "police-assassins-1985",
+      "mp4": "Police Assassins (1985).ia.mp4",
+      "duration": 5587,
+      "title": "Police Assassins",
+      "year": "1985"
+    },
+    {
+      "id": "Streetfighter_778",
+      "mp4": "StreetFighter.MP4",
+      "duration": 5441,
+      "title": "The Street Fighter",
+      "year": "1974"
+    },
+    {
+      "id": "shaolin-vs-lama-1080-hd-1983",
+      "mp4": "Shaolin vs Lama [1080]_HD_(1983).mp4",
+      "duration": 5658,
+      "title": "Shaolin vs Lama",
+      "year": "1983"
+    },
+    {
+      "id": "snake-in-the-eagles-shadow-1978",
+      "mp4": "Snake In The Eagle's Shadow [1978].mp4",
+      "duration": 5547,
+      "title": "Snake in the Eagle's Shadow",
+      "year": "1978"
+    },
+    {
+      "id": "drunken-master-uncut",
+      "mp4": "Drunken Master (uncut).ia.mp4",
+      "duration": 6482,
+      "title": "Drunken Master",
+      "year": "1978"
+    },
+    {
+      "id": "challenge-of-the-masters-1976",
+      "mp4": "Challenge Of The Masters [1976].mp4",
+      "duration": 5807,
+      "title": "Challenge of the Masters",
+      "year": "1976"
+    },
+    {
+      "id": "executioners-from-shaolin-1977",
+      "mp4": "Executioners From Shaolin [1977].mp4",
+      "duration": 6023,
+      "title": "Executioners from Shaolin",
+      "year": "1977"
+    },
+    {
+      "id": "heroes-of-the-east-1978",
+      "mp4": "Heroes of the East (1978).mp4",
+      "duration": 6297,
+      "title": "Heroes of the East",
+      "year": "1978"
+    },
+    {
+      "id": "the-kid-with-the-golden-arm-1979",
+      "mp4": "The Kid With The Golden Arm [1979].mp4",
+      "duration": 5097,
+      "title": "The Kid with the Golden Arm",
+      "year": "1979"
+    },
+    {
+      "id": "mad-monkey-kung-fu-1979",
+      "mp4": "Mad Monkey Kung Fu [1979].mp4",
+      "duration": 6936,
+      "title": "Mad Monkey Kung Fu",
+      "year": "1979"
+    },
+    {
+      "id": "dirty-ho-1979",
+      "mp4": "Dirty Ho (1979).mp4",
+      "duration": 6208,
+      "title": "Dirty Ho",
+      "year": "1979"
+    },
+    {
+      "id": "the-crippled-masters-720-hd-1979",
+      "mp4": "The Crippled Masters [720]_HD_(1979).mp4",
+      "duration": 5489,
+      "title": "The Crippled Masters",
+      "year": "1979"
+    },
+    {
+      "id": "return-to-the-36th-chamber-720-hd-1980",
+      "mp4": "Return To The 36th Chamber [720]_HD_(1980).mp4",
+      "duration": 6067,
+      "title": "Return to the 36th Chamber",
+      "year": "1980"
+    },
+    {
+      "id": "disciples-of-the-36th-chamber-1080-hd-1985",
+      "mp4": "Disciples of The 36th Chamber [1080]_HD_(1985).mp4",
+      "duration": 5598,
+      "title": "Disciples of the 36th Chamber",
+      "year": "1985"
+    },
+    {
+      "id": "legend-of-the-red-dragon-directed-by-wong-jing-jet-li-does-lone-wolf-and-cub",
+      "mp4": "Legend of the Red Dragon [Directed by Wong Jing] (Jet Li does Lone Wolf and Cub).ia.mp4",
+      "duration": 5668,
+      "title": "Legend of the Red Dragon",
+      "year": "1994"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "kung-bumper-0",
+      "slides": [
+        {
+          "text": "the print is what it is. we did not touch the grain."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "kung-bumper-1",
+      "slides": [
+        {
+          "text": "one feature. no adverts. no restoration notes."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "kung-bumper-2",
+      "slides": [
+        {
+          "text": "reel change. do not adjust your set."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "kung-bumper-3",
+      "slides": [
+        {
+          "text": "[cinema]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-kung-audio-1",
+      "filename": "01 - The Faithful 1989 4-Track Garage Master (85 BPM Half-Time Feel).mp3",
+      "title": "The Faithful 1989 4-Track Garage Master (85 BPM Half-Time Feel)"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

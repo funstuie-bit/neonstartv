@@ -16,7 +16,7 @@ logomark:
     - "..cccc.."
     - "........"
 source:
-  # Ported from latefeetv PBA playlist(s); order preserved.
+  # Curated public-access broadcasts and vintage instructional films (HTTP 206 verified).
   identifiers:
     - THS_112_TheHappinessCoachingInfomercial_500kb_wmv
     - syr-pub-access
@@ -31,9 +31,60 @@ source:
     - Communic1927
     - HowtoUse1963
     - Choosing1963
+    - vgam-ep-12
+    - AV_179-THE_WAR_GAME-_THE_REALITY_OF_NUCLEAR_WAR
+    - AV_483_484-THE_MAFIA_THE_CIA_AND_GEORGE_BUSH
+    - 20150315_Under_the_Dome
+    - Governor_William_H_Upham_House_Upham_Mansion_Rose_Garden
+    - mmtvvt-Jericho_Town_Tea_-_Honoring_School_Cooks_the_Art_of_Food
+    - bacteria_friend_and_foe
+    - DateWith1950
+    - DatingDo1949
+    - HowtoBeW1949
+    - GoodTabl1951
+    - AsBoysGr1957
+    - MollyGro1953
+  overrides:
+    vgam-ep-12:
+      title: "Video Games and More — Episode #12"
+      year: 1996
+    AV_179-THE_WAR_GAME-_THE_REALITY_OF_NUCLEAR_WAR:
+      title: "Alternative Views #179: The War Game"
+      year: 1983
+    AV_483_484-THE_MAFIA_THE_CIA_AND_GEORGE_BUSH:
+      title: "Alternative Views #483–484"
+      year: 1992
+    20150315_Under_the_Dome:
+      title: "Under the Dome (Public Access)"
+      year: 2015
+    Governor_William_H_Upham_House_Upham_Mansion_Rose_Garden:
+      title: "Upham Mansion Rose Garden"
+      year: 2015
+    mmtvvt-Jericho_Town_Tea_-_Honoring_School_Cooks_the_Art_of_Food:
+      title: "Jericho Town Tea: Honoring School Cooks"
+      year: 2019
+    DateWith1950:
+      title: "A Date With Your Family"
+      year: 1950
+    DatingDo1949:
+      title: "Dating: Do's and Don'ts"
+      year: 1949
+    HowtoBeW1949:
+      title: "How to Be Well Groomed"
+      year: 1949
+    GoodTabl1951:
+      title: "Good Table Manners"
+      year: 1951
+    AsBoysGr1957:
+      title: "As Boys Grow"
+      year: 1957
+    MollyGro1953:
+      title: "Molly Grows Up"
+      year: 1953
   expand_files: false
-  limit: 13
+  limit: 26
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "public access. the access was the point."
     - "shot on a camcorder in a room above a shop."

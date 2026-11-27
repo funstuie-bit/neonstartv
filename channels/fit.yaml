@@ -62,6 +62,7 @@ source:
   expand_files: false
   limit: 15
 bumpers:
+  music: "assets/bumpers/music/02 - *.mp3"
   copy:
     - "count along if you like. nobody is watching."
     - "the instructor is unreasonably cheerful. the music is not."

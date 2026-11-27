@@ -103,6 +103,7 @@ source:
   expand_files: false
   limit: 20
 bumpers:
+  music: "assets/bumpers/music/05 - *.mp3"
   copy:
     - "must-see TV, if you were home."
     - "the credits are long enough to make a cup of tea."

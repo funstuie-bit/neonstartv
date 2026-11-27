@@ -112,6 +112,7 @@ source:
   expand_files: false
   limit: 22
 bumpers:
+  music: "assets/bumpers/music/05 - *.mp3"
   copy:
     - "the future is 1970s plywood and it looks better than ours."
     - "the rocket is a model. the fear is real."

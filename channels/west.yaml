@@ -36,6 +36,7 @@ source:
   expand_files: true
   limit: 182
 bumpers:
+  music: "assets/bumpers/music/01 - *.mp3"
   copy:
     - "the horizon is a painted wall and we are not going to mention it."
     - "somebody rides in. somebody rides out. the theme tune does the rest."

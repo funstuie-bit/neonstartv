@@ -1,6 +1,6 @@
 {
   "engine": 2,
-  "generatedAt": "2026-11-13T23:51:49Z",
+  "generatedAt": "2026-11-27T22:10:57Z",
   "audioBase": "assets/bumpers/music/",
   "channels": [
     {
@@ -24,14 +24,14 @@
         ]
       },
       "stats": {
-        "items": 3,
-        "videoSeconds": 4300
+        "items": 14,
+        "videoSeconds": 20975
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/3am/v1.json",
-          "details": "details/3am/v1.json",
+          "v": 2,
+          "manifest": "manifests/3am/v2.json",
+          "details": "details/3am/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -64,9 +64,9 @@
       },
       "versions": [
         {
-          "v": 5,
-          "manifest": "manifests/80s/v5.json",
-          "details": "details/80s/v5.json",
+          "v": 6,
+          "manifest": "manifests/80s/v6.json",
+          "details": "details/80s/v6.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -99,9 +99,9 @@
       },
       "versions": [
         {
-          "v": 8,
-          "manifest": "manifests/90s/v8.json",
-          "details": "details/90s/v8.json",
+          "v": 9,
+          "manifest": "manifests/90s/v9.json",
+          "details": "details/90s/v9.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -134,9 +134,9 @@
       },
       "versions": [
         {
-          "v": 4,
-          "manifest": "manifests/y2k/v4.json",
-          "details": "details/y2k/v4.json",
+          "v": 5,
+          "manifest": "manifests/y2k/v5.json",
+          "details": "details/y2k/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -169,9 +169,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/british/v2.json",
-          "details": "details/british/v2.json",
+          "v": 3,
+          "manifest": "manifests/british/v3.json",
+          "details": "details/british/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -204,9 +204,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/golden-hour/v2.json",
-          "details": "details/golden-hour/v2.json",
+          "v": 3,
+          "manifest": "manifests/golden-hour/v3.json",
+          "details": "details/golden-hour/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -239,9 +239,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/soap/v2.json",
-          "details": "details/soap/v2.json",
+          "v": 3,
+          "manifest": "manifests/soap/v3.json",
+          "details": "details/soap/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -274,9 +274,9 @@
       },
       "versions": [
         {
-          "v": 4,
-          "manifest": "manifests/saturday-morning/v4.json",
-          "details": "details/saturday-morning/v4.json",
+          "v": 5,
+          "manifest": "manifests/saturday-morning/v5.json",
+          "details": "details/saturday-morning/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -309,9 +309,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/toon/v2.json",
-          "details": "details/toon/v2.json",
+          "v": 3,
+          "manifest": "manifests/toon/v3.json",
+          "details": "details/toon/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -344,9 +344,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/gamesmaster/v2.json",
-          "details": "details/gamesmaster/v2.json",
+          "v": 3,
+          "manifest": "manifests/gamesmaster/v3.json",
+          "details": "details/gamesmaster/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -379,9 +379,9 @@
       },
       "versions": [
         {
-          "v": 4,
-          "manifest": "manifests/comedy-club/v4.json",
-          "details": "details/comedy-club/v4.json",
+          "v": 5,
+          "manifest": "manifests/comedy-club/v5.json",
+          "details": "details/comedy-club/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -414,9 +414,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/game/v3.json",
-          "details": "details/game/v3.json",
+          "v": 4,
+          "manifest": "manifests/game/v4.json",
+          "details": "details/game/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -449,9 +449,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/dtec/v1.json",
-          "details": "details/dtec/v1.json",
+          "v": 2,
+          "manifest": "manifests/dtec/v2.json",
+          "details": "details/dtec/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -484,9 +484,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/films/v1.json",
-          "details": "details/films/v1.json",
+          "v": 2,
+          "manifest": "manifests/films/v2.json",
+          "details": "details/films/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -519,9 +519,9 @@
       },
       "versions": [
         {
-          "v": 4,
-          "manifest": "manifests/kung/v4.json",
-          "details": "details/kung/v4.json",
+          "v": 5,
+          "manifest": "manifests/kung/v5.json",
+          "details": "details/kung/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -554,9 +554,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/west/v2.json",
-          "details": "details/west/v2.json",
+          "v": 3,
+          "manifest": "manifests/west/v3.json",
+          "details": "details/west/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -589,9 +589,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/computer-chronicles/v2.json",
-          "details": "details/computer-chronicles/v2.json",
+          "v": 3,
+          "manifest": "manifests/computer-chronicles/v3.json",
+          "details": "details/computer-chronicles/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -624,9 +624,9 @@
       },
       "versions": [
         {
-          "v": 4,
-          "manifest": "manifests/ephemera-theatre/v4.json",
-          "details": "details/ephemera-theatre/v4.json",
+          "v": 5,
+          "manifest": "manifests/ephemera-theatre/v5.json",
+          "details": "details/ephemera-theatre/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -659,9 +659,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/sci/v3.json",
-          "details": "details/sci/v3.json",
+          "v": 4,
+          "manifest": "manifests/sci/v4.json",
+          "details": "details/sci/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -694,9 +694,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/wild/v3.json",
-          "details": "details/wild/v3.json",
+          "v": 4,
+          "manifest": "manifests/wild/v4.json",
+          "details": "details/wild/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -729,9 +729,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/train/v2.json",
-          "details": "details/train/v2.json",
+          "v": 3,
+          "manifest": "manifests/train/v3.json",
+          "details": "details/train/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -764,9 +764,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/scifi/v3.json",
-          "details": "details/scifi/v3.json",
+          "v": 4,
+          "manifest": "manifests/scifi/v4.json",
+          "details": "details/scifi/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -799,9 +799,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/xfile/v1.json",
-          "details": "details/xfile/v1.json",
+          "v": 2,
+          "manifest": "manifests/xfile/v2.json",
+          "details": "details/xfile/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -834,9 +834,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/amb/v3.json",
-          "details": "details/amb/v3.json",
+          "v": 4,
+          "manifest": "manifests/amb/v4.json",
+          "details": "details/amb/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -869,9 +869,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/scrm/v2.json",
-          "details": "details/scrm/v2.json",
+          "v": 3,
+          "manifest": "manifests/scrm/v3.json",
+          "details": "details/scrm/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -904,9 +904,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/shok/v2.json",
-          "details": "details/shok/v2.json",
+          "v": 3,
+          "manifest": "manifests/shok/v3.json",
+          "details": "details/shok/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -939,9 +939,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/fit/v2.json",
-          "details": "details/fit/v2.json",
+          "v": 3,
+          "manifest": "manifests/fit/v3.json",
+          "details": "details/fit/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -974,9 +974,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/sk8/v2.json",
-          "details": "details/sk8/v2.json",
+          "v": 3,
+          "manifest": "manifests/sk8/v3.json",
+          "details": "details/sk8/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1009,9 +1009,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/sprt/v3.json",
-          "details": "details/sprt/v3.json",
+          "v": 4,
+          "manifest": "manifests/sprt/v4.json",
+          "details": "details/sprt/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1044,9 +1044,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/musc/v2.json",
-          "details": "details/musc/v2.json",
+          "v": 3,
+          "manifest": "manifests/musc/v3.json",
+          "details": "details/musc/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1079,9 +1079,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/mtv-80s/v3.json",
-          "details": "details/mtv-80s/v3.json",
+          "v": 4,
+          "manifest": "manifests/mtv-80s/v4.json",
+          "details": "details/mtv-80s/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1114,9 +1114,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/mtv-90s/v3.json",
-          "details": "details/mtv-90s/v3.json",
+          "v": 4,
+          "manifest": "manifests/mtv-90s/v4.json",
+          "details": "details/mtv-90s/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1149,9 +1149,9 @@
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/stage/v1.json",
-          "details": "details/stage/v1.json",
+          "v": 2,
+          "manifest": "manifests/stage/v2.json",
+          "details": "details/stage/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1184,9 +1184,9 @@
       },
       "versions": [
         {
-          "v": 3,
-          "manifest": "manifests/news/v3.json",
-          "details": "details/news/v3.json",
+          "v": 4,
+          "manifest": "manifests/news/v4.json",
+          "details": "details/news/v4.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1219,9 +1219,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/night-shift/v2.json",
-          "details": "details/night-shift/v2.json",
+          "v": 3,
+          "manifest": "manifests/night-shift/v3.json",
+          "details": "details/night-shift/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1254,9 +1254,9 @@
       },
       "versions": [
         {
-          "v": 4,
-          "manifest": "manifests/nite/v4.json",
-          "details": "details/nite/v4.json",
+          "v": 5,
+          "manifest": "manifests/nite/v5.json",
+          "details": "details/nite/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1284,14 +1284,14 @@
         ]
       },
       "stats": {
-        "items": 13,
-        "videoSeconds": 10636
+        "items": 26,
+        "videoSeconds": 30858
       },
       "versions": [
         {
-          "v": 1,
-          "manifest": "manifests/pba/v1.json",
-          "details": "details/pba/v1.json",
+          "v": 2,
+          "manifest": "manifests/pba/v2.json",
+          "details": "details/pba/v2.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1319,14 +1319,14 @@
         ]
       },
       "stats": {
-        "items": 11,
-        "videoSeconds": 14989
+        "items": 27,
+        "videoSeconds": 42613
       },
       "versions": [
         {
-          "v": 4,
-          "manifest": "manifests/rrun/v4.json",
-          "details": "details/rrun/v4.json",
+          "v": 5,
+          "manifest": "manifests/rrun/v5.json",
+          "details": "details/rrun/v5.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1359,9 +1359,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/ads/v2.json",
-          "details": "details/ads/v2.json",
+          "v": 3,
+          "manifest": "manifests/ads/v3.json",
+          "details": "details/ads/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000
@@ -1394,9 +1394,9 @@
       },
       "versions": [
         {
-          "v": 2,
-          "manifest": "manifests/toys/v2.json",
-          "details": "details/toys/v2.json",
+          "v": 3,
+          "manifest": "manifests/toys/v3.json",
+          "details": "details/toys/v3.json",
           "epochMs": 1767225600000,
           "startIndex": 0,
           "effectiveAtMs": 1767225600000

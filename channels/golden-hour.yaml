@@ -22,6 +22,7 @@ source:
 skim:
   outS: null
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "we now return you to the programme already in progress."
     - "this tape has been rewound more times than you can count."

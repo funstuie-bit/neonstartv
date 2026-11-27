@@ -22,6 +22,7 @@ source:
 skim:
   outS: null
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "nobody is watching this but you."
     - "the studio is a room above a shop."

@@ -60,7 +60,16 @@ Generated data lives under `data/`. When you re-run `make publish` and
 re-deploy, update the whole `dist/` tree together so the lineup, manifests and
 details stay consistent. Avoid long-lived caching of `data/lineup.json`, or
 clients may act on a stale lineup — either give it a short cache lifetime or
-version the URL.
+version the URL. The bundled `serve.py` emits `Cache-Control: no-cache` with
+`ETag` / `Last-Modified` (`304 Not Modified`) and on-the-fly `gzip` for
+HTML/CSS/JS/JSON assets, streams large files in 64 KiB chunks, and silences
+abrupt client disconnect tracebacks.
+
+For unattended or periodic bakes, pass `--query-ttl` and `--cache-ttl` (and
+optionally `--prune-cache`) to `publish/build.py` so cached search pages and
+item metadata expire on schedule instead of pinning old archive.org responses
+indefinitely. Use `make check-media` to probe baked archive.org URLs for dead
+links.
 
 ## Client configuration
 

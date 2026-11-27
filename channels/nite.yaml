@@ -58,6 +58,7 @@ source:
   expand_files: false
   limit: 11
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "public access. the access was the point."
     - "shot on a camcorder in a room above a shop."

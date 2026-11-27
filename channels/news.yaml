@@ -584,6 +584,7 @@ schedule:
   anchor: 2026-01-01T00:00:00Z
   start_index: 0
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "this is history as it was packaged, not as it happened."
     - "the narrator is certain. the century was not."

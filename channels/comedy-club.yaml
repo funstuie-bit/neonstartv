@@ -125,6 +125,7 @@ schedule:
   anchor: 2026-01-01T00:00:00Z
   start_index: 0
 bumpers:
+  music: "assets/bumpers/music/02 - *.mp3"
   copy:
     - "we have left the adverts in. the adverts are the time machine."
     - "no canned laughter. that would be dishonest."

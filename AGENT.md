@@ -267,7 +267,10 @@ archive.org is not something the baker can do for you.
   silent. Globs are relative to the checkout root, and every file must sit under
   that served music directory.
 * **`--offline` fails.** The cache (`--cache`, default `.cache`) has no entry yet;
-  bake once online, or point `--cache` at a warmed cache.
+  bake once online, or point `--cache` at a warmed cache. To refresh stale cached
+  entries without deleting `.cache`, pass `--query-ttl SECONDS` (search pages),
+  `--cache-ttl SECONDS` (all responses) and optionally `--prune-cache SECONDS` to
+  `publish/build.py`. To verify baked URLs answer HTTP 206, run `make check-media`.
 
 ## Worked example: one upload, many recordings
 

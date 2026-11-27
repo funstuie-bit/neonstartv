@@ -95,6 +95,7 @@ source:
   expand_files: false
   limit: 18
 bumpers:
+  music: "assets/bumpers/music/05 - *.mp3"
   copy:
     - "the door was already open. it is still open."
     - "the effects are practical and the scream is a real one."

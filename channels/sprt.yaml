@@ -69,6 +69,7 @@ source:
   expand_files: true
   limit: 50
 bumpers:
+  music: "assets/bumpers/music/01 - *.mp3"
   copy:
     - "the tape has been rewound more times than the match lasted."
     - "no replay. the camera had one angle and it kept it."

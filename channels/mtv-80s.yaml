@@ -104,6 +104,7 @@ source:
   expand_files: false
   limit: 20
 bumpers:
+  music: "assets/bumpers/music/01 - *.mp3"
   copy:
     - "the decade is a font choice and a colour grade."
     - "the video has aged. the song has not."

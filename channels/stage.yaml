@@ -195,6 +195,7 @@ source:
   expand_files: false
   limit: 43
 bumpers:
+  music: "assets/bumpers/music/01 - *.mp3"
   copy:
     - "doors open. lights down. tape rolling."
     - "no support act. no interval. just the set."

@@ -17,6 +17,7 @@ import sys
 # (`mp3/` is scratch space for sourcing bumper music).
 EXCLUDED_DIRS = {"channels", "data", "dist", "releases", ".cache", ".git", ".omp",
                  "__pycache__", "mp3"}
+EXCLUDED_PREFIXES = ("brag-output-",)
 EXCLUDED_SUFFIXES = (".pyc",)
 # The instance's own branding is replaced with a fresh one.
 EXCLUDED_FILES = {"site.yaml"}
@@ -70,7 +71,11 @@ def make_ignore(src_root):
         for name in names:
             if name in EXCLUDED_ANYWHERE or name.endswith(EXCLUDED_SUFFIXES):
                 ignored.append(name)
-            elif at_root and (name in EXCLUDED_DIRS or name in EXCLUDED_FILES):
+            elif at_root and (
+                name in EXCLUDED_DIRS
+                or name in EXCLUDED_FILES
+                or name.startswith(EXCLUDED_PREFIXES)
+            ):
                 ignored.append(name)
         return ignored
 

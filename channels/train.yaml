@@ -72,6 +72,7 @@ source:
   expand_files: false
   limit: 19
 bumpers:
+  music: "assets/bumpers/music/03 - *.mp3"
   copy:
     - "this film was shown to staff at 9am and then never again."
     - "the machine is the star. the man is the safety warning."

@@ -1,0 +1,232 @@
+{
+  "engine": 2,
+  "channel": "rrun",
+  "version": 5,
+  "items": [
+    {
+      "id": "s02e03_Grannys_Garden",
+      "mp4": "s02e03_Grannys_Garden.mp4",
+      "duration": 1505,
+      "title": "s02e03 Grannys Garden"
+    },
+    {
+      "id": "Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",
+      "mp4": "BH01_The_Clampetts_Strike_Oil.mp4",
+      "duration": 1492,
+      "title": "BH01_The_Clampetts_Strike_Oil"
+    },
+    {
+      "id": "Beverly_Hillbillies_Ep13_Home_For_Christmas",
+      "mp4": "BH13_Home_For_Christmas.mp4",
+      "duration": 1508,
+      "title": "BH13_Home_For_Christmas"
+    },
+    {
+      "id": "Beverly_Hillbillies_Ep07_The_Servants",
+      "mp4": "BH07_The_Servants.mp4",
+      "duration": 1500,
+      "title": "BH07_The_Servants"
+    },
+    {
+      "id": "Beverly_Hillbillies_Ep06_Trick_Or_Treat",
+      "mp4": "BH06_Trick_Or_Treat.mp4",
+      "duration": 1513,
+      "title": "BH06_Trick_Or_Treat"
+    },
+    {
+      "id": "Beverly_Hillbillies_Ep02_Getting_Settled",
+      "mp4": "BH02_Getting_Settled.mp4",
+      "duration": 1494,
+      "title": "BH02_Getting_Settled"
+    },
+    {
+      "id": "DragnetEpisode18TheBigSeventeenwcommercials",
+      "mp4": "dragnet_bigseventeen.mp4",
+      "duration": 1837,
+      "title": "Dragnet: The Big Seventeen",
+      "year": "1952"
+    },
+    {
+      "id": "DragnetTheHumanBomb",
+      "mp4": "Dragnet-theHumanBomb.mp4",
+      "duration": 1559,
+      "title": "Dragnet: The Human Bomb",
+      "year": "1951"
+    },
+    {
+      "id": "Lucy_Show_Main_Street",
+      "mp4": "Lucy_MelTorme.mp4",
+      "duration": 1518,
+      "title": "The Lucy Show: Main Street U.S.A.",
+      "year": "1967"
+    },
+    {
+      "id": "The_Dick_van_Dyke_Show",
+      "mp4": "A_MANS_TEETH_ARE_NOT_HIS_OWN.mp4",
+      "duration": 1523,
+      "title": "A_MANS_TEETH_ARE_NOT_HIS_OWN",
+      "year": "1961"
+    },
+    {
+      "id": "The_Dick_van_Dyke_Show",
+      "mp4": "GIVE_ME_YOUR_WALLS.mp4",
+      "duration": 1496,
+      "title": "GIVE_ME_YOUR_WALLS",
+      "year": "1961"
+    },
+    {
+      "id": "The_Dick_van_Dyke_Show",
+      "mp4": "HUSTLING_THE_HUSTLER.mp4",
+      "duration": 1517,
+      "title": "HUSTLING_THE_HUSTLER",
+      "year": "1961"
+    },
+    {
+      "id": "dick_van_dyke_show_31_never_name_a_duck",
+      "mp4": "dick_van_dyke_show_31_never_name_a_duck.mp4",
+      "duration": 1500,
+      "title": "The Dick Van Dyke Show: Never Name a Duck",
+      "year": "1962"
+    },
+    {
+      "id": "Andy-Griffith-Show_Andy-Discovers-America",
+      "mp4": "AndyGriffithShow_AndyDiscoversAmerica.mp4",
+      "duration": 1531,
+      "title": "The Andy Griffith Show: Andy Discovers America",
+      "year": "1963"
+    },
+    {
+      "id": "Andy_Griffith_The_Bighouse",
+      "mp4": "Bighouse.mp4",
+      "duration": 1367,
+      "title": "The Andy Griffith Show: The Big House",
+      "year": "1962"
+    },
+    {
+      "id": "jack_benny_03_04_62",
+      "mp4": "jackbenny.mp4",
+      "duration": 1396,
+      "title": "The Jack Benny Program (Mar 4, 1962)",
+      "year": "1962"
+    },
+    {
+      "id": "Jack_Benny_11_04_1951",
+      "mp4": "JackBennyProgram-2x01.DorothyShay.mp4",
+      "duration": 1412,
+      "title": "The Jack Benny Program (Nov 4, 1951)",
+      "year": "1951"
+    },
+    {
+      "id": "OSB-TheBridePossessed",
+      "mp4": "The_Bride_Possessed.mp4",
+      "duration": 1494,
+      "title": "One Step Beyond: The Bride Possessed",
+      "year": "1959"
+    },
+    {
+      "id": "S1E6Epilogue_201804",
+      "mp4": "S1E6 - Epilogue.mp4",
+      "duration": 1497,
+      "title": "One Step Beyond: Epilogue",
+      "year": "1959"
+    },
+    {
+      "id": "PetticoatJunction",
+      "mp4": "Petticoat-Junction-1-7-64.mp4",
+      "duration": 1537,
+      "title": "Petticoat Junction",
+      "year": "1964"
+    },
+    {
+      "id": "PJ_Spurline",
+      "mp4": "PJ_SpurLineToShadyRest.mp4",
+      "duration": 1537,
+      "title": "Petticoat Junction: Spur Line to Shady Rest",
+      "year": "1963"
+    },
+    {
+      "id": "Bonanza_-_The_Trail_Gang",
+      "mp4": "Bonanza_-_The_Trail_Gang.mp4",
+      "duration": 2957,
+      "title": "Bonanza: The Trail Gang",
+      "year": "1960"
+    },
+    {
+      "id": "Bonanza-BitterWater",
+      "mp4": "Bonanza_Bitter_Water_S01-E29.mp4",
+      "duration": 2964,
+      "title": "Bonanza: Bitter Water",
+      "year": "1960"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E00 - Pilot Episodes [dummy].mp4",
+      "duration": 1112,
+      "title": "Celebrity DeathMatch - S01E00 - Pilot Episodes"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E01 - Episode 01 [dummy].mp4",
+      "duration": 1278,
+      "title": "Celebrity DeathMatch - S01E01"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E02 - Episode 02 [dummy].mp4",
+      "duration": 1276,
+      "title": "Celebrity DeathMatch - S01E02"
+    },
+    {
+      "id": "celebrity_deathmatch_season1",
+      "mp4": "S01E03 - Episode 03 [dummy].mp4",
+      "duration": 1293,
+      "title": "Celebrity DeathMatch - S01E03"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "rrun-bumper-0",
+      "slides": [
+        {
+          "text": "we now return you to the programme already in progress."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "rrun-bumper-1",
+      "slides": [
+        {
+          "text": "this one was recorded off air, adverts included, tape wobble intact."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "rrun-bumper-2",
+      "slides": [
+        {
+          "text": "the schedule was a promise. this is the promise."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "rrun-bumper-3",
+      "slides": [
+        {
+          "text": "[tv]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-rrun-audio-1",
+      "filename": "03 - The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition.mp3",
+      "title": "The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

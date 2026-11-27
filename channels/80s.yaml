@@ -85,6 +85,7 @@ source:
   expand_files: false
   limit: 20
 bumpers:
+  music: "assets/bumpers/music/05 - *.mp3"
   copy:
     - "appointment television. no pause button."
     - "the theme tune is longer than the cold open."

@@ -22,6 +22,7 @@ source:
 skim:
   outS: null
 bumpers:
+  music: "assets/bumpers/music/02 - *.mp3"
   copy:
     - "poured a bowl of cereal. you are ready."
     - "the adverts are longer than the cartoons now."

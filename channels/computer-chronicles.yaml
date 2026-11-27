@@ -24,6 +24,7 @@ source:
 skim:
   outS: null
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "you taped this off the air and never labelled the cassette."
     - "the presenter is wearing a jacket that cost more than the computer."

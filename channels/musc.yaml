@@ -58,6 +58,7 @@ source:
   expand_files: false
   limit: 14
 bumpers:
+  music: "assets/bumpers/music/01 - *.mp3"
   copy:
     - "the audience is right there. you can hear them."
     - "one take, house lights up, no overdubs to speak of."

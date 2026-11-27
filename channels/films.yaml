@@ -43,6 +43,7 @@ schedule:
   anchor: 2026-01-01T00:00:00Z
   start_index: 0
 bumpers:
+  music: "assets/bumpers/music/01 - *.mp3"
   copy:
     - "one feature. no interruptions. that is the whole offer."
     - "the print is what the archive had. we are not improving it."

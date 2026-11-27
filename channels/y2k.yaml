@@ -103,6 +103,7 @@ source:
   expand_files: false
   limit: 20
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "the future arrived with a dial-up tone."
     - "reality television before it knew what it was."

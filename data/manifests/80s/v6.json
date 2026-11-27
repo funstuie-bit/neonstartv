@@ -1,0 +1,193 @@
+{
+  "engine": 2,
+  "channel": "80s",
+  "version": 6,
+  "items": [
+    {
+      "id": "Shogun_Miniseries",
+      "mp4": "Shogun 1.mp4",
+      "duration": 8254,
+      "title": "Shōgun",
+      "year": "1980"
+    },
+    {
+      "id": "hill.-street.-blues.-s-01",
+      "mp4": "Hill.Street.Blues.S01E01.Hill.Street.Station.Pilot.mp4",
+      "duration": 2949,
+      "title": "Hill Street Blues",
+      "year": "1981"
+    },
+    {
+      "id": "hart-to-hart-s04",
+      "mp4": "Hart to Hart S04E01 On a Bed of Harts.mp4",
+      "duration": 2728,
+      "title": "Hart to Hart",
+      "year": "1982"
+    },
+    {
+      "id": "voyagers-complete-series-1982",
+      "mp4": "Voyagers! - S01E01 (Pilot).mp4",
+      "duration": 2919,
+      "title": "Voyagers!",
+      "year": "1982"
+    },
+    {
+      "id": "filthy-rich-1982-s-01e-01",
+      "mp4": "Filthy Rich (1981) S01e01 Pilot - Unaired Edit.mp4",
+      "duration": 2811,
+      "title": "Filthy Rich",
+      "year": "1982"
+    },
+    {
+      "id": "miss-marple-1984-92",
+      "mp4": "Agatha Christie's Miss Marple (1984 - 92)/01 The Body in the Library (1984)/S01Ep01 The Body in the Library (Part One).mp4",
+      "duration": 3222,
+      "title": "Miss Marple",
+      "year": "1984"
+    },
+    {
+      "id": "v-the-series-1984-85-s-01e-01-liberation-day",
+      "mp4": "V The Series (1984-85) s01e01 Liberation Day HEVC.ia.mp4",
+      "duration": 2790,
+      "title": "V: The Series",
+      "year": "1984"
+    },
+    {
+      "id": "street-hawk-",
+      "mp4": "STREET HAWK - Ep. 01 - Pilot.mp4",
+      "duration": 4227,
+      "title": "Street Hawk",
+      "year": "1985"
+    },
+    {
+      "id": "227-complete_TV_Series_CTV",
+      "mp4": "227 - S01E01.ia.mp4",
+      "duration": 1436,
+      "title": "227",
+      "year": "1985"
+    },
+    {
+      "id": "hogan-family-1986-s01-s06",
+      "mp4": "Hogan Family.1986.S01.E01.Old Enough - Goddess.mp4",
+      "duration": 1458,
+      "title": "The Hogan Family",
+      "year": "1986"
+    },
+    {
+      "id": "jake.-and.-the.-fatman.-s-01",
+      "mp4": "Jake.And.The.Fatman.S01E01.mp4",
+      "duration": 2848,
+      "title": "Jake and the Fatman",
+      "year": "1987"
+    },
+    {
+      "id": "duet-open-house",
+      "mp4": "Duet S01E01 - Prelude.mp4",
+      "duration": 1351,
+      "title": "Duet",
+      "year": "1987"
+    },
+    {
+      "id": "freddys-nightmares-complete-tv-series",
+      "mp4": "Freddy's Nightmares S01E01 No More Mr. Nice Guy.mp4",
+      "duration": 2805,
+      "title": "Freddy's Nightmares",
+      "year": "1988"
+    },
+    {
+      "id": "murphy-brown-s01E01-respect",
+      "mp4": "Murphy Brown - S01E01 - Respect.mp4",
+      "duration": 1668,
+      "title": "Murphy Brown",
+      "year": "1988"
+    },
+    {
+      "id": "saved-by-the-bell-s-1e-4-network-version-ltv-2-ntsc",
+      "mp4": "saved by the bell s1e4 network version ltv2_ntsc.mp4",
+      "duration": 1340,
+      "title": "Saved by the Bell",
+      "year": "1989"
+    },
+    {
+      "id": "doogie-howser-m.d.-season-1-of-4-xvid-avi",
+      "mp4": "Doogie Howser, M.D. - S01E01 - Pilot.mp4",
+      "duration": 1457,
+      "title": "Doogie Howser, M.D.",
+      "year": "1989"
+    },
+    {
+      "id": "Anything-but-Love-sitcom",
+      "mp4": "1 Anything But Love  s01e01 - A. Millsap - Fear of Flying - 3.07.89.mp4",
+      "duration": 1414,
+      "title": "Anything but Love",
+      "year": "1989"
+    },
+    {
+      "id": "hey-dude_202211",
+      "mp4": "Season 1/Hey.Dude.S01E01.Day.One.at.the.Bar.None.mp4",
+      "duration": 1443,
+      "title": "Hey Dude",
+      "year": "1989"
+    },
+    {
+      "id": "shining-time-station-season-1-mp4",
+      "mp4": "Shining Time Station - S01E01 - A place unlike any other.ia.mp4",
+      "duration": 1714,
+      "title": "Shining Time Station",
+      "year": "1989"
+    },
+    {
+      "id": "defenders-of-the-earth-s-01-",
+      "mp4": "Defenders of the Earth S01E01 Escape from Mongo.mp4",
+      "duration": 1266,
+      "title": "Defenders of the Earth",
+      "year": "1986"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "80s-bumper-0",
+      "slides": [
+        {
+          "text": "appointment television. no pause button."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "80s-bumper-1",
+      "slides": [
+        {
+          "text": "the theme tune is longer than the cold open."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "80s-bumper-2",
+      "slides": [
+        {
+          "text": "recorded off-air, kept on tape."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "80s-bumper-3",
+      "slides": [
+        {
+          "text": "[decade]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-80s-audio-1",
+      "filename": "05 - The 1989 Nocturnal Synthwave - Outrun Cruiser.mp3",
+      "title": "The 1989 Nocturnal Synthwave - Outrun Cruiser"
+    }
+  ],
+  "platform": "platform/neon.json"
+}

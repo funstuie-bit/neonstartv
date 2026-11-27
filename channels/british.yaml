@@ -55,6 +55,7 @@ source:
   expand_files: false
   limit: 33
 bumpers:
+  music: "assets/bumpers/music/04 - *.mp3"
   copy:
     - "British television: a kettle, a crisis, and a theme tune."
     - "the pub is the set. the set is the pub."

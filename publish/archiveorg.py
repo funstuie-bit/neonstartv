@@ -26,6 +26,7 @@ __all__ = [
     "search_url",
     "metadata_url",
     "cache_path",
+    "prune_cache",
 ]
 
 BASE = "https://archive.org"
@@ -63,12 +64,38 @@ def cache_path(cache_dir, url):
     return os.path.join(cache_dir, digest + ".json")
 
 
-def _read_cache(cache_dir, url):
+def _read_cache(cache_dir, url, max_age=None):
     path = cache_path(cache_dir, url)
     if not os.path.exists(path):
         return None
+    if max_age is not None:
+        try:
+            age = time.time() - os.path.getmtime(path)
+        except OSError:
+            return None
+        if age > max_age:
+            return None
     with open(path, "r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def prune_cache(cache_dir, max_age):
+    """Remove cached JSON files older than ``max_age`` seconds; return count removed."""
+    if max_age is None or not cache_dir or not os.path.isdir(cache_dir):
+        return 0
+    cutoff = time.time() - max_age
+    removed = 0
+    for name in os.listdir(cache_dir):
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(cache_dir, name)
+        try:
+            if os.path.isfile(path) and os.path.getmtime(path) < cutoff:
+                os.remove(path)
+                removed += 1
+        except OSError:
+            continue
+    return removed
 
 
 def _write_cache(cache_dir, url, body):
@@ -82,9 +109,9 @@ def _write_cache(cache_dir, url, body):
     os.replace(tmp, path)
 
 
-def _fetch_json(url, cache_dir, offline=False, sleep_seconds=SLEEP_SECONDS, retries=RETRIES):
+def _fetch_json(url, cache_dir, offline=False, sleep_seconds=SLEEP_SECONDS, retries=RETRIES, max_age=None):
     """Return parsed JSON for ``url``, reading from cache first."""
-    cached = _read_cache(cache_dir, url)
+    cached = _read_cache(cache_dir, url, max_age=None if offline else max_age)
     if cached is not None:
         return cached
     if offline:
@@ -108,17 +135,17 @@ def _fetch_json(url, cache_dir, offline=False, sleep_seconds=SLEEP_SECONDS, retr
     raise ArchiveOrgError("request failed: %s (%s)" % (url, last_error))
 
 
-def search(query, rows, page=1, sort=None, cache_dir=".cache", offline=False):
+def search(query, rows, page=1, sort=None, cache_dir=".cache", offline=False, max_age=None):
     """Return the ``response.docs`` list for one advancedsearch page."""
     url = search_url(query, rows, page, sort=sort)
-    payload = _fetch_json(url, cache_dir, offline=offline)
+    payload = _fetch_json(url, cache_dir, offline=offline, max_age=max_age)
     response = payload.get("response") or {}
     return response.get("docs") or []
 
 
-def metadata(identifier, cache_dir=".cache", offline=False):
+def metadata(identifier, cache_dir=".cache", offline=False, max_age=None):
     """Return the full metadata dictionary for one identifier."""
-    return _fetch_json(metadata_url(identifier), cache_dir, offline=offline)
+    return _fetch_json(metadata_url(identifier), cache_dir, offline=offline, max_age=max_age)
 
 
 def _file_length(entry):

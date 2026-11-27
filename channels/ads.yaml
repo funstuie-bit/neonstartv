@@ -43,6 +43,7 @@ source:
   expand_files: true
   limit: 31
 bumpers:
+  music: "assets/bumpers/music/02 - *.mp3"
   copy:
     - "this break is the programme."
     - "thirty seconds of a company that no longer exists."

@@ -1,0 +1,186 @@
+{
+  "engine": 2,
+  "channel": "train",
+  "version": 3,
+  "items": [
+    {
+      "id": "gov.ntis.A18047VNB1",
+      "mp4": "gov.ntis.a18047vnb1_512kb.mp4",
+      "duration": 1525,
+      "title": "Safety Restoration During Snow Removal",
+      "year": "1989"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48i",
+      "mp4": "gov.dot.fhwa.ttp.vh-48i_512kb.mp4",
+      "duration": 1461,
+      "title": "Highway Safety: Roadside Cross Sections",
+      "year": "1989"
+    },
+    {
+      "id": "gov.ntis.ava18245vnb1",
+      "mp4": "ava18245vnb1_512kb.mp4",
+      "duration": 2163,
+      "title": "Space Flight: Application of Orbital Mechanics",
+      "year": "1994"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48k",
+      "mp4": "gov.dot.fhwa.ttp.vh-48k_512kb.mp4",
+      "duration": 1454,
+      "title": "Highway Safety: Markings",
+      "year": "1989"
+    },
+    {
+      "id": "gov.dhs.usfa.fwc-602-03-dvd.3",
+      "mp4": "gov.dhs.usfa.fwc-602-03-dvd.3_512kb.mp4",
+      "duration": 1222,
+      "title": "Firefighter Safety in the Wildland/Urban Interface",
+      "year": "2003"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48b",
+      "mp4": "gov.dot.fhwa.ttp.vh-48b_512kb.mp4",
+      "duration": 1720,
+      "title": "Highway Safety: Clear Zone Concept",
+      "year": "1989"
+    },
+    {
+      "id": "gov.ntis.ava19313vnb1",
+      "mp4": "ava19313vnb1_512kb.mp4",
+      "duration": 1675,
+      "title": "Neighborhood Safety",
+      "year": "1985"
+    },
+    {
+      "id": "gov.dod.dimoc.504496",
+      "mp4": "gov.dod.dimoc.504496.mp4",
+      "duration": 1227,
+      "title": "SAFETY ELEMENTS IN MEDICAL LABORATORY PRACTICE",
+      "year": "1993"
+    },
+    {
+      "id": "gov.dot.fhwa.ttp.vh-48e",
+      "mp4": "gov.dot.fhwa.ttp.vh-48e_512kb.mp4",
+      "duration": 2002,
+      "title": "Highway Safety: Pavements and Shoulders",
+      "year": "1989"
+    },
+    {
+      "id": "ShakeHan1970",
+      "mp4": "ShakeHan1970.mp4",
+      "duration": 1388,
+      "title": "Shake Hands with Danger",
+      "year": "1970"
+    },
+    {
+      "id": "SpecialD1963",
+      "mp4": "SpecialD1963.mp4",
+      "duration": 1521,
+      "title": "Special Delivery",
+      "year": "1963"
+    },
+    {
+      "id": "MantoMan1947",
+      "mp4": "MantoMan1947.mp4",
+      "duration": 1454,
+      "title": "Man to Man",
+      "year": "1947"
+    },
+    {
+      "id": "Hired1940",
+      "mp4": "Hired1940.mp4",
+      "duration": 1113,
+      "title": "Hired!",
+      "year": "1940"
+    },
+    {
+      "id": "McDonalds.Employee.Training.VHS.1972",
+      "mp4": "McDonalds.Employee.Training.VHS.1972.Cobaltqube.mp4",
+      "duration": 836,
+      "title": "McDonald's Employee Training",
+      "year": "1972"
+    },
+    {
+      "id": "6038_Farm_Tractor_Safety_A_Family_Affair_01_24_05_00",
+      "mp4": "6038_Farm_Tractor_Safety_A_Family_Affair_01_24_05_00.mp4",
+      "duration": 1331,
+      "title": "Farm Tractor Safety: A Family Affair",
+      "year": "1975"
+    },
+    {
+      "id": "S.S.KresgeTraining-StopShrinkage",
+      "mp4": "SS1080p.mp4",
+      "duration": 1207,
+      "title": "S. S. Kresge Training: Stop Shrinkage",
+      "year": "1965"
+    },
+    {
+      "id": "S.S.KresgeTraining-ShadeTalk",
+      "mp4": "ST1080p.mp4",
+      "duration": 759,
+      "title": "S. S. Kresge Training: Shade Talk",
+      "year": "1963"
+    },
+    {
+      "id": "S.S.KresgeTraining-TheFinishingTouch",
+      "mp4": "FT1080p.mp4",
+      "duration": 744,
+      "title": "S. S. Kresge Training: The Finishing Touch",
+      "year": "1965"
+    },
+    {
+      "id": "WheelsofTragedy",
+      "mp4": "Wheels_of_Tragedy_Mpeg1_512kb.mp4",
+      "duration": 1443,
+      "title": "Wheels of Tragedy",
+      "year": "1963"
+    }
+  ],
+  "bumps": [
+    {
+      "id": "train-bumper-0",
+      "slides": [
+        {
+          "text": "this film was shown to staff at 9am and then never again."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "train-bumper-1",
+      "slides": [
+        {
+          "text": "the machine is the star. the man is the safety warning."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "train-bumper-2",
+      "slides": [
+        {
+          "text": "do not do what the man in the film is about to do."
+        }
+      ],
+      "active": true
+    },
+    {
+      "id": "train-bumper-3",
+      "slides": [
+        {
+          "text": "[industrial]"
+        }
+      ],
+      "active": true
+    }
+  ],
+  "audio": [
+    {
+      "id": "channel-train-audio-1",
+      "filename": "03 - The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition.mp3",
+      "title": "The -1999 Enterprise Hold Line- Lo-Fi - Vapor-Nostalgia Edition"
+    }
+  ],
+  "platform": "platform/neon.json"
+}
