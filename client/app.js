@@ -1131,7 +1131,11 @@
       b.className = "reaction-btn";
       b.dataset.reaction = name;
       b.title = `${name} (${reacts[name] || 0})`;
-      b.innerHTML = `${emoji}<span class="reaction-count">${reacts[name] || 0}</span>`;
+      b.textContent = emoji;
+      const count = document.createElement("span");
+      count.className = "reaction-count";
+      count.textContent = String(reacts[name] || 0);
+      b.appendChild(count);
       b.addEventListener("click", () => react(name, emoji, key));
       bar.appendChild(b);
     }

@@ -8,6 +8,7 @@ import contextlib
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -145,6 +146,8 @@ def build_source_tree(root):
         "AGENT.md": "# AGENT\n",
         "LICENSE": "MIT\n",
         "site.yaml": "name: Personal Instance\n",
+        ".env": "SECRET_TOKEN=do-not-export\n",
+        "private-notes.md": "personal notes\n",
         "stale.pyc": "bytecode",
     }
     for rel, text in files.items():
@@ -167,7 +170,8 @@ class ExportTemplateTests(TempDirTestCase):
 
         entries = set(os.listdir(out))
         for excluded in ("channels", "data", "dist", "releases", ".cache", ".git",
-                         ".omp", "mp3", "demo_vid", "brag-output-2026-10-16-221101", ".DS_Store"):
+                         ".omp", "mp3", "demo_vid", "brag-output-2026-10-16-221101",
+                         ".env", "private-notes.md", ".DS_Store"):
             self.assertNotIn(excluded, entries)
         self.assertNotIn("stale.pyc", entries)
         self.assertFalse(
@@ -237,6 +241,56 @@ class ExportTemplateTests(TempDirTestCase):
             code = export_template.main(["--out", out, "--name", "Your TV"])
         self.assertEqual(code, 1)
         self.assertIn("not empty", err.getvalue())
+
+    def test_rejects_symlinks_inside_allowed_tree(self):
+        secret = self.path("outside.txt")
+        with open(secret, "w", encoding="utf-8") as handle:
+            handle.write("secret\n")
+        os.symlink(secret, os.path.join(self.src, "docs", "leak.md"))
+        out = self.path("out-sym")
+        with self.assertRaises(export_template.TemplateError):
+            export_template.export_tree(self.src, out, "Your TV")
+
+    def test_rejects_symlinked_release_file(self):
+        secret = self.path("outside-readme.md")
+        with open(secret, "w", encoding="utf-8") as handle:
+            handle.write("secret\n")
+        readme = os.path.join(self.src, "README.md")
+        os.remove(readme)
+        os.symlink(secret, readme)
+        out = self.path("out-sym-file")
+        with self.assertRaises(export_template.TemplateError):
+            export_template.export_tree(self.src, out, "Your TV")
+
+    def test_makefile_passes_shell_metacharacters_literally(self):
+        marker = self.path("should-not-exist")
+        # 1) Command-line arg with shell backticks, quotes, and semicolon
+        out1 = self.path("make-out-cli")
+        payload_cli = '`touch "%s"` "Quoted"; TV' % marker
+        proc = subprocess.run(
+            ["make", "-C", ROOT, "template", "TEMPLATE_OUT=" + out1, "TEMPLATE_NAME=" + payload_cli],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertFalse(os.path.exists(marker), "shell backtick injection executed")
+        self.assertEqual(build.load_site(os.path.join(out1, "site.yaml"))["name"], payload_cli)
+
+        # 2) Environment value with $(...) command substitution
+        out2 = self.path("make-out-env")
+        payload_env = '$(touch "%s") "Quoted"; TV' % marker
+        env = dict(os.environ, TEMPLATE_OUT=out2, TEMPLATE_NAME=payload_env)
+        proc2 = subprocess.run(
+            ["make", "-C", ROOT, "template"],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        self.assertEqual(proc2.returncode, 0, proc2.stderr)
+        self.assertFalse(os.path.exists(marker), "shell $() injection executed")
+        self.assertEqual(build.load_site(os.path.join(out2, "site.yaml"))["name"], payload_env)
 
 
 class RealTreeExportTests(TempDirTestCase):
