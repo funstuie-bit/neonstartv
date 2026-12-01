@@ -16,7 +16,7 @@ import sys
 # Directories that belong to a local checkout, not to the released template
 # (`mp3/` is scratch space for sourcing bumper music).
 EXCLUDED_DIRS = {"channels", "data", "dist", "releases", ".cache", ".git", ".omp",
-                 "__pycache__", "mp3"}
+                 "__pycache__", "mp3", "demo_vid"}
 EXCLUDED_PREFIXES = ("brag-output-",)
 EXCLUDED_SUFFIXES = (".pyc",)
 # The instance's own branding is replaced with a fresh one.

@@ -117,7 +117,7 @@ class InitTests(TempDirTestCase):
 def build_source_tree(root):
     """Create a synthetic repo tree exercising every exclusion rule."""
     for rel in ("channels", "data", "dist", "releases", ".cache", ".git", ".omp", "__pycache__",
-                "mp3", "brag-output-2026-10-16-221101", "client", "publish", "docs", "tests", "assets",
+                "mp3", "demo_vid", "brag-output-2026-10-16-221101", "client", "publish", "docs", "tests", "assets",
                 os.path.join("examples", "channels")):
         os.makedirs(os.path.join(root, rel), exist_ok=True)
     files = {
@@ -126,6 +126,7 @@ def build_source_tree(root):
         "dist/index.html": "<html></html>\n",
         "releases/20260101T000000Z/index.html": "<html></html>\n",
         "mp3/staging-track.mp3": "ID3\n",
+        "demo_vid/raw.mp4": "MP4\n",
         "brag-output-2026-10-16-221101/brag.mp4": "MP4\n",
         ".cache/deadbeef.json": "{}\n",
         ".git/config": "[core]\n",
@@ -166,7 +167,7 @@ class ExportTemplateTests(TempDirTestCase):
 
         entries = set(os.listdir(out))
         for excluded in ("channels", "data", "dist", "releases", ".cache", ".git",
-                         ".omp", "mp3", "brag-output-2026-10-16-221101", ".DS_Store"):
+                         ".omp", "mp3", "demo_vid", "brag-output-2026-10-16-221101", ".DS_Store"):
             self.assertNotIn(excluded, entries)
         self.assertNotIn("stale.pyc", entries)
         self.assertFalse(
