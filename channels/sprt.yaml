@@ -16,7 +16,6 @@ logomark:
     - ".cccccc."
     - "..cccc.."
 source:
-  # Ported from latefeetv SPRT playlist(s); order preserved.
   identifiers:
     - GeneTunneyVersusJackDempsey
     - JackDempseyVsGeneTunney
