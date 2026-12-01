@@ -170,20 +170,24 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def _resolve(self, url_path):
-        """Map a request path to a safe absolute path under the served root.
+        """Map a request path to a safe real path inside the served root.
 
-        Returns None if the path escapes the root directory.
+        Resolves symlinks on both the document root and the requested target so
+        a symlink placed inside the served tree can never expose a file outside
+        it. Returns None if the path escapes the resolved root directory.
         """
         path = unquote(urlsplit(url_path).path)
         if "\x00" in path:
             return None
-        root = os.path.abspath(self.server.root)
-        # Join with the root-relative path, then normalise away any "..".
-        target = os.path.abspath(os.path.join(root, path.lstrip("/")))
+        root = os.path.realpath(self.server.root)
+        joined = os.path.abspath(os.path.join(root, path.lstrip("/")))
+        if joined != root and not joined.startswith(root + os.sep):
+            return None
+        if os.path.isdir(joined):
+            joined = os.path.join(joined, "index.html")
+        target = os.path.realpath(joined)
         if target != root and not target.startswith(root + os.sep):
             return None
-        if os.path.isdir(target):
-            target = os.path.join(target, "index.html")
         return target
 
     def _not_found(self):

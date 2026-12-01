@@ -30,11 +30,13 @@ Open <http://127.0.0.1:8899/> and you are watching. You need Python 3.9+ (nothin
 to install) and network access to archive.org for a bake.
 
 If this checkout has no `channels/` and `data/` (a starter export), start with
-`make init NAME="My TV"` — see below. To replace a full instance with your own
-network, remove the instance first:
+`make init NAME="My TV"` — see below. To start a brand-new network from a full
+checkout without deleting anything in it, export a clean starter into a fresh
+sibling directory first:
 
 ```sh
-rm -rf channels data dist
+make template TEMPLATE_OUT=../my-tv TEMPLATE_NAME="My TV"
+cd ../my-tv
 make init NAME="My TV"
 ```
 

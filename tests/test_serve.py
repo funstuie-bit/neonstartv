@@ -115,6 +115,51 @@ class ServeHeadersTest(unittest.TestCase):
         self.assertEqual(res.status, 200)
         self.assertEqual(len(body), serve.CHUNK_SIZE * 2 + 123)
 
+    def test_blocks_symlink_escaping_document_root(self):
+        with tempfile.TemporaryDirectory() as outside:
+            secret = os.path.join(outside, "secret.txt")
+            with open(secret, "wb") as fh:
+                fh.write(b"top-secret")
+            os.symlink(secret, os.path.join(self.root, "leak.txt"))
+            res, _ = self._get("/leak.txt")
+            self.assertEqual(res.status, 404)
+
+    def test_allows_symlinked_document_root_while_blocking_escape(self):
+        with tempfile.TemporaryDirectory() as parent:
+            target_dir = os.path.join(parent, "release")
+            outside_file = os.path.join(parent, "outside.txt")
+            os.makedirs(target_dir)
+            with open(os.path.join(target_dir, "ok.txt"), "wb") as fh:
+                fh.write(b"ok")
+            with open(outside_file, "wb") as fh:
+                fh.write(b"secret")
+            os.symlink(outside_file, os.path.join(target_dir, "escape.txt"))
+            link_root = os.path.join(parent, "dist")
+            os.symlink(target_dir, link_root)
+
+            srv = serve.Server(("127.0.0.1", 0), link_root)
+            th = threading.Thread(target=srv.serve_forever, daemon=True)
+            th.start()
+            try:
+                conn = http.client.HTTPConnection("127.0.0.1", srv.server_address[1], timeout=5)
+                conn.request("GET", "/ok.txt")
+                r_ok = conn.getresponse()
+                body_ok = r_ok.read()
+                conn.close()
+                self.assertEqual(r_ok.status, 200)
+                self.assertEqual(body_ok, b"ok")
+
+                conn = http.client.HTTPConnection("127.0.0.1", srv.server_address[1], timeout=5)
+                conn.request("GET", "/escape.txt")
+                r_esc = conn.getresponse()
+                r_esc.read()
+                conn.close()
+                self.assertEqual(r_esc.status, 404)
+            finally:
+                srv.shutdown()
+                srv.server_close()
+                th.join(timeout=5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -58,10 +58,11 @@ Everything is configuration — you never need to touch `client/` or `publish/`.
   make publish && make dist && make serve
   ```
 
-* **Start from a blank slate** — clear the committed network and scaffold a single starter channel:
+* **Start from a blank slate** — export a clean starter into a fresh sibling directory (keeps your current checkout intact) and scaffold from there:
 
   ```sh
-  rm -rf channels data dist
+  make template TEMPLATE_OUT=../my-tv TEMPLATE_NAME="My TV"
+  cd ../my-tv
   make init NAME="My TV"
   make new-channel FROM="https://archive.org/details/<identifier>"
   make publish && make dist && make serve
