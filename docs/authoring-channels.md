@@ -64,7 +64,7 @@ schedule; it only decides the dial position.
 The current dial is grouped: era/access 01–04, British/TV 05–08, kids/quiz 09–12,
 drama/cinema 13–16, documentary/education 17–18, science/nature/horror 19–26,
 sport/fitness 27–29, music 30–33, news/access 34–40. Put a new channel inside its cluster and renumber
-the rest of that block; appending it to 44 breaks the grouping.
+the rest of that block; appending it to 41 breaks the grouping.
 
 Archive.org items often lack a real release year, and upload titles leak rip
 metadata into the guide. `source.overrides` fixes the displayed title and year
@@ -252,10 +252,13 @@ rank them. Choose deliberately:
 * **Channel** — `name:` and `number:` inside `channels/<id>.yaml`. Renaming the
   file/`id` creates a new channel identity with a fresh version history; if only
   the label is wrong, change `name`.
-* **Programme** — derived from the upload, never from the channel file. Single-item
-  channels use the item title; expanded channels use the file name. There is no
-  per-programme override, so pick a better upload, exclude the item, or filter its
-  files. See “Item titles and descriptions” above for the cleanup applied.
+* **Programme** — derived from the upload by default (item title for single-file
+  channels; file name for expanded channels). Use `source.overrides` to fix the
+  displayed `title` and/or four-digit `year` per archive.org identifier; for
+  expanded multi-file uploads, `overrides` sets the series prefix and year while
+  individual file titles come from the filenames (use `source.file_match` to
+  filter out messy files). See “Item titles and descriptions” below for the
+  automatic cleanup applied.
 
 ## Bake rules
 

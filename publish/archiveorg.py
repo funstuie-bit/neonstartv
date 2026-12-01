@@ -30,7 +30,7 @@ __all__ = [
 ]
 
 BASE = "https://archive.org"
-USER_AGENT = "NeonStarTV/0.1 (+https://github.com/)"
+USER_AGENT = "NeonStarTV/0.1 (+https://github.com/funstuie-bit/neonstartv)"
 SLEEP_SECONDS = 1.0
 RETRIES = 3
 TIMEOUT = 60

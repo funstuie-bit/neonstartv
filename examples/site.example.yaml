@@ -1,0 +1,28 @@
+# NeonStarTV — example site configuration.
+#
+# Copy this file to `site.yaml` at the repository root, edit any fields you
+# want to change, then run `make publish && make dist`.
+# Every field is optional; omitted fields keep the built-in defaults.
+
+name: My TV
+logo_sub: PROGRAM GUIDE
+tagline: "Like cable TV, but weirder."
+standby_lede: "24/7 channels cut from Internet Archive video, all running on one shared clock. Tune in and it is always already on air."
+source_label: ARCHIVE.ORG
+
+# Primary and secondary accent colours (#RRGGBB).
+accent: "#FFE94A"
+accent2: "#00E5FF"
+
+# Default look: "neon" or "modern". Visitors can still switch in the footer.
+skin: neon
+
+# Local-only reactions shown under the player ([name, emoji] pairs).
+reactions:
+  - ["laugh", "😂"]
+  - ["skull", "💀"]
+  - ["shocked", "😱"]
+  - ["fire", "🔥"]
+  - ["question", "❓"]
+  - ["poo", "💩"]
+  - ["heart", "❤️"]

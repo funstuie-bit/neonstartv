@@ -16,7 +16,6 @@ logomark:
     - "cccccccc"
     - "...cc..."
 source:
-  # Ported from latefeetv DTEC playlist(s); order preserved.
   identifiers:
     - SherlockHolmes1954
     - Dragnet1951

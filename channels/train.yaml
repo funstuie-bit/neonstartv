@@ -16,7 +16,6 @@ logomark:
     - "..cccc.."
     - "...cc..."
 source:
-  # Ported from latefeetv TRAIN playlist(s); order preserved.
   identifiers:
     - gov.ntis.A18047VNB1
     - gov.dot.fhwa.ttp.vh-48i

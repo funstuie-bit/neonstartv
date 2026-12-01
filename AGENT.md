@@ -227,10 +227,13 @@ Three different names exist, and they are changed in three different places:
   encoding tags removed). Episode-code-only file names are prefixed with the
   item's series title, e.g. `Celebrity DeathMatch - S01E07`.
 
-There is no per-programme title override. If an upload's titles are wrong or
-sloppy (`IMG_2116`), pick a better upload, exclude that item, or — for expanded
-uploads — filter its files with `source.file_match`. Renaming the item on
-archive.org is not something the baker can do for you.
+For single-file channels, `source.overrides` lets you fix an item's displayed
+`title` and/or four-digit `year` per identifier without changing the media URL.
+For expanded multi-file uploads, individual episode titles come from the file
+names (with `overrides.title` used as the series prefix for episode-code-only
+files) — if a multi-file upload has sloppy file names (`IMG_2116`), pick a
+better upload, exclude that item, or filter its files with `source.file_match`.
+Renaming the item on archive.org is not something the baker can do for you.
 
 ## Bake rules
 

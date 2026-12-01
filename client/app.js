@@ -1112,19 +1112,11 @@
   let REACTIONS = [["laugh", "😂"], ["skull", "💀"], ["shocked", "😱"], ["fire", "🔥"],
                    ["question", "❓"], ["poo", "💩"], ["heart", "❤️"]];
   const LS_REACT = CONFIG.storagePrefix + "reactions";
-  const LS_REACT_LEGACY = "local-archive-tv:reactions";
 
   const socialKey = (pos, item) => `${tuned.id}/${item ? item.id : "break"}`;
   const readStore = (key) => {
-    try {
-      const raw = localStorage.getItem(key);
-      if (raw) return JSON.parse(raw);
-      if (key === LS_REACT) {
-        const legacy = localStorage.getItem(LS_REACT_LEGACY);
-        if (legacy) return JSON.parse(legacy);
-      }
-      return {};
-    } catch (_) { return {}; }
+    try { return JSON.parse(localStorage.getItem(key) || "{}"); }
+    catch (_) { return {}; }
   };
   const writeStore = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} };
 

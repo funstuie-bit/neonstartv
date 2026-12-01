@@ -16,7 +16,6 @@ logomark:
     - ".c....c."
     - "........"
 source:
-  # Ported from latefeetv WEST playlist(s); order preserved.
   identifiers:
     - Bonanza_pd
     - TheCiscoKidpublicdomain

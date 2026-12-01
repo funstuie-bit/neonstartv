@@ -16,7 +16,6 @@ logomark:
     - ".cccccc."
     - "..c..c.."
 source:
-  # Ported from latefeetv SHOK playlist(s); order preserved.
   identifiers:
     - lights-out-tv-series
     - LightsOut-AnotherCountry
