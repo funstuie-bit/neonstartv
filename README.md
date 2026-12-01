@@ -4,10 +4,12 @@
 
 NeonStarTV turns Internet Archive collections and uploads into a classic cable-box TV guide. Every screen showing the guide agrees on what is on right now and starts playback at the exact live offset instead of at the beginning. There is no stream server, no accounts system, no database and nothing to install beyond Python 3.9+ — just a static directory of HTML, CSS, JavaScript, fonts and generated JSON that any web server or CDN can host.
 
-![NeonStarTV program guide and live player](docs/screenshots/guide.png)
+![NeonStarTV live demo](docs/screenshots/demo.gif)
 
 <details>
-<summary>Channel directory &amp; genre filter screenshot</summary>
+<summary>Static screenshots (program guide &amp; channel directory)</summary>
+
+![NeonStarTV program guide and live player](docs/screenshots/guide.png)
 
 ![NeonStarTV channel directory](docs/screenshots/directory.png)
 

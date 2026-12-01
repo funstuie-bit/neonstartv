@@ -1318,6 +1318,7 @@
       $("#app").style.visibility = "";
     } else {
       for (const el of document.querySelectorAll(".overlay")) el.classList.toggle("open", el === target);
+      target.scrollTop = 0;
       $("#app").style.visibility = "hidden";
     }
     for (const b of document.querySelectorAll(".header-nav-item")) b.classList.toggle("active", b.dataset.nav === name);
