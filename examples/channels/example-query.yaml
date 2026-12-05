@@ -1,8 +1,8 @@
 # A channel built from an archive.org search.
-# Copy this file into channels/ and edit it — or generate one with:
+# Copy this file into channels/ and edit it, or generate one with:
 #   python3 publish/channel_tool.py --from-query 'mediatype:movies AND collection:prelinger AND format:MPEG4'
 id: example-query
-name: EXAMPLE — ARCHIVE SEARCH
+name: EXAMPLE: ARCHIVE SEARCH
 color: "#00E5FF"
 family: documentary
 description: "Industrial films, training reels and sponsored shorts. Swap the query for any archive.org search you like."
@@ -25,7 +25,7 @@ bumpers:
   copy:
     - "this is where your bumper copy goes."
     - "one line per card, short and punchy."
-    - "[example — archive search]"
+    - "[example: archive search]"
 schedule:
   anchor: 2026-01-01T00:00:00Z
   start_index: 0

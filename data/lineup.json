@@ -324,7 +324,7 @@
       "name": "GAMESMASTER",
       "color": "#B6FF3C",
       "family": "tv-series",
-      "description": "The U.K. video-game show, all seven series from one archive.org upload — celebrity guests, retina-scorching graphics, and the occasional retired wrestler. Promos and adverts included, because that is what the tape has.",
+      "description": "The U.K. video-game show, all seven series from one archive.org upload: celebrity guests, retina-scorching graphics, and the odd retired wrestler. Promos and adverts included, because that's what's on the tape.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -359,7 +359,7 @@
       "name": "COMEDY CLUB",
       "color": "#FF9E3D",
       "family": "comedy",
-      "description": "Stand-up comedy off the tapes — 1980s and 90s VHS rips from Britain, Ireland, Scotland and America, adverts and continuity left in. A room, a microphone, and a joke that has not aged well.",
+      "description": "Stand-up comedy off the tapes: 1980s and 90s VHS rips from Britain, Ireland, Scotland and America, adverts and continuity left in. A room, a microphone, and a joke that hasn't aged well.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -569,7 +569,7 @@
       "name": "COMPUTER CHRONICLES",
       "color": "#00E5FF",
       "family": "tv-series",
-      "description": "The long-running computer show, in order, all of it — beige boxes, bold predictions, and the occasional demo that no longer runs.",
+      "description": "The long-running computer show, in order, all of it. Beige boxes, bold predictions, and the odd demo that no longer runs.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -604,7 +604,7 @@
       "name": "EPHEMERA THEATRE",
       "color": "#FF3B6B",
       "family": "documentary",
-      "description": "Industrial films, training reels and sponsored shorts — the public-domain leftovers that explain a century to itself.",
+      "description": "Industrial films, training reels and sponsored shorts: public-domain leftovers from across the twentieth century.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -1129,7 +1129,7 @@
       "name": "STAGE",
       "color": "#FFAA33",
       "family": "concerts",
-      "description": "Full concert films and complete live sets, from the Hollywood Bowl to Glastonbury — one stage, no support acts.",
+      "description": "Full concert films and complete live sets, from the Hollywood Bowl to Glastonbury. One stage, no support acts.",
       "logomark": {
         "type": "pixel",
         "rows": [
@@ -1164,7 +1164,7 @@
       "name": "NEWS",
       "color": "#FF5C5C",
       "family": "news",
-      "description": "Universal Newsreels and special releases, 1932 to 1967 — the century as it was sold to picture houses. Crisp narration, confident guesses and an occasional scoop reel.",
+      "description": "Universal Newsreels and special releases, 1932 to 1967: the century as it was sold to picture houses. Crisp narration, confident guesses and the odd scoop reel.",
       "logomark": {
         "type": "pixel",
         "rows": [

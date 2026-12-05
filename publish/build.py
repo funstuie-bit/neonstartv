@@ -4,10 +4,10 @@
 Bakes the channel YAML files under ``--channels`` into the static data tree
 under ``--out``:
 
-* ``lineup.json``                      — channel index for the guide
-* ``manifests/<id>/v<N>.json``         — ordered items + bumpers per version
-* ``details/<id>/v<N>.json``           — per-item descriptions and licences
-* ``platform/<platform-id>.json``      — platform-wide bumpers and audio
+* ``lineup.json``:                      channel index for the guide
+* ``manifests/<id>/v<N>.json``:         ordered items + bumpers per version
+* ``details/<id>/v<N>.json``:           per-item descriptions and licences
+* ``platform/<platform-id>.json``:      platform-wide bumpers and audio
 
 Archive.org responses are cached under ``--cache`` (see ``archiveorg.py``);
 ``--offline`` refuses the network entirely and reads the cache only.
@@ -172,7 +172,7 @@ _MEDIA_EXT_RE = re.compile(r"\s*\.(mp4|m4v|mkv|mov|avi|wmv|webm|ogv|mpe?g)\s*$",
 _JUNK_TITLE_RE = re.compile(r"[\d\s._-]*\d[\d\s._-]*[a-z]?", re.I)
 # Uploaders tag re-encodes and dubs in square brackets, so an expanded programme
 # would be titled "S01E04 - Episode 04 [dummy]". The tag describes the *file*, not
-# the programme: drop it. Content warnings ("[incomplete]") stay — a viewer wants
+# the programme: drop it. Content warnings ("[incomplete]") stay, since a viewer wants
 # to know the rip is short.
 _NOISE_TAG_RE = re.compile(r"\s*\[(?:dummy|dual audio|subtitled|no end credits)\]\s*", re.I)
 # A trailing season/volume range in an upload title: "… Season 1-6", "… Vol. 2".
@@ -820,7 +820,7 @@ def series_title(value, identifier=""):
 def episode_title(series, name, identifier=""):
     """Name a file that carries only an episode code after its upload.
 
-    Some uploads number their files and nothing else — ``S01E07 - Episode 07`` —
+    Some uploads number their files and nothing else (``S01E07 - Episode 07``),
     so the guide would show no show name at all. Prefix the upload's name and drop
     the redundant "Episode 07". A file name that carries its own title after the
     code (``S1E3 - EMERGENCY ONLY``) already identifies the programme, so it is left
@@ -859,7 +859,7 @@ def entries_for_item(identifier, meta, channel):
 
     Normally that is a single programme. When the channel asks for
     ``expand_files``, every playable video file in the item becomes a programme,
-    titled from the file name — which is how a whole-series-in-one-upload becomes
+    titled from the file name. That's how a whole series in one upload becomes
     a channel.
     """
     override = channel.get("overrides", {}).get(identifier)

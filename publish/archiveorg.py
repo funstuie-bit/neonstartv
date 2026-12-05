@@ -193,7 +193,7 @@ def list_videos(files):
         if not name or length is None or length <= 0:
             continue
         keep[name] = length
-    # archive.org commonly publishes both `film.mp4` and `film.ia.mp4` — keep one
+    # archive.org commonly publishes both `film.mp4` and `film.ia.mp4`; keep one
     for name in list(keep):
         lower = name.lower()
         for ext in _VIDEO_EXTENSIONS:
