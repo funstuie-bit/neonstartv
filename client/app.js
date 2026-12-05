@@ -1,11 +1,11 @@
-/* NEONSTAR TV — client engine.
+/* NEONSTAR TV: client engine.
  *
  * No stream server. Position is a pure function of a shared clock; video bytes are
  * streamed and seeked straight from archive.org. Station-ID bumpers and "block"
  * breaks are interleaved by a seeded-deterministic algorithm, so every viewer sees
  * the same thing at the same moment.
  *
- * Everything deployment-specific lives in CONFIG below — edit it and nothing else.
+ * Everything deployment-specific lives in CONFIG below. Edit it and nothing else.
  */
 (() => {
   "use strict";
@@ -582,7 +582,7 @@
           ? (seg.channelAudio || seg.platformAudio)
           : (ph.phase === "platform" ? seg.platformAudio : null);
         credit.hidden = !track;
-        if (track) credit.textContent = `♫ "${track.title || track.filename || "untitled"}"${track.artist ? ` — ${track.artist}` : ""}${track.license ? ` · CC ${String(track.license).toUpperCase()} 4.0 · clip used` : ""}`;
+        if (track) credit.textContent = `♫ "${track.title || track.filename || "untitled"}"${track.artist ? ` - ${track.artist}` : ""}${track.license ? ` · CC ${String(track.license).toUpperCase()} 4.0 · clip used` : ""}`;
       }
       card.style.background = ph.phase === "channel" || ph.phase === "platform" ? "#000" : "";
       card.style.color = ph.phase === "channel" || ph.phase === "platform" ? (tuned.color || "") : "";
@@ -804,7 +804,7 @@
     ensureDetails(ch);
     try { localStorage.setItem(CONFIG.storagePrefix + "channel", ch.id); } catch (_) {}
     history.replaceState(null, "", `#${ch.id}`);
-    document.title = `${chLabel(ch.num)} ${ch.name} — ${SITE.name.toUpperCase()}`;
+    document.title = `${chLabel(ch.num)} ${ch.name} | ${SITE.name.toUpperCase()}`;
     $("#standbyNote").textContent = `selected channel: ${chLabel(ch.num)} ${ch.name}`;
     renderGrid(true);
     if (mode === "playing") applyPosition(); else renderInfo(positionAt(ch.version, contentMs()));
@@ -882,7 +882,7 @@
     nowMark.style.left = `${((now - from) / span) * 100}%`;
     axis.appendChild(nowMark);
 
-    // the programmes column shares the axis geometry — measured once (forced reflow)
+    // the programmes column shares the axis geometry, measured once (forced reflow)
     // and reused so cells narrower than their own padding collapse to hairlines
     const progsPx = axis.getBoundingClientRect().width || axis.clientWidth || 1000;
     // graded thresholds, so a cell only shows the text it can actually fit:
@@ -933,15 +933,15 @@
         cell.style.width = `${pctW}%`;
         if (kind === "video") {
           const it = b.seg.item;
-          cell.title = `${it.title} — ${clock12(b.startMs)}`;
+          cell.title = `${it.title} (${clock12(b.startMs)})`;
           cell.innerHTML = `<span class="grid-program-title">${esc(it.title)}${it.year ? ` (${esc(it.year)})` : ""}</span>
             <span class="grid-program-time">${clock12(b.startMs)}</span>`;
         } else if (kind === "bump") {
           const words = (b.seg.channelBump.slides[0] || {}).text || "station ID";
-          cell.title = `station ID — ${words}`;
+          cell.title = `station ID: ${words}`;
           cell.innerHTML = `<span class="grid-program-title">▓</span>`;
         } else {
-          cell.title = b.seg.sting ? `up next — ${b.seg.sting.title || ""}` : "up next";
+          cell.title = b.seg.sting ? `up next: ${b.seg.sting.title || ""}` : "up next";
           cell.innerHTML = `<span class="grid-program-title">UP NEXT</span>`;
         }
         progs.appendChild(cell);
@@ -963,7 +963,7 @@
         btn.addEventListener("click", () => setSearch(""));
         empty.appendChild(btn);
       } else {
-        empty.textContent = "NO FAVOURITES YET — STAR A CHANNEL WITH F, OR FROM THE DIRECTORY.";
+        empty.textContent = "NO FAVOURITES YET. STAR A CHANNEL WITH F, OR FROM THE DIRECTORY.";
       }
       grid.appendChild(empty);
     }
@@ -971,7 +971,7 @@
     // Show whole rows: the guide is a scroller, so without this a half-row sits
     // against the status bar. Snap the height to a multiple of the real rendered
     // row height (minus the sticky time header) and let the stage above take the
-    // leftover — it grows from a fixed flex-basis.
+    // leftover, since it grows from a fixed flex-basis.
     let headH = 0;
     if (rows.length && window.innerWidth > 1100) {
       const firstRow = grid.querySelector(".grid-row");

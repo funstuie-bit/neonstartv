@@ -1,12 +1,12 @@
-/* NeonStarTV — client stylesheet
+/* NeonStarTV: client stylesheet
  *
  * Two skins:
  *   :root        -> "modern" (flat, square corners, cool navy)   [base]
  *   .theme-neon  -> "neon" (deep violet-black, neon amber/cyan, glow)  [default]
  *
  * Type: Orbitron (geometric, for headings, numbers and labels) and Rajdhani
- * (condensed and calm, for programme text). Both SIL Open Font License 1.1 —
- * see assets/fonts/OFL-*.txt. No third-party CSS, no external hosts.
+ * (condensed and calm, for programme text). Both SIL Open Font License 1.1
+ * (see assets/fonts/OFL-*.txt). No third-party CSS, no external hosts.
  */
 
 /* ---------------------------------------------------------------- fonts */
@@ -74,7 +74,7 @@
   --epg-ring:inset 0 0 0 1px #7c5cff,inset 0 0 0 2px #6f52e6,inset 0 0 0 3px #6348cd,inset 0 0 0 4px #573eb4,inset 0 0 0 5px #4b349b,inset 0 0 0 6px #3f2a82,inset 0 0 0 7px #332069,inset 0 0 0 8px #271650;
   --epg-ring-thin:inset 0 0 0 1px #7c5cff,inset 0 0 0 2px #6348cd,inset 0 0 0 3px #4b349b,inset 0 0 0 4px #332069;
   --epg-ring-btn:inset 0 0 0 1px #b9a6ff,inset 0 0 0 2px #141414;
-  /* soft shadows rather than a hard eight-way outline — calmer under the gradients */
+  /* soft shadows rather than a hard eight-way outline, calmer under the gradients */
   --epg-ws-l:0 2px 7px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);
   --epg-ws-m:0 1px 4px rgba(0,0,0,.8),0 0 1px rgba(0,0,0,.9);
   --epg-ws-s:0 1px 2px rgba(0,0,0,.7);

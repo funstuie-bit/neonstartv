@@ -1,8 +1,6 @@
 # Deploy
 
-NeonStarTV deploys as a static site. There is no application server, database
-or background process to run: `dist/` is a directory of HTML, CSS, JavaScript,
-fonts and JSON that any static host can serve as-is.
+NeonStarTV deploys as a plain static site. There's no application server, database or background process to manage: `dist/` is just a folder of HTML, CSS, JavaScript, fonts and JSON that any static host can serve as-is.
 
 ## Build the tree
 
@@ -11,19 +9,17 @@ make publish   # bake data/
 make dist      # assemble dist/
 ```
 
-`dist/` then contains the client at its root, plus `assets/` and `data/`.
+`dist/` contains the client at its root, plus `assets/` and `data/`.
 
 ## Copy it anywhere
 
-Upload or sync the contents of `dist/` to your host. Common options:
+Upload or sync `dist/` to your host. Common options:
 
-* **Object storage / CDN** — sync `dist/` to a bucket and map a domain to it.
-  Set the default document to `index.html`.
-* **A web server** (nginx, Apache, Caddy) — point a document root at `dist/`.
-* **A local directory** — for testing, serve it with the bundled server:
-  `python3 serve.py --dir dist --port 8899`.
+* **Object storage / CDN:** sync `dist/` to a bucket and map a domain to it, with `index.html` as the default document.
+* **Web server (nginx, Apache, Caddy):** point a document root at `dist/`.
+* **Local directory:** for testing or LAN use, run the bundled server with `python3 serve.py --dir dist --port 8899`.
 
-You can also rsync it to a remote host:
+Or rsync it straight to a remote box:
 
 ```sh
 rsync -a --delete dist/ user@example.com:/var/www/neonstartv/
@@ -31,49 +27,29 @@ rsync -a --delete dist/ user@example.com:/var/www/neonstartv/
 
 ## The clock
 
-The client syncs its clock to the **`Date` response header** sent by whatever
-serves the site. That header is the single source of truth for "now", so:
+The client syncs its clock to the **`Date` response header** sent by whatever serves the site. That header is the single source of truth for "now", so:
 
-* Make sure your host emits an accurate `Date` header on responses (nearly all
-  HTTP servers do by default).
-* If you front the site with a cache, ensure responses still carry a correct
-  `Date` — a stale cached `Date` will drift the guide.
-* The bundled `serve.py` always sends a `Date` computed at response time.
+* Make sure your host emits an accurate `Date` header (nearly all HTTP servers do by default).
+* If you put a cache in front of the site, make sure responses still carry a current `Date`, otherwise the guide will drift.
+* The bundled `serve.py` always computes `Date` at response time.
 
 ## Range requests
 
-If you serve any media from the host itself (for example, locally placed
-`.mp4` files), the host should support HTTP `Range` requests so the player can
-seek. The bundled `serve.py` does this. CDNs and mainstream web servers handle
-ranges by default; verify if in doubt. Media referenced from archive.org is
-fetched from archive.org and does not depend on your host's range support.
+If you serve media from the host itself (like the bundled bumper MP3s or locally placed `.mp4` files), the host needs HTTP `Range` support so browsers can seek. The bundled `serve.py`, CDNs and mainstream web servers handle ranges by default. Video streamed from archive.org comes straight from archive.org and doesn't rely on your host's range support.
 
 ## Content types
 
-Serve `.json` as `application/json`, `.js` as `text/javascript`, `.woff2` as
-`font/woff2` and `.mp4`/`.m4v` as `video/mp4`. The bundled server maps these
-explicitly. Most hosts infer them correctly from the file extension.
+Serve `.json` as `application/json`, `.js` as `text/javascript`, `.woff2` as `font/woff2`, `.webmanifest` as `application/manifest+json`, and `.mp4`/`.m4v` as `video/mp4`. `serve.py` maps these explicitly, and most web servers infer them from the extension.
 
 ## Caching and updates
 
-Generated data lives under `data/`. When you re-run `make publish` and
-re-deploy, update the whole `dist/` tree together so the lineup, manifests and
-details stay consistent. Avoid long-lived caching of `data/lineup.json`, or
-clients may act on a stale lineup — either give it a short cache lifetime or
-version the URL. The bundled `serve.py` emits `Cache-Control: no-cache` with
-`ETag` / `Last-Modified` (`304 Not Modified`) and on-the-fly `gzip` for
-HTML/CSS/JS/JSON assets, streams large files in 64 KiB chunks, and silences
-abrupt client disconnect tracebacks.
+Generated data lives under `data/`. When you re-run `make publish` and re-deploy, update the whole `dist/` tree together so `lineup.json`, manifests and details stay in sync. Don't put long-lived caching on `data/lineup.json`, or browsers will stick to an old schedule. The bundled `serve.py` sends `Cache-Control: no-cache` with `ETag` / `Last-Modified` (`304 Not Modified`) and on-the-fly `gzip` for HTML/CSS/JS/JSON assets, streams large files in 64 KiB chunks, blocks symlinks that escape the document root, and ignores noisy client-disconnect tracebacks.
 
-For unattended or periodic bakes, pass `--query-ttl` and `--cache-ttl` (and
-optionally `--prune-cache`) to `publish/build.py` so cached search pages and
-item metadata expire on schedule instead of pinning old archive.org responses
-indefinitely. Use `make check-media` to probe baked archive.org URLs for dead
-links.
+For unattended or periodic bakes, pass `--query-ttl` and `--cache-ttl` (and optionally `--prune-cache`) to `publish/build.py` so cached search pages and item metadata expire on schedule instead of keeping old archive.org responses forever. Run `make check-media` to probe baked archive.org URLs for dead links.
 
 ## Client configuration
 
-Everything deployment-specific is in one object at the top of `client/app.js`:
+Deployment-specific settings sit in one `CONFIG` object at the top of `client/app.js`:
 
 ```js
 const CONFIG = {
@@ -86,7 +62,4 @@ const CONFIG = {
 };
 ```
 
-All paths in the client are relative, so the site also works from a subdirectory
-(for example `https://example.com/neonstar/`) without changes — as long as the
-host serves `/neonstar/index.html` for that URL. `data/lineup.json` may also carry
-its own `audioBase`, which takes precedence over `CONFIG.audioBase`.
+All paths in the client are relative, so it also works from a subdirectory (e.g. `https://example.com/neonstar/`) without edits, as long as the host serves `/neonstar/index.html`. If `data/lineup.json` specifies `audioBase`, that overrides `CONFIG.audioBase`.

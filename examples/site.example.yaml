@@ -1,4 +1,4 @@
-# NeonStarTV — example site configuration.
+# NeonStarTV example site configuration.
 #
 # Copy this file to `site.yaml` at the repository root, edit any fields you
 # want to change, then run `make publish && make dist`.

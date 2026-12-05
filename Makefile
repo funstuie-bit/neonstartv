@@ -1,4 +1,4 @@
-# NeonStarTV — build, package and serve.
+# NeonStarTV: build, package and serve.
 # Plain `make` on macOS works; all recipes use stdlib Python and coreutils.
 
 PYTHON        ?= python3

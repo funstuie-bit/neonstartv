@@ -4,15 +4,15 @@
 Turns an archive.org item (or a search query) into one channel YAML file that
 ``publish/build.py`` can bake, without anyone hand-writing YAML:
 
-* ``--from <url|identifier>`` — fetch the item's metadata and write a channel.
+* ``--from <url|identifier>``: fetch the item's metadata and write a channel.
   If the upload holds more than one playable video file the channel is written
   with ``expand_files: true`` so every recording becomes its own programme.
   The default channel name is the item's own ``metadata.title`` when that is
   usable (cleaned by ``build.clean_title``, upper-cased, capped at 60 chars);
   otherwise the prettified identifier is used and a hint is printed.
-* ``--from-query '<query>'``  — write a query channel instead.
-* ``--check``                 — validate every channel file under ``--channels``.
-* ``--list``                  — print the channels it finds.
+* ``--from-query '<query>'``:  write a query channel instead.
+* ``--check``:                 validate every channel file under ``--channels``.
+* ``--list``:                  print the channels it finds.
 
 Generated files carry a pixel logomark (picked by a hash of the channel id, so
 it is stable run to run) and a small pool of generic bumper copy that mentions

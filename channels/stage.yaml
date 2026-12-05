@@ -3,7 +3,7 @@ name: STAGE
 number: 33
 color: "#FFAA33"
 family: concerts
-description: "Full concert films and complete live sets, from the Hollywood Bowl to Glastonbury — one stage, no support acts."
+description: "Full concert films and complete live sets, from the Hollywood Bowl to Glastonbury. One stage, no support acts."
 logomark:
   type: pixel
   rows:
