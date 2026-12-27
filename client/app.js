@@ -544,32 +544,30 @@
     const chDur = slidesMs(seg.channelBump.slides);
     const gapStart = INTRO_MS + chDur;
     const platStart = gapStart + BLACK_MS + GAP_MS + MID_MS;
-    if (tMs < INTRO_MS) return { phase: "intro" };
+    if (tMs < INTRO_MS) return { phase: "intro", endMs: INTRO_MS };
     if (tMs < gapStart) {
       let a = INTRO_MS;
       for (const s of seg.channelBump.slides) {
         const d = slideMs(s.text);
-        if (tMs < a + d) return { phase: "channel", text: s.text, progress: (tMs - a) / d };
+        if (tMs < a + d) return { phase: "channel", text: s.text, endMs: a + d, progress: (tMs - a) / d };
         a += d;
       }
     }
-    if (tMs < platStart) return { phase: "black" };
+    if (tMs < platStart) return { phase: "black", endMs: platStart };
     let a = platStart;
     for (const s of seg.platformBump.slides) {
       const d = slideMs(s.text);
-      if (tMs < a + d) return { phase: "platform", text: s.text, progress: (tMs - a) / d };
+      if (tMs < a + d) return { phase: "platform", text: s.text, endMs: a + d, progress: (tMs - a) / d };
       a += d;
     }
-    return { phase: "tail" };
+    return { phase: "tail", endMs: seg.durationMs };
   }
 
-  function renderBreak(seg, pos) {
+  function renderBreak(seg, pos, ph) {
     const card = $("#bumpCard"), upCard = $("#upNextCard");
     if (!seg) { card.hidden = true; upCard.hidden = true; return; }
     if (seg.type === "bump") {
       upCard.hidden = true; card.hidden = false;
-      const tMs = contentMs() - pos.startMs;
-      const ph = bumpPhase(seg, tMs);
       const text = $("#bumpText"), credit = $("#bumpCredit");
       if (ph.phase === "intro" || ph.phase === "black" || ph.phase === "tail") {
         text.innerHTML = "PLEASE STAND BY";
@@ -594,8 +592,7 @@
     }
   }
 
-  function audioForSegment(seg, pos) {
-    const tMs = contentMs() - pos.startMs;
+  function audioForSegment(seg, ph) {
     if (seg.type === "up-next" && seg.sting) {
       const key = `${tuned ? tuned.id : ""}:up:${seg.breakIndex}`;
       if (activeAudioKey === key) return;
@@ -604,10 +601,10 @@
       return;
     }
     if (seg.type !== "bump") return stopAudio();
-    const ph = bumpPhase(seg, tMs);
     const channelTrack = seg.channelAudio || seg.platformAudio;
     const key = `${tuned ? tuned.id : ""}:bump:${seg.breakIndex}:${ph.phase}`;
     if (activeAudioKey === key) return;
+    if (activeAudioKey) stopAudio();
     if (ph.phase === "channel" && channelTrack) {
       activeAudioKey = key;
       playTrack(audioA, channelTrack, channelTrack.startOffset || 0, seg.durationMs);
@@ -721,7 +718,10 @@
     tryRecoverMedia(tuned, seg.item);
   });
 
+  let transitionTimer;
+
   function setMode(next) {
+    clearTimeout(transitionTimer);
     mode = next;
     $("#standby").classList.toggle("open", mode === "standby");
     $("#playBtn").textContent = mode === "paused" ? "PLAY" : "PAUSE";
@@ -760,7 +760,17 @@
     }
 
     const seg = pos.seg;
+    const phase = seg.type === "bump" ? bumpPhase(seg, t - pos.startMs) : null;
+    // The regular sync handles drift. Wake once for a boundary it would miss,
+    // then read the content clock again in case playback or the tab was held up.
+    clearTimeout(transitionTimer);
+    const end = pos.startMs + (phase ? phase.endMs : seg.durationMs);
+    if (end > t && end - t < SYNC_MS) {
+      transitionTimer = setTimeout(applyPosition, Math.max(1, end - contentMs()));
+    }
+
     if (seg.type === "video") {
+      if (activeAudioKey) stopAudio();
       renderBreak(null);
       const it = seg.item;
       const key = `${tuned.id}/${it.id}`;
@@ -783,8 +793,8 @@
       }
     } else {
       video.pause();
-      renderBreak(seg, pos);
-      audioForSegment(seg, pos);
+      renderBreak(seg, pos, phase);
+      audioForSegment(seg, phase);
     }
     renderInfo(pos);
   }
