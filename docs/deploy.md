@@ -11,6 +11,12 @@ make dist      # assemble dist/
 
 `dist/` contains the client at its root, plus `assets/` and `data/`.
 
+`make dist` packs the current manifests, shared platform data and site settings into the
+`startup` field of `dist/data/lineup.json`. The browser loads the guide in one request
+and fetches programme details when a channel is selected. The original files remain
+available for older clients. If a lineup lacks packed documents, the client loads
+them individually. Run `make dist` after changing any baked data so the copies agree.
+
 ## Copy it anywhere
 
 Upload or sync `dist/` to your host. Common options:
@@ -32,6 +38,10 @@ The client syncs its clock to the **`Date` response header** sent by whatever se
 * Make sure your host emits an accurate `Date` header (nearly all HTTP servers do by default).
 * If you put a cache in front of the site, make sure responses still carry a current `Date`, otherwise the guide will drift.
 * The bundled `serve.py` always computes `Date` at response time.
+
+While loading the lineup, the client sends three parallel `HEAD` requests to
+`clockPath` and uses the fastest valid sample. Each probe times out after 2.5 seconds.
+If none returns a usable date, the guide uses the device clock.
 
 ## Range requests
 

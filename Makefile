@@ -55,6 +55,7 @@ dist:
 	cp -R client/. "$$DIST/"
 	cp -R assets/. "$$DIST/assets/"
 	cp -R "$$OUT/." "$$DIST/data/"
+	$(PYTHON) publish/bundle.py "$$DIST/data"
 
 # Serve the built tree locally.
 serve:

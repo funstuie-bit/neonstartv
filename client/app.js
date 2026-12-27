@@ -22,6 +22,7 @@
   const NS = "http://www.w3.org/2000/svg";
 
   const DEADBAND_MS = 2000;
+  const CLOCK_TIMEOUT_MS = 2500;
   const SYNC_MS = 10_000;
   const DRIFT_MS = 1000;
   const GRID_MS = 15_000;
@@ -34,19 +35,26 @@
   const nowSec = () => Date.now() / 1000 + offsetSec;
   const nowMs = () => Math.round(nowSec() * 1000);
 
-  async function probe() {
-    const t0 = Date.now();
-    const res = await fetch(`${location.origin}${CONFIG.clockPath}${t0}`, { cache: "no-store" });
-    const t1 = Date.now();
-    const date = res.headers.get("date");
-    if (!date) return null;
-    const ms = new Date(date).getTime();
-    if (!Number.isFinite(ms)) return null;
-    return { rtt: t1 - t0, skewMs: ms - (t0 + (t1 - t0) / 2) };
+  async function probe(index) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CLOCK_TIMEOUT_MS);
+    try {
+      const t0 = Date.now();
+      const res = await fetch(`${location.origin}${CONFIG.clockPath}${t0}-${index}`, {
+        method: "HEAD", cache: "no-store", signal: controller.signal,
+      });
+      const t1 = Date.now();
+      const ms = Date.parse(res.headers.get("date"));
+      if (!Number.isFinite(ms)) return null;
+      return { rtt: t1 - t0, skewMs: ms - (t0 + (t1 - t0) / 2) };
+    } catch (_) {
+      return null; // The guide can run on local time if the server clock is unreachable.
+    } finally {
+      clearTimeout(timer);
+    }
   }
   async function syncClock() {
-    const samples = [];
-    for (let i = 0; i < 3; i++) { const s = await probe(); if (s) samples.push(s); }
+    const samples = (await Promise.all([0, 1, 2].map(probe))).filter(Boolean);
     if (!samples.length) return false;
     samples.sort((a, b) => a.rtt - b.rtt);
     const best = samples[0];
@@ -284,17 +292,20 @@
     if (typeof lineup.audioBase === "string" && lineup.audioBase) audioBase = lineup.audioBase;
     const debug = /(^|&)debug(=|&|$)/.test(location.search.replace(/^\?/, ""));
 
+    // make dist packs active documents by path. Older builds fetch them separately.
+    const startup = lineup.startup || {};
+    const load = (path) => startup[path] ?? fetchDataJson(path);
     const [siteDoc, manifests] = await Promise.all([
-      fetchDataJson("site.json"),
+      load("site.json"),
       Promise.all(lineup.channels.map((ch) => {
         const ptr = ch.versions && ch.versions[0];
-        return ptr && ptr.manifest ? fetchDataJson(ptr.manifest) : Promise.resolve(null);
+        return ptr && ptr.manifest ? load(ptr.manifest) : Promise.resolve(null);
       })),
     ]);
     applySite(siteDoc);
 
     const platformPaths = [...new Set(manifests.map((m) => m && m.platform).filter(Boolean))];
-    const platformDocs = await Promise.all(platformPaths.map((p) => fetchDataJson(p)));
+    const platformDocs = await Promise.all(platformPaths.map(load));
     const platformCache = new Map();
     platformPaths.forEach((p, idx) => platformCache.set(p, platformDocs[idx]));
 
@@ -1578,6 +1589,7 @@
   /* ================================================================= boot */
 
   function tuneIn() {
+    if (!tuned) return;
     shiftMs = 0; heldAtMs = null;
     setMode("playing");
     applyPosition();
@@ -1758,12 +1770,18 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") applyPosition(); });
 
   (async () => {
-    await loadData();
-    await syncClock();
+    await Promise.all([loadData(), syncClock()]);
     const visible = channels.filter((c) => !c.hidden);
     $("#sbLeft").textContent = `${visible.length} CHANNELS · ${SITE.sourceLabel}`;
     $("#stChannels").textContent = String(visible.length);
     $("#stHours").textContent = Math.round(visible.reduce((a, c) => a + (c.stats.videoSeconds || 0), 0) / 3600).toLocaleString();
+    if (!visible.length) {
+      setMode("standby");
+      $("#tuneBtn").disabled = true;
+      $(".standby-hint").firstChild.textContent = "";
+      $("#standbyNote").textContent = "No channels available. Reload to try again.";
+      return;
+    }
     buildDirectory();
     renderGrid();
     applySkinUI();
