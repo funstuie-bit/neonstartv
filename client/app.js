@@ -838,7 +838,7 @@
     history.replaceState(null, "", `#${ch.id}`);
     document.title = `${chLabel(ch.num)} ${ch.name} | ${SITE.name.toUpperCase()}`;
     $("#standbyNote").textContent = `selected channel: ${chLabel(ch.num)} ${ch.name}`;
-    renderGrid(true);
+    selectGridChannel(ch.id);
     if (mode === "playing") applyPosition(); else renderInfo(positionAt(ch.version, contentMs()));
     updateFavUI();
     if (mode !== "standby") showOsd();
@@ -880,7 +880,31 @@
 
   /* =========================================================== guides/grid */
 
-  function renderGrid(revealActive = false) {
+  let gridRefreshAt = 0;
+
+  function selectGridChannel(id) {
+    // Search can match a programme on a channel outside the visible results.
+    // Refresh those results, and any guide whose current segment has changed.
+    if (searchQuery.trim() || nowMs() >= gridRefreshAt) renderGrid();
+
+    const grid = $("#tvGrid");
+    const previous = grid.querySelector(".grid-row.active");
+    const row = grid.querySelector(`.grid-row[data-channel="${CSS.escape(id)}"]`);
+    if (previous !== row) {
+      if (previous) previous.classList.remove("active");
+      if (row) row.classList.add("active");
+    }
+    if (!row) return; // channel hidden by a filter
+
+    const headH = grid.querySelector(".grid-time-header").offsetHeight;
+    const rect = row.getBoundingClientRect();
+    const top = rect.top - grid.getBoundingClientRect().top;
+    if (top < headH || top + rect.height > grid.clientHeight) {
+      grid.scrollTop = Math.max(0, grid.scrollTop + top - headH);
+    }
+  }
+
+  function renderGrid() {
     const grid = $("#tvGrid");
     const stage = document.querySelector(".stage");
     // Replacing the rows briefly empties the scroller, which clamps scrollTop to
@@ -891,6 +915,7 @@
     grid.style.height = "";
     if (stage) stage.style.height = "";
     const now = nowMs();
+    gridRefreshAt = now + GRID_MS;
     const from = now - WINDOW_BACK_MS, to = now + WINDOW_FWD_MS;
     const span = to - from;
 
@@ -959,7 +984,10 @@
         if (px < PAD_FLOOR) cls += " grid-program--sliver";
         else if (px < MICRO) cls += " grid-program--micro";
         else if (px < TIGHT) cls += " grid-program--tight";
-        if (kind === "video" && now >= b.startMs && now < b.endMs) cls += " current";
+        if (now >= b.startMs && now < b.endMs) {
+          gridRefreshAt = Math.min(gridRefreshAt, b.endMs);
+          if (kind === "video") cls += " current";
+        }
         cell.className = cls;
         cell.style.left = `${((s - from) / span) * 100}%`;
         cell.style.width = `${pctW}%`;
@@ -1004,12 +1032,11 @@
     // against the status bar. Snap the height to a multiple of the real rendered
     // row height (minus the sticky time header) and let the stage above take the
     // leftover, since it grows from a fixed flex-basis.
-    let headH = 0;
     if (rows.length && window.innerWidth > 1100) {
       const firstRow = grid.querySelector(".grid-row");
       // Offset of the first row inside the scroller, i.e. what the sticky
       // time header actually occupies in flow (its rect can overhang).
-      headH = firstRow
+      const headH = firstRow
         ? Math.round(firstRow.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop)
         : 0;
       const ROW_H = firstRow ? Math.round(firstRow.getBoundingClientRect().height) : 56;
@@ -1023,18 +1050,7 @@
       }
     }
 
-    // Restore the reading position after the rebuild, then bring the tuned
-    // channel into view when the change came from the dial rather than the
-    // periodic refresh.
     grid.scrollTop = keepTop;
-    const activeRow = revealActive ? grid.querySelector(".grid-row.active") : null;
-    if (activeRow) {
-      const rowTop = activeRow.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop;
-      const rowBottom = rowTop + activeRow.getBoundingClientRect().height;
-      if (rowTop < grid.scrollTop + headH || rowBottom > grid.scrollTop + grid.clientHeight) {
-        grid.scrollTop = Math.max(0, rowTop - headH);
-      }
-    }
   }
 
   function renderInfo(pos) {
@@ -1344,6 +1360,7 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", skin === "neon" ? "#1C0A57" : "#0a1628");
     applySkinUI();
+    gridRefreshAt = 0;
   }
 
   function openOverlay(name) {
