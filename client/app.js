@@ -738,8 +738,9 @@
   }
 
   video.addEventListener("error", () => {
-    if (mode !== "playing" || !currentLoad || !video.error) return;
-    if (video.error.code === MediaError.MEDIA_ERR_ABORTED) return;
+    if (!currentLoad || !video.error || video.error.code === MediaError.MEDIA_ERR_ABORTED) return;
+    // A failed source cannot resume. Wait for Play before loading it again.
+    if (mode === "paused") { clearLoad(); return; }
     clearTimeout(tuningTimer);
     showTuning(true);
     tryRecoverMedia(tuned, currentLoad);
