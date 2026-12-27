@@ -20,6 +20,10 @@ the packed file cannot be written, the build warns and keeps the original lineup
 The browser retries the lineup once on a broken transfer, invalid JSON or a server
 error. Run `make dist` after changing any baked data so the copies agree.
 
+Use `make dist PACK_GUIDE=0` to keep the original lineup byte-for-byte if your host
+limits file size or you want to cache channel updates independently. The browser
+will fetch each manifest separately. Packing is enabled by default.
+
 ## Copy it anywhere
 
 Upload or sync `dist/` to your host. Common options:
