@@ -69,6 +69,29 @@ async function bench(copies) {
 if (process.argv[2] === "--bench") {
   bench(Number(process.argv[3] || 1));
 } else {
+  // Captured from 1a30782 before indexing. These fixed expectations also
+  // catch errors in the timing and seed helpers shared by both paths.
+  test("original schedule across thousands of laps and differing bumper pools", () => {
+    const v = { ...version(), channelId: "test-✓",
+      platformBumps: [...bumps, { id: "third", slides: [{ text: "x".repeat(80) }] }] };
+    for (const [sec, ...expected] of [
+      // seconds from anchor, lap, start delta ms, length ms, segment, offset s,
+      // first channel/platform bumper IDs and audio offsets
+      [864000, 6134, 863891240, 139090, 4, 26.115, "short", "third", 51, 59],
+      [-864000, -6132, -864068710, 142245, 3, 2.51, "short", "third", 48, 38],
+      [29.999, 0, 0, 99245, 0, 29.999, "short", "short", 24, 24],
+      [30, 0, 0, 99245, 1, 0, "short", "short", 24, 24],
+      [1454, 10, 1359080, 139090, 4, 8.63, "long", "third", 23, 18],
+      [40000, 283, 39893665, 142490, 4, 20.045, "short", "long", 24, 27],
+      [-600, -5, -712695, 146380, 4, 26.16, "long", "long", 49, 49],
+    ]) {
+      const { cycle, index, offsetSec } = app.positionAt(v, v.epochMs + sec * 1000);
+      const b = cycle.segs.find(s => s.type === "bump");
+      assert.deepEqual([cycle.lap, cycle.startMs - v.epochMs, cycle.lengthMs, index, offsetSec,
+        b.channelBump.id, b.platformBump.id, b.channelAudio.startOffset, b.platformAudio.startOffset],
+        expected, `seek to ${sec}s`);
+    }
+  });
   test("seeded breaks, partial first lap, rewind and cache eviction", () => verify(version()));
   test("no active bumpers", () => verify({ ...version(), bumps: [bumps[1]] }));
   test("seasonal breaks across midnight", () => verify({ ...version(),
