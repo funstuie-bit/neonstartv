@@ -29,7 +29,7 @@ cd neonstartv
 make dist && make serve     # open http://127.0.0.1:8899/
 ```
 
-`data/` is already baked, so `make dist` just copies the static files into `dist/`. Nothing gets fetched during the build and `archive.org` is only hit when you actually tune into a channel. To host it permanently, copy `dist/` onto any static server (nginx, Caddy, Cloudflare Pages, S3/R2, Netlify, whatever you already run). See [`docs/deploy.md`](docs/deploy.md).
+`data/` is already baked, so `make dist` copies the static files into `dist/` and packs the guide into one JSON response. Nothing gets fetched during the build and `archive.org` is only hit when you actually tune into a channel. To host it permanently, copy `dist/` onto any static server (nginx, Caddy, Cloudflare Pages, S3/R2, Netlify, whatever you already run). See [`docs/deploy.md`](docs/deploy.md).
 
 ### 2. Use it as a starting point (rebrand, edit, or build your own)
 
