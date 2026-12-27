@@ -7,6 +7,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -109,6 +110,43 @@ class ServeHeadersTest(unittest.TestCase):
         png_res, _ = self._get("/assets/logo.png", {"Accept-Encoding": "gzip"})
         self.assertEqual(png_res.status, 200)
         self.assertIsNone(png_res.getheader("Content-Encoding"))
+
+    def test_gzip_reuse_and_replacement_with_identical_metadata(self):
+        headers = {"Accept-Encoding": "gzip"}
+        path = os.path.join(self.root, "app.js")
+        self._write("app.js", b"A" * 512)
+        original = os.stat(path)
+        with mock.patch.object(gzip, "compress", wraps=gzip.compress) as compress:
+            _, body = self._get("/app.js", headers)
+            head, empty = self._get("/app.js", headers, method="HEAD")
+            self.assertEqual(head.getheader("Content-Length"), str(len(body)))
+            self.assertEqual(empty, b"")
+            self.assertEqual(self._get("/app.js?reload", headers)[1], body)
+            self.assertEqual(compress.call_count, 1)
+
+            partial, piece = self._get("/app.js", dict(headers, Range="bytes=1-3"))
+            self.assertEqual(partial.status, 206)
+            self.assertEqual(piece, b"AAA")
+            self.assertIsNone(partial.getheader("Content-Encoding"))
+            self.assertEqual(self._get("/app.js")[1], b"A" * 512)
+
+            self._write("new.js", b"B" * 512)
+            os.utime(os.path.join(self.root, "new.js"), ns=(original.st_atime_ns, original.st_mtime_ns))
+            os.replace(os.path.join(self.root, "new.js"), path)
+            _, updated = self._get("/app.js", headers)
+            self.assertEqual(gzip.decompress(updated), b"B" * 512)
+            self.assertEqual(compress.call_count, 2)
+            os.remove(path)
+            self.assertEqual(self._get("/app.js", headers)[0].status, 404)
+
+    def test_gzip_large_guide_does_not_evict_small_assets(self):
+        small = b"s" * 1024
+        large = b"l" * (512 * 1024)
+        oversized = b"x" * (8 * 1024 * 1024 + 1)
+        with mock.patch.object(gzip, "compress", wraps=gzip.compress) as compress:
+            for data in (small, large, oversized, small, large, oversized):
+                self.assertEqual(gzip.decompress(self.server.gzip_payload(data)), data)
+            self.assertEqual(compress.call_count, 4)
 
     def test_chunked_streaming_for_large_files(self):
         res, body = self._get("/big.bin")

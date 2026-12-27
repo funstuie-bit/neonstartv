@@ -20,6 +20,7 @@ import re
 import socket
 import sys
 from datetime import datetime, timezone
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
@@ -134,6 +135,10 @@ def _not_modified_since(header, mtime):
     if since.tzinfo is None:
         since = since.replace(tzinfo=timezone.utc)
     return int(mtime) <= int(since.timestamp())
+
+
+def _compress(data):
+    return gzip.compress(data, compresslevel=6)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -288,7 +293,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with open(absolute, "rb") as fh:
                 if rng is None and use_gzip:
-                    payload = gzip.compress(fh.read(), compresslevel=6)
+                    payload = self.server.gzip_payload(fh.read())
                     extra = [
                         ("Content-Length", str(len(payload))),
                         ("Content-Encoding", "gzip"),
@@ -352,7 +357,20 @@ class Server(ThreadingHTTPServer):
 
     def __init__(self, address, root):
         self.root = root
+        # Cache by the actual bytes, so permissions, symlink swaps and rewrites
+        # with identical size and mtime still follow the normal read path.
+        self._small_gzip = lru_cache(maxsize=16)(_compress)
+        self._large_gzip = lru_cache(maxsize=1)(_compress)
         super().__init__(address, Handler)
+
+    def gzip_payload(self, data):
+        # Retain at most 4 MiB of small inputs and one guide up to 8 MiB,
+        # plus their compressed outputs. Larger responses bypass both caches.
+        if len(data) <= 256 * 1024:
+            return self._small_gzip(data)
+        if len(data) <= 8 * 1024 * 1024:
+            return self._large_gzip(data)
+        return _compress(data)
 
     def handle_error(self, request, client_address):
         # Browsers routinely cancel Range/fetch connections on channel switches;
