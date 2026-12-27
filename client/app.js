@@ -998,6 +998,7 @@
     const MICRO = 44;
     const TIGHT = 84;
 
+    guideTime = now;
     const rows = channels.filter((c) => !c.hidden && (!favOnly || favs.has(c.id)) && channelMatchesSearch(c, searchQuery, now));
     for (const ch of rows) {
       const row = document.createElement("div");
@@ -1293,6 +1294,7 @@
     const grid = $("#ov-directory .directory-grid");
     grid.replaceChildren();
     const now = nowMs();
+    directoryTime = now;
     let count = 0;
     for (const ch of channels) {
       if (ch.hidden) continue;
@@ -1303,6 +1305,7 @@
       const it = pos.seg.type === "video" ? pos.seg.item : null;
       const card = document.createElement("div");
       card.className = "directory-card";
+      card.dataset.channel = ch.id;
       const head = document.createElement("div");
       head.className = "directory-card-head";
       head.innerHTML = `<span class="directory-card-num">${pad2(ch.num)}</span>`;
@@ -1334,12 +1337,38 @@
     }
   }
 
+  let guideTime = 0, directoryTime = 0;
+
+  // A narrower text query can only remove results. Channel numbers match
+  // exactly and a new programme can add matches, so check both cases first.
+  function narrowSearch(previous) {
+    const q = searchQuery.trim().toLowerCase();
+    if (favOnly || dirFamily !== "all" || !q || /^\d+$/.test(q) || !q.includes(previous)) return false;
+    const now = nowMs(), since = Math.min(guideTime, directoryTime);
+    if (now < Math.max(guideTime, directoryTime) || now - since >= GRID_MS) return false;
+    const matches = new Set();
+    for (const ch of channels) {
+      if (ch.hidden || !channelMatchesSearch(ch, q, now)) continue;
+      if (positionAt(ch.version, now).startMs > since) return false;
+      matches.add(ch.id);
+    }
+    if (!matches.size) return false;
+    const grid = $("#tvGrid"), top = grid.scrollTop;
+    for (const el of document.querySelectorAll(".grid-row, .directory-card")) {
+      if (!matches.has(el.dataset.channel)) el.remove();
+    }
+    grid.scrollTop = top;
+    return true;
+  }
+
   function setSearch(text) {
+    const previous = searchQuery.trim().toLowerCase();
     searchQuery = String(text || "");
     const input = $("#channelSearch");
     if (input && input.value !== searchQuery) input.value = searchQuery;
     const clearBtn = $("#searchClear");
     if (clearBtn) clearBtn.hidden = !searchQuery;
+    if (narrowSearch(previous)) return;
     renderGrid();
     buildDirectory();
   }
@@ -1413,6 +1442,7 @@
   }
   function setSkin(skin, persist = true) {
     const root = document.documentElement;
+    guideTime = 0;
     root.setAttribute("data-skin", skin);
     root.classList.toggle("theme-neon", skin === "neon");
     if (persist) { try { localStorage.setItem(CONFIG.storagePrefix + "skin", skin); } catch (_) {} }
