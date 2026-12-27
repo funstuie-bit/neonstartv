@@ -167,10 +167,14 @@
   const CYCLE_GUARD = 100_000;
   const slideMs = (text) => Math.max(SLIDE_MIN, SLIDE_BASE + String(text).length * SLIDE_PER_CHAR);
   const slidesMs = (slides) => (slides || []).reduce((a, s) => a + slideMs(s.text), 0);
-  const BREAK_FIXED_MS = INTRO_MS + 2 * BLACK_MS + 2 * GAP_MS + MID_MS;
-  const bumpMs = (ch, plat) => BREAK_FIXED_MS + slidesMs(ch.slides) + slidesMs(plat.slides);
-  const breakSeed = (id, i, seed) => `${id}-break-${i}-${seed}`;
-  const bumpIndex = (hash, count) => Math.floor(mulberry(hash)() * count);
+  const videoMs = (it) => it.seconds * 1000;
+  const bumpMs = (channelMs, platformMs) =>
+    INTRO_MS + channelMs + BLACK_MS + GAP_MS + MID_MS + platformMs + GAP_MS + BLACK_MS;
+  const PLATFORM_ID = "neonstar";
+  const lapSeed = (v, lap) => `${v.v}.${lap}`;
+  const breakHash = (id, i, prefix = "") => hash32(`${id}-break-${i}-${prefix}`);
+  const drawBump = (pool, prefixHash, suffix) =>
+    pool[Math.floor(mulberry(hash32(suffix, prefixHash))() * pool.length)];
 
   function inDateRange(range, t) {
     if (!Array.isArray(range) || range.length !== 2) return false;
@@ -192,7 +196,7 @@
       ? live.filter((b) => !b.date_range || inDateRange(b.date_range, seasonMs))
       : yearRound;
     if (!pool.length) return null;
-    return pool[bumpIndex(hash32(breakSeed(channelId, breakIndex, seed)), pool.length)];
+    return drawBump(pool, breakHash(channelId, breakIndex), String(seed));
   }
   function pickAudio(audio, bumpId, breakIndex, seed) {
     if (!audio || !audio.length) return null;
@@ -208,16 +212,17 @@
   // expand a list of programmes into a timeline of segments (video / bump / up-next)
   function expand(items, ctx) {
     const { channelBumps, platformBumps, channelAudio, platformAudio, channelId, seed, block, firstIndex, cycleStartMs, seasonAtMs } = ctx;
-    const plain = () => items.map((it) => ({ type: "video", item: it, durationMs: it.seconds * 1000 }));
+    const plain = () => items.map((it) => ({ type: "video", item: it, durationMs: videoMs(it) }));
     if (!channelBumps || !channelBumps.length || !platformBumps || !platformBumps.length) return plain();
 
     const out = [];
     let cursor = cycleStartMs || 0, sinceBlock = 0, cardIndex = 0;
     items.forEach((it, g) => {
       const breakIndex = firstIndex + g;
-      out.push({ type: "video", item: it, durationMs: it.seconds * 1000 });
-      cursor += it.seconds * 1000;
-      sinceBlock += it.seconds * 1000;
+      const videoDuration = videoMs(it);
+      out.push({ type: "video", item: it, durationMs: videoDuration });
+      cursor += videoDuration;
+      sinceBlock += videoDuration;
       if (block && g < items.length - 1 && sinceBlock < block.lengthMs) {
         const sting = pickSting(block.stings, breakIndex, channelId, seed);
         const dur = sting ? sting.lengthMs : block.cardMs;
@@ -228,16 +233,17 @@
       sinceBlock = 0;
       const season = seasonAtMs == null ? cursor : seasonAtMs;
       const cb = pickBump(channelBumps, breakIndex, channelId, seed, season);
-      const pb = pickBump(platformBumps, breakIndex, "neonstar", seed, season);
+      const pb = pickBump(platformBumps, breakIndex, PLATFORM_ID, seed, season);
       if (cb && pb) {
+        const dur = bumpMs(slidesMs(cb.slides), slidesMs(pb.slides));
         out.push({
           type: "bump", breakIndex,
           channelBump: cb, platformBump: pb,
           channelAudio: pickAudio(channelAudio || [], cb.id, breakIndex, seed),
           platformAudio: pickAudio(platformAudio || [], pb.id, breakIndex, seed),
-          durationMs: bumpMs(cb, pb),
+          durationMs: dur,
         });
-        cursor += bumpMs(cb, pb);
+        cursor += dur;
       }
     });
     return out;
@@ -338,7 +344,7 @@
     return expand(firstIndex ? v.items.slice(firstIndex) : v.items, {
       channelBumps: v.bumps, platformBumps: v.platformBumps,
       channelAudio: v.audio, platformAudio: v.platformAudio,
-      channelId: v.channelId, seed: `${v.v}.${lap}`, block: v.block,
+      channelId: v.channelId, seed: lapSeed(v, lap), block: v.block,
       firstIndex, cycleStartMs: startMs, seasonAtMs: lap < 0 ? v.epochMs : null,
     });
   }
@@ -353,21 +359,20 @@
     if (v.block || ch.seasonal.length || platform.seasonal.length) {
       return (lap, start) => durationMs(expandLap(v, lap, start));
     }
-    const videoMs = v.items.reduce((sum, it) => sum + it.seconds * 1000, 0);
-    if (!ch.live.length || !platform.live.length) return () => videoMs;
-    const prefix = `${v.v}.`;
+    const totalVideoMs = v.items.reduce((sum, it) => sum + videoMs(it), 0);
+    if (!ch.live.length || !platform.live.length) return () => totalVideoMs;
+    const prefix = lapSeed(v, "");
     const breaks = v.items.map((_, i) => ({
-      channel: hash32(breakSeed(v.channelId, i, prefix)),
-      platform: hash32(breakSeed("neonstar", i, prefix)),
+      channel: breakHash(v.channelId, i, prefix),
+      platform: breakHash(PLATFORM_ID, i, prefix),
     }));
     const channelMs = ch.live.map((b) => slidesMs(b.slides));
     const platformMs = platform.live.map((b) => slidesMs(b.slides));
     return (lap) => {
       const suffix = String(lap);
-      let ms = videoMs + breaks.length * BREAK_FIXED_MS;
+      let ms = totalVideoMs;
       for (const b of breaks) {
-        ms += channelMs[bumpIndex(hash32(suffix, b.channel), channelMs.length)];
-        ms += platformMs[bumpIndex(hash32(suffix, b.platform), platformMs.length)];
+        ms += bumpMs(drawBump(channelMs, b.channel, suffix), drawBump(platformMs, b.platform, suffix));
       }
       return ms;
     };
