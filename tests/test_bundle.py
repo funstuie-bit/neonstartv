@@ -1,9 +1,12 @@
 """Offline deployment tests for the packed guide."""
 
+import contextlib
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from publish.bundle import bundle
 
@@ -39,7 +42,36 @@ class BundleTests(unittest.TestCase):
     def test_missing_files_keep_their_pointers(self):
         bundle(self.root)
         packed = json.loads((self.root / "lineup.json").read_text(encoding="utf-8"))
-        self.assertEqual(packed, dict(self.lineup, startup={}))
+        self.assertEqual(packed, self.lineup)
+
+    def test_custom_manifest_paths_still_use_split_requests(self):
+        self.active["manifest"] = "custom/tv.json"
+        self.write("lineup.json", self.lineup)
+        self.write("site.json", {"name": "TV"})
+        bundle(self.root)
+        packed = json.loads((self.root / "lineup.json").read_text(encoding="utf-8"))
+        self.assertEqual(packed.pop("startup"), {"site.json": {"name": "TV"}})
+        self.assertEqual(packed, self.lineup)
+
+    def test_malformed_optional_file_preserves_original_lineup(self):
+        original = (self.root / "lineup.json").read_bytes()
+        for invalid in (b"{", b'{"accent": NaN}'):
+            with self.subTest(invalid=invalid):
+                (self.root / "site.json").write_bytes(invalid)
+                with contextlib.redirect_stderr(io.StringIO()) as warnings:
+                    bundle(self.root)
+                self.assertIn("unpacked guide", warnings.getvalue())
+                self.assertEqual((self.root / "lineup.json").read_bytes(), original)
+
+    def test_failed_replace_preserves_original_lineup(self):
+        original = (self.root / "lineup.json").read_bytes()
+        self.write("site.json", {"name": "TV"})
+        with patch.object(Path, "replace", side_effect=OSError("disk full")):
+            with contextlib.redirect_stderr(io.StringIO()) as warnings:
+                bundle(self.root)
+        self.assertIn("disk full", warnings.getvalue())
+        self.assertEqual((self.root / "lineup.json").read_bytes(), original)
+        self.assertEqual(sorted(p.name for p in self.root.iterdir()), ["lineup.json", "site.json"])
 
     def test_rejects_traversal_in_platform(self):
         self.write(self.active["manifest"], {"platform": "platform/../../private.json"})
