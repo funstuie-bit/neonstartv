@@ -1320,12 +1320,33 @@
     if (isGuide) {
       for (const el of document.querySelectorAll(".overlay")) el.classList.remove("open");
       $("#app").style.visibility = "";
+      resumeGrid();
     } else {
       for (const el of document.querySelectorAll(".overlay")) el.classList.toggle("open", el === target);
       target.scrollTop = 0;
       $("#app").style.visibility = "hidden";
     }
     for (const b of document.querySelectorAll(".header-nav-item")) b.classList.toggle("active", b.dataset.nav === name);
+  }
+
+  // Collapse missed guide ticks into one refresh. Tuning and filtering can
+  // still rebuild the grid while hidden, replacing the old header themselves.
+  const gridHidden = () => document.hidden || isFullscreen() || $("#app").style.visibility === "hidden";
+  let deferredHeader = null;
+  function refreshGrid() {
+    if (gridHidden()) {
+      deferredHeader = $("#tvGrid").firstElementChild;
+      return;
+    }
+    deferredHeader = null;
+    renderGrid();
+  }
+
+  function resumeGrid() {
+    if (deferredHeader && !gridHidden()) {
+      if (deferredHeader.isConnected) renderGrid();
+      deferredHeader = null;
+    }
   }
 
   /* ========================================================= auto-scroll */
@@ -1347,7 +1368,7 @@
     // Step a whole row at a time: a pixel drift hides the top row under the
     // sticky time header and leaves a sliver of the next row at the bottom.
     setInterval(() => {
-      if (!autoScroll || searchQuery.trim() || favOnly || performance.now() < holdUntil) return;
+      if (!autoScroll || gridHidden() || searchQuery.trim() || favOnly || performance.now() < holdUntil) return;
       const row = grid.querySelector(".grid-row");
       const step = row ? row.offsetHeight : 56;
       const max = grid.scrollHeight - grid.clientHeight;
@@ -1647,6 +1668,7 @@
     b.setAttribute("aria-pressed", String(on));
     b.textContent = on ? "⛶ EXIT" : "⛶ FULL";
     document.body.classList.toggle("is-fullscreen", on);
+    if (!on) resumeGrid();
     syncFsIdle();
   }
   function enterNativeVideoFullscreen() {
@@ -1754,7 +1776,8 @@
     $("#clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
   }, 250);
   setInterval(() => { applyPosition(); }, SYNC_MS);
-  setInterval(renderGrid, GRID_MS);
+  setInterval(refreshGrid, GRID_MS);
+  document.addEventListener("visibilitychange", resumeGrid);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") applyPosition(); });
 
   (async () => {
