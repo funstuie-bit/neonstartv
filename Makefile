@@ -6,6 +6,7 @@ CHANNELS      ?= channels
 OUT           ?= data
 CACHE         ?= .cache
 DIST          ?= dist
+PACK_GUIDE    ?= 1
 PORT          ?= 8899
 NAME          ?=
 FROM          ?=
@@ -15,7 +16,7 @@ TEMPLATE_NAME ?= Your TV
 # Export user-supplied variables to the child environment so shell recipes pass
 # them as quoted literal values ("$$VAR") instead of interpolating Make text
 # into shell syntax.
-export CHANNELS OUT CACHE DIST PORT NAME FROM TEMPLATE_OUT TEMPLATE_NAME
+export CHANNELS OUT CACHE DIST PACK_GUIDE PORT NAME FROM TEMPLATE_OUT TEMPLATE_NAME
 
 .PHONY: all publish dist serve check clean init new-channel check-channels check-media template
 
@@ -55,7 +56,7 @@ dist:
 	cp -R client/. "$$DIST/"
 	cp -R assets/. "$$DIST/assets/"
 	cp -R "$$OUT/." "$$DIST/data/"
-	$(PYTHON) publish/bundle.py "$$DIST/data"
+	if [ "$$PACK_GUIDE" != "0" ]; then $(PYTHON) publish/bundle.py "$$DIST/data"; fi
 
 # Serve the built tree locally.
 serve:
