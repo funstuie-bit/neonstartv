@@ -34,7 +34,15 @@ async function check(browser) {
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.hostname === "archive.org" && url.pathname.startsWith("/download/")) {
-      const success = () => route.fulfill({ body: silence(), contentType: "audio/wav" });
+      const success = () => {
+        // Range support makes Chromium perform real seeks.
+        const wav = silence();
+        const offset = Number(/^bytes=(\d+)/.exec(route.request().headers().range)?.[1] || 0);
+        return route.fulfill({
+          status: 206, body: wav.subarray(offset), contentType: "audio/wav",
+          headers: { "Accept-Ranges": "bytes", "Content-Range": `bytes ${offset}-${wav.length - 1}/${wav.length}` },
+        });
+      };
       if (url.pathname.endsWith("/replacement.mp4")) return delayed.then(success);
       return drop ? route.abort("connectionreset") : success();
     }
@@ -50,7 +58,8 @@ async function check(browser) {
     return fs.existsSync(path) ? route.fulfill({ path }) : route.abort();
   });
   await page.addInitScript(time => {
-    Date.now = () => time;
+    window.wall = time;
+    Date.now = () => window.wall;
     const play = HTMLMediaElement.prototype.play;
     window.plays = 0;
     HTMLMediaElement.prototype.play = function () {
@@ -102,6 +111,33 @@ async function check(browser) {
   await page.evaluate(() => { latv.tune(latv.channels[2].id); latv.togglePlay(); });
   await page.waitForFunction(() => !video.paused && video.readyState >= 2 && tuning.hidden);
   assert.equal(await page.evaluate(() => window.plays), 3);
+
+  // Fail an in-flight download while paused. Resume must start a fresh load.
+  drop = false;
+  let disconnect;
+  const pendingDrop = new Promise(resolve => { disconnect = resolve; });
+  await page.route("**/download/**", async route => {
+    await pendingDrop;
+    await route.abort("connectionreset");
+  }, { times: 1 });
+  const download = page.waitForRequest("**/download/**");
+  await page.evaluate(() => { window.wall += 6000; latv.tune(latv.channels[0].id); });
+  await download;
+  await page.evaluate(() => latv.togglePlay());
+  disconnect();
+  await page.waitForFunction(() => video.error);
+  assert.equal(await page.evaluate(() => latv.mode), "paused");
+  await page.evaluate(() => latv.togglePlay());
+  await page.waitForFunction(() => !video.paused && video.readyState >= 2 && tuning.hidden, null, { timeout: 3000 });
+  assert.equal(await page.evaluate(() => window.plays), 4);
+
+  // Seek the actual media element, holding the clock fixed across the pause.
+  await page.evaluate(() => { latv.togglePlay(); latv.rewind(3); });
+  await page.waitForFunction(() => !video.seeking && video.readyState >= 2);
+  assert.deepEqual(await page.evaluate(() => [video.paused, video.currentTime]), [true, 4]);
+  await page.evaluate(() => latv.goLive());
+  await page.waitForFunction(() => !video.paused && !video.seeking && video.readyState >= 2);
+  assert.ok(await page.evaluate(() => Math.abs(video.currentTime - 7) < 0.5));
 }
 
 (async () => {
