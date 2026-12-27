@@ -1303,10 +1303,7 @@
       star.type = "button";
       star.className = "directory-card-fav";
       star.dataset.channel = ch.id;
-      star.textContent = favs.has(ch.id) ? "★" : "☆";
-      star.classList.toggle("on", favs.has(ch.id));
-      star.setAttribute("aria-pressed", String(favs.has(ch.id)));
-      star.title = favs.has(ch.id) ? "remove from favourites" : "add to favourites";
+      updateDirectoryStar(star);
       star.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(ch.id); });
       head.appendChild(star);
       card.appendChild(head);
@@ -1650,21 +1647,25 @@
     const f = $("#favFilter");
     f.classList.toggle("on", favOnly);
     f.setAttribute("aria-pressed", String(favOnly));
-    for (const star of document.querySelectorAll(".directory-card-fav")) {
-      const isFav = favs.has(star.dataset.channel);
-      star.textContent = isFav ? "★" : "☆";
-      star.classList.toggle("on", isFav);
-      star.setAttribute("aria-pressed", String(isFav));
-      star.title = isFav ? "remove from favourites" : "add to favourites";
-    }
+  }
+
+  function updateDirectoryStar(star) {
+    const on = favs.has(star.dataset.channel);
+    star.textContent = on ? "★" : "☆";
+    star.classList.toggle("on", on);
+    star.setAttribute("aria-pressed", String(on));
+    star.title = on ? "remove from favourites" : "add to favourites";
   }
 
   function toggleFav(id) {
     if (!id) return;
     if (favs.has(id)) favs.delete(id); else favs.add(id);
     saveFavs();
-    updateFavUI();
-    renderGrid();
+    if (tuned && tuned.id === id) updateFavUI();
+    const star = $(`.directory-card-fav[data-channel="${CSS.escape(id)}"]`);
+    if (star) updateDirectoryStar(star);
+    // Only the favourites filter makes row membership depend on a star.
+    if (favOnly) renderGrid();
   }
 
   function toggleFavFilter() {
