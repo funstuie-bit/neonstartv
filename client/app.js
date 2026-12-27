@@ -664,7 +664,7 @@
 
   const video = $("#video");
   let mode = "standby";             // standby | playing | paused
-  let currentKey = null;
+  let currentLoad = null;
   let tuningTimer = null;
   // DVR: everything renders from the content clock, which is the shared clock plus
   // an offset. Rewinding makes the offset negative; LIVE sets it back to zero.
@@ -718,50 +718,74 @@
     if (nextBtn) nextBtn.hidden = !showNext;
   }
 
-  async function tryRecoverMedia(ch, it) {
+  function clearLoad() {
+    if (!currentLoad) return;
+    currentLoad.controller.abort();
+    currentLoad = null;
+    clearTimeout(tuningTimer);
+    showTuning(false);
+  }
+
+  function loadVideo(item) {
+    clearLoad();
+    currentLoad = { item, controller: new AbortController() };
+    video.dataset.item = item.id;
+    video.src = fileUrl(item);
+    video.load();
+    showTuning(true);
+  }
+
+  // Failed and superseded loads may never fire either event. Listen once for
+  // the lifetime of the player, and read the current position when it arrives.
+  video.addEventListener("loadedmetadata", () => {
+    if (!currentLoad || video.readyState < 1) return;
+    const pos = positionAt(tuned.version, contentMs());
+    if (pos.seg.item !== currentLoad.item) return;
+    try { video.currentTime = pos.offsetSec; } catch (_) {}
+    if (mode === "playing") video.play().catch(() => {});
+    else showTuning(false);
+  });
+  video.addEventListener("playing", () => {
+    if (!currentLoad || mode !== "playing" || video.paused) return;
+    clearTimeout(tuningTimer);
+    slateNote("");
+    showTuning(false);
+  });
+
+  async function tryRecoverMedia(ch, { item: it, controller }) {
+    const { signal } = controller;
     const attemptKey = `${ch.id}/${it.id}/${it.mp4 || it.file || ""}`;
     if (recoveryTried.has(attemptKey)) {
       slateNote("media unavailable · the tape is missing", true);
       return;
     }
-    recoveryTried.add(attemptKey);
     slateNote("retuning · checking archive.org…", false);
+    let candidate;
     try {
-      const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(it.id)}`);
+      const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(it.id)}`, { signal });
       if (!res.ok) throw new Error("metadata status " + res.status);
       const meta = await res.json();
-      const candidate = pickArchiveVideo(meta && meta.files);
-      if (mode !== "playing" || !tuned || tuned.id !== ch.id || video.dataset.item !== it.id) return;
-      if (candidate && candidate !== (it.mp4 || it.file)) {
-        it.mp4 = candidate;
-        const freshPos = positionAt(ch.version, contentMs());
-        if (freshPos.seg.type === "video" && freshPos.seg.item.id === it.id) {
-          video.src = fileUrl(it);
-          video.load();
-          video.addEventListener("loadedmetadata", () => {
-            if (video.dataset.item === it.id) {
-              try { video.currentTime = freshPos.offsetSec; } catch (_) {}
-              video.play().catch(() => {});
-            }
-          }, { once: true });
-          video.addEventListener("playing", () => { slateNote("", false); showTuning(false); }, { once: true });
-          return;
-        }
-      }
+      candidate = pickArchiveVideo(meta && meta.files);
     } catch (_) {}
-    if (mode === "playing" && tuned && tuned.id === ch.id && video.dataset.item === it.id) {
+    // A retune can cancel a lookup before it gets an answer. Only completed
+    // attempts count against the one-lookup limit for this file.
+    if (signal.aborted) return;
+    recoveryTried.add(attemptKey);
+    if (candidate && candidate !== (it.mp4 || it.file)) {
+      if (positionAt(ch.version, contentMs()).seg.item !== it) return;
+      it.mp4 = candidate;
+      loadVideo(it);
+    } else {
       slateNote("media unavailable · the tape is missing", true);
     }
   }
 
   video.addEventListener("error", () => {
-    if (mode !== "playing" || !tuned || !lastPos) return;
-    const seg = lastPos.seg;
-    if (seg.type !== "video" || video.dataset.item !== seg.item.id) return;
-    if (video.error && video.error.code === MediaError.MEDIA_ERR_ABORTED) return;
+    if (mode !== "playing" || !currentLoad || !video.error) return;
+    if (video.error.code === MediaError.MEDIA_ERR_ABORTED) return;
     clearTimeout(tuningTimer);
     showTuning(true);
-    tryRecoverMedia(tuned, seg.item);
+    tryRecoverMedia(tuned, currentLoad);
   });
 
   function setMode(next) {
@@ -771,7 +795,7 @@
     if (mode === "standby") {
       shiftMs = 0; heldAtMs = null;
       stopAudio(); video.pause(); video.removeAttribute("src"); video.load();
-      currentKey = null; renderBreak(null);
+      clearLoad(); renderBreak(null);
       slateNote("");
       showTuning(false);
       hideOsd();
@@ -793,7 +817,7 @@
       renderBreak(null);
       // a frozen picture still follows the held content position (rewind while paused)
       const paused = pos.seg;
-      if (paused.type === "video" && currentKey === `${tuned.id}/${paused.item.id}` && video.readyState >= 1
+      if (paused.type === "video" && currentLoad && currentLoad.item === paused.item && video.readyState >= 1
           && Math.abs(video.currentTime - pos.offsetSec) * 1000 > DRIFT_MS) {
         try { video.currentTime = pos.offsetSec; } catch (_) {}
       }
@@ -805,25 +829,16 @@
     if (seg.type === "video") {
       renderBreak(null);
       const it = seg.item;
-      const key = `${tuned.id}/${it.id}`;
-      if (currentKey !== key) {
-        currentKey = key;
-        video.dataset.item = it.id;
+      if (!currentLoad || currentLoad.item !== it) {
         slateNote("");
-        video.src = fileUrl(it);
-        video.load();
-        showTuning(true);
-        clearTimeout(tuningTimer);
+        loadVideo(it);
         tuningTimer = setTimeout(() => showTuning(false), 6000);
-        video.addEventListener("loadedmetadata", () => {
-          if (video.dataset.item === it.id) { try { video.currentTime = pos.offsetSec; } catch (_) {} video.play().catch(() => {}); }
-        }, { once: true });
-        video.addEventListener("playing", () => { slateNote(""); showTuning(false); }, { once: true });
       } else if (video.readyState >= 1) {
         if (Math.abs(video.currentTime - pos.offsetSec) * 1000 > DRIFT_MS) { try { video.currentTime = pos.offsetSec; } catch (_) {} }
         if (video.paused) video.play().catch(() => {});
       }
     } else {
+      clearLoad();
       video.pause();
       renderBreak(seg, pos);
       audioForSegment(seg, pos);
@@ -840,7 +855,7 @@
       if (lb) lb.disabled = false;
     }
     tuned = ch;
-    currentKey = null;
+    clearLoad();
     shiftMs = 0; heldAtMs = null;
     stopAudio();
     ensureDetails(ch);
