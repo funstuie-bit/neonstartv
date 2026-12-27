@@ -282,7 +282,7 @@
       ch.version.detailsLoaded = true;
       const detailItems = details && Array.isArray(details.items) ? details.items : [];
       ch.version.items.forEach((it, idx) => { it.detail = detailItems[idx] || null; });
-      if (tuned && tuned.id === ch.id) renderInfo(lastPos || positionAt(ch.version, contentMs()));
+      if (tuned && tuned.id === ch.id) renderInfo(positionAt(ch.version, contentMs()));
     });
     return ch.version.detailsPromise;
   }
@@ -786,7 +786,6 @@
     const t = contentMs();
     const pos = positionAt(tuned.version, t);
     lastPos = pos;
-    updateLiveUI();
 
     if (mode === "standby") { renderBreak(null); renderInfo(pos); return; }
 
@@ -1064,11 +1063,26 @@
     grid.scrollTop = keepTop;
   }
 
+  let shownInfo = {};
+
   function renderInfo(pos) {
     if (!tuned) return;
     if (!pos) pos = positionAt(tuned.version, nowMs());
     const seg = pos.seg;
     const it = seg.type === "video" ? seg.item : null;
+
+    $("#vcrElapsed").textContent = mmss(pos.offsetSec);
+    $("#vcrRemaining").textContent = hms(pos.remainingSec);
+    const frac = Math.min(1, pos.offsetSec * 1000 / (seg.durationMs || 1));
+    $("#vcrFill").style.width = `${frac * 100}%`;
+    $("#vcrThumb").style.left = `${frac * 100}%`;
+    $("#osdFill").style.width = `${(frac * 100).toFixed(1)}%`;
+    updateLiveUI();
+
+    // Each airing has its own segment. Details can arrive after its first render.
+    const detail = it && it.detail;
+    if (shownInfo.seg === seg && shownInfo.detail === detail && shownInfo.mode === mode) return;
+    shownInfo = { seg, detail, mode };
 
     $("#infoName").textContent = tuned.name;
     $("#infoChNum").textContent = chLabel(tuned.num);
@@ -1131,12 +1145,6 @@
       $("#infoNowDesc").textContent = d.description || "No description on the archive record.";
     }
 
-    $("#vcrElapsed").textContent = mmss(pos.offsetSec);
-    $("#vcrRemaining").textContent = hms(pos.remainingSec);
-    const frac = pos.seg.durationMs ? pos.offsetSec / (pos.seg.durationMs / 1000) : 0;
-    $("#vcrFill").style.width = `${Math.min(100, frac * 100)}%`;
-    $("#vcrThumb").style.left = `${Math.min(100, frac * 100)}%`;
-
     const box = $("#upNext");
     box.replaceChildren();
     for (const n of upcomingVideos(pos, 6)) {
@@ -1146,7 +1154,7 @@
         <span class="guide-info-upcoming-title">${esc(n.item.title)}${n.item.year ? ` (${esc(n.item.year)})` : ""}</span>`;
       box.appendChild(row);
     }
-    renderSocial(pos, it);
+    renderSocial(socialKey(it));
     renderOsd(pos);
     updateMediaSession(pos);
   }
@@ -1172,15 +1180,20 @@
                    ["question", "❓"], ["poo", "💩"], ["heart", "❤️"]];
   const LS_REACT = CONFIG.storagePrefix + "reactions";
 
-  const socialKey = (pos, item) => `${tuned.id}/${item ? item.id : "break"}`;
+  const socialKey = (item) => `${tuned.id}/${item ? item.id : "break"}`;
   const readStore = (key) => {
     try { return JSON.parse(localStorage.getItem(key) || "{}"); }
     catch (_) { return {}; }
   };
   const writeStore = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} };
 
-  function renderSocial(pos, item) {
-    const key = socialKey(pos, item);
+  window.addEventListener("storage", (event) => {
+    if (shownInfo.seg && (event.key === LS_REACT || event.key === null)) {
+      renderSocial(socialKey(shownInfo.seg.item));
+    }
+  });
+
+  function renderSocial(key) {
     const reacts = readStore(LS_REACT)[key] || {};
     const bar = $("#reactions");
     bar.replaceChildren();
@@ -1205,7 +1218,7 @@
     store[key] = store[key] || {};
     store[key][name] = (store[key][name] || 0) + 1;
     writeStore(LS_REACT, store);
-    renderSocial(lastPos || positionAt(tuned.version, nowMs()), lastPos && lastPos.seg.type === "video" ? lastPos.seg.item : null);
+    renderSocial(key);
     floatEmoji(emoji);
   }
 
@@ -1490,9 +1503,6 @@
     $("#osdTitle").textContent = title;
     const up = upcomingVideos(pos, 1)[0];
     $("#osdNext").textContent = up ? `NEXT ${clock12(up.startMs)} · ${up.item.title}` : "";
-    const total = pos.seg.durationMs || 1;
-    $("#osdFill").style.width = `${Math.min(100, (pos.offsetSec * 1000 / total) * 100).toFixed(1)}%`;
-    updateLiveUI();
   }
 
   /* ========================================================= direct dial */
