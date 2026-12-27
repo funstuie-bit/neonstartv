@@ -148,7 +148,7 @@
 
   /* ==================================================== bump/break algo */
   // seeded, deterministic: same breakIndex + seed => same bumper everywhere
-  const hash32 = (str) => { let h = 0; for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0; return h; };
+  const hash32 = (str, h = 0) => { for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0; return h; };
   const mulberry = (seed) => {
     let t = seed | 0;
     return () => {
@@ -167,8 +167,10 @@
   const CYCLE_GUARD = 100_000;
   const slideMs = (text) => Math.max(SLIDE_MIN, SLIDE_BASE + String(text).length * SLIDE_PER_CHAR);
   const slidesMs = (slides) => (slides || []).reduce((a, s) => a + slideMs(s.text), 0);
-  const bumpMs = (ch, plat) =>
-    INTRO_MS + slidesMs(ch.slides) + BLACK_MS + GAP_MS + MID_MS + slidesMs(plat.slides) + GAP_MS + BLACK_MS;
+  const BREAK_FIXED_MS = INTRO_MS + 2 * BLACK_MS + 2 * GAP_MS + MID_MS;
+  const bumpMs = (ch, plat) => BREAK_FIXED_MS + slidesMs(ch.slides) + slidesMs(plat.slides);
+  const breakSeed = (id, i, seed) => `${id}-break-${i}-${seed}`;
+  const bumpIndex = (hash, count) => Math.floor(mulberry(hash)() * count);
 
   function inDateRange(range, t) {
     if (!Array.isArray(range) || range.length !== 2) return false;
@@ -190,8 +192,7 @@
       ? live.filter((b) => !b.date_range || inDateRange(b.date_range, seasonMs))
       : yearRound;
     if (!pool.length) return null;
-    const r = mulberry(hash32(`${channelId}-break-${breakIndex}-${seed}`));
-    return pool[Math.floor(r() * pool.length)];
+    return pool[bumpIndex(hash32(breakSeed(channelId, breakIndex, seed)), pool.length)];
   }
   function pickAudio(audio, bumpId, breakIndex, seed) {
     if (!audio || !audio.length) return null;
@@ -332,48 +333,79 @@
     channelTagMap.rewind = null;
   }
 
+  function expandLap(v, lap, startMs) {
+    const firstIndex = lap === 0 ? v.startIndex : 0;
+    return expand(firstIndex ? v.items.slice(firstIndex) : v.items, {
+      channelBumps: v.bumps, platformBumps: v.platformBumps,
+      channelAudio: v.audio, platformAudio: v.platformAudio,
+      channelId: v.channelId, seed: `${v.v}.${lap}`, block: v.block,
+      firstIndex, cycleStartMs: startMs, seasonAtMs: lap < 0 ? v.epochMs : null,
+    });
+  }
+
+  const durationMs = (segs) => segs.reduce((a, s) => a + s.durationMs, 0);
+
+  // Ordinary laps differ only in the slides picked for each break. Hash the
+  // fixed part of each seed once, then finish it with the lap number. This
+  // gives the same first draw as pickBump without building historical segments.
+  function lapTimer(v) {
+    const ch = classify(v.bumps), platform = classify(v.platformBumps);
+    if (v.block || ch.seasonal.length || platform.seasonal.length) {
+      return (lap, start) => durationMs(expandLap(v, lap, start));
+    }
+    const videoMs = v.items.reduce((sum, it) => sum + it.seconds * 1000, 0);
+    if (!ch.live.length || !platform.live.length) return () => videoMs;
+    const prefix = `${v.v}.`;
+    const breaks = v.items.map((_, i) => ({
+      channel: hash32(breakSeed(v.channelId, i, prefix)),
+      platform: hash32(breakSeed("neonstar", i, prefix)),
+    }));
+    const channelMs = ch.live.map((b) => slidesMs(b.slides));
+    const platformMs = platform.live.map((b) => slidesMs(b.slides));
+    return (lap) => {
+      const suffix = String(lap);
+      let ms = videoMs + breaks.length * BREAK_FIXED_MS;
+      for (const b of breaks) {
+        ms += channelMs[bumpIndex(hash32(suffix, b.channel), channelMs.length)];
+        ms += platformMs[bumpIndex(hash32(suffix, b.platform), platformMs.length)];
+      }
+      return ms;
+    };
+  }
+
+  // Only keep timestamps for past laps. Negative laps use the epoch's season,
+  // so their duration can be computed before we know their start.
+  function startOf(v, lap) {
+    const starts = lap < 0 ? (v.backward ||= [v.epochMs]) : (v.forward ||= [v.epochMs]);
+    while (starts.length <= Math.abs(lap)) {
+      const i = lap < 0 ? -starts.length : starts.length - 1;
+      const edge = starts[starts.length - 1];
+      v.lapTimer ||= lapTimer(v);
+      const ms = i === 0 && v.startIndex
+        ? durationMs(expandLap(v, i, edge))
+        : v.lapTimer(i, edge);
+      starts.push(lap < 0 ? edge - ms : edge + ms);
+    }
+    return starts[Math.abs(lap)];
+  }
+
   function cycleOf(v, lap) {
     if (v.cycles.has(lap)) return v.cycles.get(lap);
-    let segs, startMs;
-    if (lap === 0) {
-      segs = expand(v.items.slice(v.startIndex), {
-        channelBumps: v.bumps, platformBumps: v.platformBumps,
-        channelAudio: v.audio, platformAudio: v.platformAudio,
-        channelId: v.channelId, seed: `${v.v}.0`, block: v.block,
-        firstIndex: v.startIndex, cycleStartMs: v.epochMs,
-      });
-      startMs = v.epochMs;
-    } else if (lap > 0) {
-      const prev = cycleOf(v, lap - 1);
-      startMs = prev.startMs + prev.lengthMs;
-      segs = expand(v.items, {
-        channelBumps: v.bumps, platformBumps: v.platformBumps,
-        channelAudio: v.audio, platformAudio: v.platformAudio,
-        channelId: v.channelId, seed: `${v.v}.${lap}`, block: v.block,
-        firstIndex: 0, cycleStartMs: startMs,
-      });
-    } else {
-      segs = expand(v.items, {
-        channelBumps: v.bumps, platformBumps: v.platformBumps,
-        channelAudio: v.audio, platformAudio: v.platformAudio,
-        channelId: v.channelId, seed: `${v.v}.${lap}`, block: v.block,
-        firstIndex: 0, cycleStartMs: 0, seasonAtMs: v.epochMs,
-      });
-      const nextUp = cycleOf(v, lap + 1);
-      startMs = nextUp.startMs - segs.reduce((a, s) => a + s.durationMs, 0);
-    }
-    const lengthMs = segs.reduce((a, s) => a + s.durationMs, 0);
-    const c = { lap, startMs, segs, lengthMs };
+    const startMs = startOf(v, lap);
+    const segs = expandLap(v, lap, startMs);
+    const c = { lap, startMs, segs, lengthMs: durationMs(segs) };
+    // One current lap, six upcoming programmes and a lap for the guide lookback.
+    if (v.cycles.size >= 8) v.cycles.delete(v.cycles.keys().next().value);
     v.cycles.set(lap, c);
     return c;
   }
 
   function cycleAt(v, t) {
-    let c = cycleOf(v, 0);
-    let guard = 0;
-    while (t >= c.startMs + c.lengthMs && guard++ < CYCLE_GUARD) c = cycleOf(v, c.lap + 1);
-    while (t < c.startMs && guard++ < CYCLE_GUARD) c = cycleOf(v, c.lap - 1);
-    return c;
+    let lap = v.lastLap || 0;
+    while (lap < CYCLE_GUARD && t >= startOf(v, lap + 1)) lap++;
+    while (lap > -CYCLE_GUARD && t < startOf(v, lap)) lap--;
+    v.lastLap = lap;
+    return cycleOf(v, lap);
   }
 
   function positionAt(v, t) {
