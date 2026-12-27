@@ -15,7 +15,10 @@ make dist      # assemble dist/
 `startup` field of `dist/data/lineup.json`. The browser loads the guide in one request
 and fetches programme details when a channel is selected. The original files remain
 available for older clients. If a lineup lacks packed documents, the client loads
-them individually. Run `make dist` after changing any baked data so the copies agree.
+them individually. Packing uses a temporary file. If a document cannot be read or
+the packed file cannot be written, the build warns and keeps the original lineup.
+The browser retries the lineup once on a broken transfer, invalid JSON or a server
+error. Run `make dist` after changing any baked data so the copies agree.
 
 ## Copy it anywhere
 
@@ -40,8 +43,9 @@ The client syncs its clock to the **`Date` response header** sent by whatever se
 * The bundled `serve.py` always computes `Date` at response time.
 
 While loading the lineup, the client sends three parallel `HEAD` requests to
-`clockPath` and uses the fastest valid sample. Each probe times out after 2.5 seconds.
-If none returns a usable date, the guide uses the device clock.
+`clockPath` and uses the fastest successful response with a valid date. If all fail,
+the client tries one `GET` for hosts without `HEAD` support. The probes and fallback
+share a 2.5-second deadline. If none succeeds, the guide uses the device clock.
 
 ## Range requests
 

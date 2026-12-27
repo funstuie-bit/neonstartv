@@ -2,7 +2,7 @@
 
     make dist
     uv run --with playwright python tests/bench_startup.py dist --chromium /path/to/chromium
-    # Additional scenarios: --copies 10, --cpu 4, --delay 0, --drop-clock
+    # Additional scenarios: --copies 10, --cpu 4, --delay 0, --drop-clock, --check-fallbacks
 
 Reported time runs from navigation to the client's debug hook after standby setup.
 The HTTP/1.1 server delays data and clock responses, with no bandwidth cap.
@@ -11,6 +11,7 @@ The HTTP/1.1 server delays data and clock responses, with no bandwidth cap.
 import argparse
 import copy
 import json
+from email.utils import formatdate
 from pathlib import Path
 import shutil
 import sys
@@ -72,6 +73,54 @@ def measure(browser, url, args):
     print(result, flush=True)
 
 
+def check_fallbacks(browser, url, root):
+    """Verify split guides, interrupted downloads and GET-only clocks offline."""
+    lineup = json.loads((root / "data/lineup.json").read_text(encoding="utf-8"))
+    for case in ("split", "partial", "interrupted", "get-only", "empty"):
+        page = browser.new_page()
+        errors, clocks, loads = [], [], []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+
+        def intercept(route):
+            request = route.request
+            if not request.url.startswith(url):
+                return route.abort()
+            if request.url == url + "data/lineup.json":
+                loads.append(request.url)
+                if case == "split":
+                    return route.fulfill(json={k: v for k, v in lineup.items() if k != "startup"})
+                if case == "partial":
+                    path = lineup["channels"][0]["versions"][0]["manifest"]
+                    startup = {**lineup["startup"], path: {"items": []}}
+                    return route.fulfill(json={**lineup, "startup": startup})
+                if case == "interrupted" and len(loads) == 1:
+                    return route.abort("connectionreset")
+                if case == "empty":
+                    return route.fulfill(json={"channels": []})
+            if case == "get-only" and "?_clock=" in request.url:
+                clocks.append(request.method)
+                # Even error responses may carry a valid Date.
+                head = request.method == "HEAD"
+                date = formatdate(time.time() + (0 if head else 30), usegmt=True)
+                return route.fulfill(status=405 if head else 200, headers={"Date": date})
+            return route.continue_()
+
+        page.route("**/*", intercept)
+        page.goto(url + "?debug")
+        if case == "empty":
+            page.wait_for_function("document.querySelector('#tuneBtn').disabled", timeout=10000)
+        else:
+            page.wait_for_function("!!window.latv", timeout=10000)
+            assert page.evaluate("latv.channels.length") == len(lineup["channels"])
+        if case == "get-only":
+            assert clocks == ["HEAD"] * 3 + ["GET"], clocks
+            assert abs(page.evaluate("latv.nowMs() - Date.now()") - 30000) < 2000
+        assert len(loads) == (2 if case == "interrupted" else 1)
+        assert not errors, errors
+        page.close()
+        print(case, "OK")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dist", type=Path)
@@ -81,6 +130,7 @@ def main():
     parser.add_argument("--copies", type=int, default=1)
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--drop-clock", action="store_true")
+    parser.add_argument("--check-fallbacks", action="store_true")
     args = parser.parse_args()
 
     class DelayedHandler(Handler):
@@ -103,8 +153,12 @@ def main():
             threading.Thread(target=server.serve_forever, daemon=True).start()
             browser = pw.chromium.launch(executable_path=args.chromium)
             try:
-                for _ in range(args.runs):
-                    measure(browser, "http://127.0.0.1:%d/" % server.server_port, args)
+                url = "http://127.0.0.1:%d/" % server.server_port
+                if args.check_fallbacks:
+                    check_fallbacks(browser, url, root)
+                else:
+                    for _ in range(args.runs):
+                        measure(browser, url, args)
             finally:
                 browser.close()
                 server.shutdown()

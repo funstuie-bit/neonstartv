@@ -35,32 +35,35 @@
   const nowSec = () => Date.now() / 1000 + offsetSec;
   const nowMs = () => Math.round(nowSec() * 1000);
 
-  async function probe(index) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), CLOCK_TIMEOUT_MS);
+  async function probe(index, signal, method = "HEAD") {
     try {
       const t0 = Date.now();
       const res = await fetch(`${location.origin}${CONFIG.clockPath}${t0}-${index}`, {
-        method: "HEAD", cache: "no-store", signal: controller.signal,
+        method, cache: "no-store", signal,
       });
       const t1 = Date.now();
       const ms = Date.parse(res.headers.get("date"));
-      if (!Number.isFinite(ms)) return null;
+      if (!res.ok || !Number.isFinite(ms)) return null;
       return { rtt: t1 - t0, skewMs: ms - (t0 + (t1 - t0) / 2) };
     } catch (_) {
-      return null; // The guide can run on local time if the server clock is unreachable.
-    } finally {
-      clearTimeout(timer);
+      return null;
     }
   }
   async function syncClock() {
-    const samples = (await Promise.all([0, 1, 2].map(probe))).filter(Boolean);
-    if (!samples.length) return false;
-    samples.sort((a, b) => a.rtt - b.rtt);
-    const best = samples[0];
-    offsetSec = Math.abs(best.skewMs) > DEADBAND_MS ? best.skewMs / 1000 : 0;
-    clockSynced = true;
-    return true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CLOCK_TIMEOUT_MS);
+    try {
+      const samples = await Promise.all([0, 1, 2].map((i) => probe(i, controller.signal)));
+      // Some static hosts only support GET. Keep the fallback on the same deadline.
+      let best = samples.filter(Boolean).sort((a, b) => a.rtt - b.rtt)[0];
+      if (!best && !controller.signal.aborted) best = await probe(3, controller.signal, "GET");
+      if (!best) return false;
+      offsetSec = Math.abs(best.skewMs) > DEADBAND_MS ? best.skewMs / 1000 : 0;
+      clockSynced = true;
+      return true;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   /* ============================================================ logomarks */
@@ -271,13 +274,14 @@
   const itemSeconds = (it) =>
     Number.isInteger(it.outS) && it.outS > 0 && it.outS < it.duration ? it.outS : it.duration;
 
-  async function fetchDataJson(path) {
+  async function fetchDataJson(path, retry = false) {
     try {
       const res = await fetch(`${CONFIG.dataBase}/${path}`, { cache: "no-cache" });
-      if (!res.ok) return null;
+      if (!res.ok) return retry && res.status >= 500 ? fetchDataJson(path) : null;
       return await res.json();
     } catch (_) {
-      return null;
+      // A dropped connection or truncated JSON can lose the entire packed guide.
+      return retry ? fetchDataJson(path) : null;
     }
   }
 
@@ -294,7 +298,7 @@
   }
 
   async function loadData() {
-    const lineup = await fetchDataJson("lineup.json");
+    const lineup = await fetchDataJson("lineup.json", true);
     if (!lineup || !Array.isArray(lineup.channels)) return;
     if (typeof lineup.audioBase === "string" && lineup.audioBase) audioBase = lineup.audioBase;
     const debug = /(^|&)debug(=|&|$)/.test(location.search.replace(/^\?/, ""));
@@ -302,11 +306,14 @@
     // make dist packs active documents by path. Older builds fetch them separately.
     const startup = lineup.startup || {};
     const load = (path) => startup[path] ?? fetchDataJson(path);
+    const playable = (manifest) => Array.isArray(manifest?.items) && manifest.items.length > 0;
     const [siteDoc, manifests] = await Promise.all([
       load("site.json"),
       Promise.all(lineup.channels.map((ch) => {
         const ptr = ch.versions && ch.versions[0];
-        return ptr && ptr.manifest ? load(ptr.manifest) : Promise.resolve(null);
+        if (!ptr || !ptr.manifest) return null;
+        const packed = startup[ptr.manifest];
+        return playable(packed) ? packed : fetchDataJson(ptr.manifest);
       })),
     ]);
     applySite(siteDoc);
@@ -321,7 +328,7 @@
       const ch = lineup.channels[i];
       const ptr = ch.versions && ch.versions[0];
       const manifest = manifests[i];
-      if (!ptr || !manifest) continue;
+      if (!ptr || !playable(manifest)) continue;
       const items = manifest.items.map((it) => ({
         ...it, seconds: itemSeconds(it), detail: null,
       }));
